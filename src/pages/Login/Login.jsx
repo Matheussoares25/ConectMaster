@@ -91,7 +91,7 @@ export default function Login() {
             <input
               className="auth-input"
               type="email"
-              placeholder="nome@empresa.com"
+              placeholder="seuemail@empresa.com"
               autoCapitalize="none"
               value={email}
               onChange={(e) => setEmail(e.target.value.toLowerCase())}

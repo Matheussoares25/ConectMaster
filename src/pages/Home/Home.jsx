@@ -10,25 +10,19 @@ export default function Home() {
 
   const logout = () => {
     Swal.fire({
-      title: "Manter conectado",
-      text: "Deseja manter conectado?",
+      title: "Deseja realmente sair?",
+      text: "Finalizar sessação",
       icon: "question",
       showCancelButton: true,
-      showDenyButton: true,
       showConfirmButton: true,
       confirmButtonText: "Sim",
-      denyButtonText: "Não",
       cancelButtonText: "Cancelar",
       background: "#141826",
       color: "#fff",
-      confirmButtonColor: "#00ff2f",
-      denyButtonColor: "#ff0000",
+      confirmButtonColor: "#ff3c00",
       cancelButtonColor: "#5c5c5c",
     }).then((result) => {
       if (result.isConfirmed) {
-        navigate("/");
-      }
-      if (result.isDenied) {
         localStorage.clear();
         sessionStorage.clear();
         navigate("/");

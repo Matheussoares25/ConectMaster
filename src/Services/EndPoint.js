@@ -51,21 +51,33 @@ class Api {
         }
       }
 
+      let sessaoExpiradaTratada = false; // fora da função, no escopo do módulo
+
+
+      
+
       if (response.status === 401) {
+        // Evita vários alertas se várias requisições derem 401 ao mesmo tempo
+        if (!sessaoExpiradaTratada) {
+          sessaoExpiradaTratada = true;
 
-        Swal.fire({
-          icon: "error",
-          title: "Sessão expirada",
-          text: "Sua sessão expirou. Faça login novamente.",
-        });
-        window.dispatchEvent(new Event("auth:expired"));
+          localStorage.clear();
+          sessionStorage.clear();
+          window.dispatchEvent(new Event("auth:expired"));
 
-        localStorage.clear();
-        sessionStorage.clear();
+          await Swal.fire({
+            icon: "error",
+            title: "Sessão expirada",
+            text: "Sua sessão expirou. Faça login novamente.",
+            allowOutsideClick: false,
+            allowEscapeKey: false,
+            confirmButtonText: "OK",
+          });
 
-        window.dispatchEvent(new Event("auth:expired"));
-        const err = new Error("Sessão expirada. Faça login novamente.");
-        location.reload();
+          location.reload();
+        }
+
+        const err = new Error("Sessão expirada. Faça login novamente. sssssssss");
         err.status = 401;
         throw err;
       }
@@ -99,10 +111,10 @@ class Api {
         err.status = response.status;
         throw err;
       }
-    
+
       return data;
     } finally {
-      
+
       window.dispatchEvent(new Event("loading:end"));
     }
   }

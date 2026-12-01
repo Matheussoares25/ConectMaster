@@ -25,30 +25,25 @@ function AppContent() {
   const location = useLocation();
   const navigate = useNavigate();
   const rotasPublicas = ["/", "/FormularioP"];
+  const precisaViews = !rotasPublicas.includes(location.pathname);
 
-  useEffect(() => {
-      if (rotasPublicas.includes(location.pathname)) return;
+useEffect(() => {
+  if (!precisaViews) return;
 
-    const carregarViews = async () => {
-      try {
-        const [response] = await Promise.all([
-          Api.CallEndpoint("UsuarioView/me", "GET"),
-        ]);
+  const carregarViews = async () => {
+    try {
+      const response = await Api.CallEndpoint("UsuarioView/me", "GET");
+      localStorage.setItem("views", JSON.stringify(response));
+    } catch (error) {
+      console.error("Erro ao carregar permissões:", error);
+    }
+  };
 
-        localStorage.setItem("views", JSON.stringify(response));
-      } catch (error) {
-        console.error("Erro ao carregar permissões:", error);
-      }
-    };
+  carregarViews();
+  const intervalo = setInterval(carregarViews, 15000);
 
-    carregarViews();
-
-    const intervalo = setInterval(() => {
-      carregarViews();
-    }, 30000);
-
-    return () => clearInterval(intervalo);
-  }, [location.pathname]);
+  return () => clearInterval(intervalo);
+}, [precisaViews]);
 
   return (
     <Routes>
