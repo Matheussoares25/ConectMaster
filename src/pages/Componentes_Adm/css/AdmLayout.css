@@ -1,0 +1,93 @@
+.adm-panel-layout {
+  width: 100%;
+}
+
+.adm-sidebar {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  min-height: 100vh;
+}
+
+.adm-panel-content,
+.adm-page-content {
+  min-width: 0;
+}
+
+.adm-page-content > .panel-wrapper > .d-flex {
+  min-height: 0 !important;
+  flex-direction: column;
+}
+
+.adm-page-content > .panel-wrapper > .d-flex > .home-sidebar {
+  width: 100%;
+  min-height: auto;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.adm-page-content > .panel-wrapper > .d-flex > .home-sidebar > div:first-child > .d-flex,
+.adm-page-content > .panel-wrapper > .d-flex > .home-sidebar > .home-sidebar-footer,
+.adm-page-content > .panel-wrapper > .d-flex > .home-sidebar > div.border-top {
+  display: none !important;
+}
+
+.adm-page-content > .panel-wrapper > .d-flex > .home-sidebar .nav {
+  flex-direction: row !important;
+  flex-wrap: wrap;
+  gap: 8px !important;
+  margin-bottom: 18px;
+  padding: 5px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+}
+
+.adm-page-content > .panel-wrapper > .d-flex > .home-sidebar .nav-item {
+  flex: 0 1 auto;
+}
+
+.adm-page-content > .panel-wrapper > .d-flex > .home-sidebar .panel-nav-link {
+  min-height: 40px;
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  white-space: nowrap;
+}
+
+.adm-page-content > .panel-wrapper > .d-flex > .home-sidebar .panel-nav-link.active::before {
+  display: none;
+}
+
+.adm-page-content > .panel-wrapper > .d-flex > main.panel-content {
+  min-width: 0;
+  width: 100%;
+  padding: 0 !important;
+  overflow: visible;
+}
+
+@media (max-width: 900px) {
+  .adm-sidebar {
+    position: static;
+    height: auto;
+    min-height: auto;
+    border-right: 0;
+    border-bottom: 1px solid var(--border-card);
+  }
+
+  .adm-panel-content {
+    padding: 24px !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .adm-panel-content {
+    padding: 16px !important;
+  }
+
+  .adm-page-content > .panel-wrapper > .d-flex > .home-sidebar .nav-item {
+    flex: 1 1 100%;
+  }
+}

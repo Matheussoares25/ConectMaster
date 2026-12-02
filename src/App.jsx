@@ -20,6 +20,12 @@ import HistoricoChamadosCompras from "./pages/Componentes_Compras/Componentes/Hi
 import ChamadosComprasStandby from "./pages/Componentes_Adm/Componentes/Standby/Standby";
 import ControlePortaria from "./pages/Portaria/ControlePortaria";
 import FormularioP from "./pages/Portaria/FormularioP";
+import CadastroDeValvulasEFrascos from "./pages/Componentes_Comercial/componentes/CadastroDeValvulasEFrascos/CadastroDeValvulasEFrascosPage";
+import FormularioRepresentantes from "./pages/Componentes_Comercial/componentes/FormularioRepresentantes/FormularioRepresentantesPage";
+import HistoricoPedidosPage from "./pages/Componentes_Comercial/componentes/HistoricoPedidos/HistoricoPedidosPage";
+import TILayout from "./pages/Componentes_TI/TILayout";
+import ComprasLayout from "./pages/Componentes_Compras/ComprasLayout";
+import AdmLayout from "./pages/Componentes_Adm/AdmLayout";
 
 function AppContent() {
   const location = useLocation();
@@ -62,7 +68,7 @@ useEffect(() => {
         path="/painelControle"
         element={
           <PrivateRoute>
-            <PainelControle />
+            <AdmLayout activeId="painelcontrole"><PainelControle /></AdmLayout>
           </PrivateRoute>
         }
       />
@@ -70,7 +76,7 @@ useEffect(() => {
         path="/chamadoscomprasstandby"
         element={
           <PrivateRoute>
-            <ChamadosComprasStandby />
+            <AdmLayout activeId="historicostandby"><ChamadosComprasStandby /></AdmLayout>
           </PrivateRoute>
         }
       />
@@ -79,7 +85,7 @@ useEffect(() => {
         path="/abrirChamado"
         element={
           <PrivateRoute>
-            <AbrirChamado />
+            <TILayout activeId="abrirchamado"><AbrirChamado /></TILayout>
           </PrivateRoute>
         }
       />
@@ -87,7 +93,7 @@ useEffect(() => {
         path="/dpmoveis"
         element={
           <PrivateRoute>
-            <DpMoveisPage />
+            <TILayout activeId="dpmoveis"><DpMoveisPage /></TILayout>
           </PrivateRoute>
         }
       />
@@ -95,16 +101,23 @@ useEffect(() => {
         path="/emails"
         element={
           <PrivateRoute>
-            <EmailsPage />
+            <TILayout activeId="emails"><EmailsPage /></TILayout>
           </PrivateRoute>
         }
       />
-      <Route path="/historicochamados" element={<HistoricoChamados />} />
+      <Route
+        path="/historicochamados"
+        element={
+          <PrivateRoute>
+            <TILayout activeId="historicochamados"><HistoricoChamados /></TILayout>
+          </PrivateRoute>
+        }
+      />
       <Route
         path="/abrirchamadocompras"
         element={
           <PrivateRoute>
-            <AbrirChamadoCompras />
+            <ComprasLayout activeId="abrirchamadocompras"><AbrirChamadoCompras /></ComprasLayout>
           </PrivateRoute>
         }
       />
@@ -112,7 +125,7 @@ useEffect(() => {
         path="/historicochamadoscompras"
         element={
           <PrivateRoute>
-            <HistoricoChamadosCompras />
+            <ComprasLayout activeId="historicochamadocompras"><HistoricoChamadosCompras /></ComprasLayout>
           </PrivateRoute>
         }
       />
@@ -121,7 +134,7 @@ useEffect(() => {
         path="/AbrirOrdemServico"
         element={
           <PrivateRoute>
-            <AbrirServico />
+            <AdmLayout activeId="ordemservico"><AbrirServico /></AdmLayout>
           </PrivateRoute>
         }
       />
@@ -130,7 +143,7 @@ useEffect(() => {
         path="/HistoricoOrdemServico"
         element={
           <PrivateRoute>
-            <HistoricoServiços />
+            <AdmLayout activeId="servicosgeral"><HistoricoServiços /></AdmLayout>
           </PrivateRoute>
         }
       />
@@ -151,6 +164,46 @@ useEffect(() => {
         }
       />
       <Route path="/FormularioP" element={<FormularioP />} />
+      <Route
+        path="/cadastrodevalvulasefrascos"
+        element={
+          <PrivateRoute>
+            <CadastroDeValvulasEFrascos />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/formulariorepresentantes"
+        element={
+          <PrivateRoute>
+            <FormularioRepresentantes />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/historicopedidos"
+        element={
+          <PrivateRoute>
+            <HistoricoPedidosPage />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/catalogo-comercial"
+        element={
+          <PrivateRoute>
+            <CadastroDeValvulasEFrascos />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/pedidos-representantes"
+        element={
+          <PrivateRoute>
+            <FormularioRepresentantes />
+          </PrivateRoute>
+        }
+      />
     </Routes>
   );
 }

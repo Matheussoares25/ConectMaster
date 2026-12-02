@@ -42,7 +42,7 @@ export default function AcessosGeral({ idContent }) {
     <>
       <div className="Acesso-welcome">
         <h1 className="Acesso-title">Olá, {user?.nome || "bem-vindo de volta"}</h1>
-        <p className="Acesso-subtitle">Recursos disponíveis</p>
+        <p className="Acesso-subtitle">{visibleItems.length === 0 ? "Você não tem acesso a nenhum recurso" : visibleItems.length} recursos disponíveis</p>
       </div>
 
       <div className="Acesso-grid">

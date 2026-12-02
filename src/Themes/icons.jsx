@@ -112,7 +112,6 @@ export const icons = {
     </svg>
   ),
 
-
   noticia: (
     <svg
       viewBox="0 0 24 24"
@@ -272,6 +271,22 @@ export const icons = {
         fillRule="evenodd"
         clipRule="evenodd"
         d="M4,4 L4,3 C4,1.89543 4.89543,1 6,1 L10,1 C11.1046,1 12,1.895431 12,3 L12,4 L14,4 C15.1046,4 16,4.89543 16,6 L16,13 C16,14.1046 15.1046,15 14,15 L2,15 C0.895431,15 0,14.1046 0,13 L0,6 C0,4.89543 0.895431,4 2,4 L4,4 Z M6,3 L10,3 L10,4 L6,4 L6,3 Z M2,6 L2,8 L14,8 L14,6 L2,6 Z M2,₁₃ L2,₁₀ L7,₁₀ L7,₁１ L9,₁１ L9,₁₀ L₁₄,₁₀ L₁₄,₁₃ L₂,₁₃ Z"
+      />
+    </svg>
+  ),
+
+  comercial: (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      width="16"
+      height="16"
+      fill="currentColor"
+      class="bi bi-bag-check-fill"
+      viewBox="0 0 16 16"
+    >
+      <path
+        fill-rule="evenodd"
+        d="M10.5 3.5a2.5 2.5 0 0 0-5 0V4h5zm1 0V4H15v10a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V4h3.5v-.5a3.5 3.5 0 1 1 7 0m-.646 5.354a.5.5 0 0 0-.708-.708L7.5 10.793 6.354 9.646a.5.5 0 1 0-.708.708l1.5 1.5a.5.5 0 0 0 .708 0z"
       />
     </svg>
   ),

@@ -50,6 +50,12 @@ const sidebarItems = [
     idContent: 2,
   },
   {
+    id: "comercial",
+    title: "Comercial",
+    icon: icons.comercial,
+    content: <AcessosGeral idContent={7} />,
+  },
+  {
     id: "adm",
     title: "ADM",
     icon: icons.adm,
