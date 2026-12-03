@@ -139,7 +139,7 @@ html, body, #root {
   --bg-card-hover: #f6fef9;
   --bg-glass: transparent;
   --bg-sidebar: #0f1b2d; /* menu lateral azul-marinho, como no mockup */
-  --bg-table-hover: #28a533;
+  --bg-table-hover: #ffffff;
 
   --border-card: #1766dd;
   --border-soft: #e8edf4;
@@ -147,7 +147,7 @@ html, body, #root {
 
   --text-primary-contrast: #ffffff;
   --text-primary: #1b2635;
-  --text-secondary: #c3ccc2;
+  --text-secondary: #fcfcfc;
   --text-muted: #96a1b1;
   --text-disabled: #9aa5b4;
 
