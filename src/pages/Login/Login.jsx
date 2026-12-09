@@ -1,5 +1,5 @@
 // src/pages/Login.jsx
-import React, { useState, useEffect, use } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
 
@@ -13,10 +13,14 @@ export default function Login() {
   const [email, setEmail] = useState("");
   const [senha, setSenha] = useState("");
   const [mostrarSenha, setMostrarSenha] = useState(false);
+  const [carregando, setCarregando] = useState(false);
+  const requisicaoEmAndamento = useRef(false);
   const navigate = useNavigate();
 
   const handleLogin = async (e) => {
     e.preventDefault();
+
+    if (requisicaoEmAndamento.current) return;
 
     if (!email || !senha) {
       Swal.fire({
@@ -30,6 +34,9 @@ export default function Login() {
       return;
     }
 
+    requisicaoEmAndamento.current = true;
+    setCarregando(true);
+
     try {
       const resposta = await Api.CallEndpoint("LoginCad/login", "POST", {
         email,
@@ -40,7 +47,7 @@ export default function Login() {
       sessionStorage.setItem("token", resposta.token);
       sessionStorage.setItem("user", JSON.stringify(resposta.user));
 
-      Swal.fire({
+      await Swal.fire({
         icon: "success",
         title: "Bem-vindo!",
         text: "Login realizado com sucesso.",
@@ -48,9 +55,8 @@ export default function Login() {
         color: "#fff",
         confirmButtonColor: "#2f6fed",
         timer: 2000,
-      }).then(() => {
-        navigate("/Home");
       });
+      navigate("/Home");
     } catch (error) {
       Swal.fire({
         icon: "error",
@@ -60,6 +66,9 @@ export default function Login() {
         color: "#fff",
         confirmButtonColor: "#2f6fed",
       });
+    } finally {
+      requisicaoEmAndamento.current = false;
+      setCarregando(false);
     }
   };
 
@@ -130,8 +139,13 @@ export default function Login() {
             </div>
           </div>
 
-          <button type="submit" className="auth-button">
-            Entrar
+          <button
+            type="submit"
+            className="auth-button"
+            disabled={carregando}
+            aria-busy={carregando}
+          >
+            {carregando ? "Entrando..." : "Entrar"}
           </button>
         </form>
 

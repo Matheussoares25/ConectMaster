@@ -191,11 +191,13 @@
 
 .gu-table {
   --bs-table-bg: transparent;
+
   color: var(--text-secondary);
   font-size: 14px;
 }
 
 .gu-table thead th {
+ --bs-table-bg: transparent;
   font-size: 12px;
   font-weight: 600;
   text-transform: uppercase;
@@ -208,6 +210,7 @@
 }
 
 .gu-table td {
+    --bs-table-bg: transparent;
   border-color: var(--border-soft);
   vertical-align: middle;
   padding-top: 12px;

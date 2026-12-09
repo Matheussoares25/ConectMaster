@@ -4,6 +4,11 @@ const TEMAS = [
   { id: "principal", nome: "Padrão" },
   { id: "escuro", nome: "Escuro" },
   { id: "Master", nome: "Master" },
+  { id: "oceano", nome: "Oceano" },
+  { id: "floresta", nome: "Floresta" },
+  { id: "ametista", nome: "Ametista" },
+  { id: "claro", nome: "Claro" },
+  { id: "sunset", nome: "Sunset" },
 ];
 
 export default function SeletorTema() {
