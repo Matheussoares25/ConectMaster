@@ -191,14 +191,13 @@
 
 .gu-table {
   --bs-table-bg: transparent;
-
   color: var(--text-secondary);
-  font-size: 14px;
+  font-size: 16px;
+  
 }
 
 .gu-table thead th {
- --bs-table-bg: transparent;
-  font-size: 12px;
+  font-size: 14px;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -207,10 +206,15 @@
   white-space: nowrap;
   padding-top: 10px;
   padding-bottom: 10px;
+
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg-page);
 }
 
 .gu-table td {
-    --bs-table-bg: transparent;
+  --bs-table-bg: transparent;
   border-color: var(--border-soft);
   vertical-align: middle;
   padding-top: 12px;
@@ -218,7 +222,7 @@
 }
 
 .gu-table tbody tr:hover {
-  background: var(--bg-card-hover);
+  background: var(--bg-table-hover);
 }
 
 .gu-table td.text-break {
@@ -245,6 +249,7 @@
 .gu-btn-secondary:disabled {
   cursor: not-allowed;
   opacity: 0.6;
+ 
 }
 
 /* ===== RESPONSIVO ===== */
@@ -465,7 +470,7 @@ select.gu-input {
 .gu-badge {
   display: inline-block;
   background: var(--bg-selector);
-  color: var(--color-primary) !important;
+  color: var(--text-secondary) !important;
   font-size: 12px;
   font-weight: 600;
   padding: 3px 10px;
