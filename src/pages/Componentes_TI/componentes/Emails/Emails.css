@@ -23,7 +23,43 @@
 }
 
 .emails-table {
-  min-width: 700px;
+  min-width: 740px;
+}
+
+.emails-page .dp-moveis-table-wrap {
+  max-height: 65vh;
+  overflow: auto;
+}
+
+.emails-table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--bg-page);
+}
+
+.emails-list-tools {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 12px;
+  width: min(100%, 620px);
+}
+
+.emails-selection-column {
+  width: 44px;
+  text-align: center;
+}
+
+.emails-selection-column input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--dp-accent);
+  cursor: pointer;
+}
+
+.emails-selection-column input:disabled {
+  cursor: wait;
 }
 
 .emails-mail-link {
@@ -39,5 +75,16 @@
 @media (max-width: 700px) {
   .emails-form-grid {
     grid-template-columns: 1fr;
+  }
+
+  .emails-list-tools {
+    align-items: stretch;
+    flex-direction: column-reverse;
+    width: 100%;
+  }
+
+  .dp-moveis-list-heading {
+    align-items: stretch;
+    flex-direction: column;
   }
 }
