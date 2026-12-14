@@ -154,7 +154,10 @@ export default function Login() {
           <a
             href="#"
             className="signup-link"
-            onClick={(e) => e.preventDefault()}
+            onClick={(e) => {
+              e.preventDefault();
+              navigate("/solicitar-suporte");
+            }}
           >
             Solicitar ao Time de TI
           </a>

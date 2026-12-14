@@ -7,6 +7,7 @@ import "./css/TILayout.css";
 const itensMenu = [
   { id: "abrirchamado", titulo: "Abrir chamado", rota: "/abrirChamado", views: ["abrirchamado"] },
   { id: "historicochamados", titulo: "Histórico de chamados", rota: "/historicochamados", views: ["historicochamados"] },
+  { id: "historicosuporte", titulo: "Solicitações de Suporte", rota: "/historicosuporte", views: ["historicosuporte"] },
   { id: "dpmoveis", titulo: "Dp Móveis", rota: "/dpmoveis", views: ["dpmoveis", "cadastrodpmovel", "listadpmovel"] },
   { id: "emails", titulo: "Gerenciar e-mails", rota: "/emails", views: ["ti", "cadastroemail", "listaemails"] },
 ];

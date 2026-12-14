@@ -26,30 +26,32 @@ import HistoricoPedidosPage from "./pages/Componentes_Comercial/componentes/Hist
 import TILayout from "./pages/Componentes_TI/TILayout";
 import ComprasLayout from "./pages/Componentes_Compras/ComprasLayout";
 import AdmLayout from "./pages/Componentes_Adm/AdmLayout";
+import HistoricoSuporte from "./pages/Componentes_TI/componentes/HistoricoSuporte/HistoricoSuporte";
+import SolicitacaoSuporte from "./pages/Login/SolicitarSuporte";
 
 function AppContent() {
   const location = useLocation();
   const navigate = useNavigate();
-  const rotasPublicas = ["/", "/FormularioP"];
+  const rotasPublicas = ["/", "/FormularioP", "/solicitar-suporte"];
   const precisaViews = !rotasPublicas.includes(location.pathname);
 
-useEffect(() => {
-  if (!precisaViews) return;
+  useEffect(() => {
+    if (!precisaViews) return;
 
-  const carregarViews = async () => {
-    try {
-      const response = await Api.CallEndpoint("UsuarioView/me", "GET");
-      localStorage.setItem("views", JSON.stringify(response));
-    } catch (error) {
-      console.error("Erro ao carregar permissões:", error);
-    }
-  };
+    const carregarViews = async () => {
+      try {
+        const response = await Api.CallEndpoint("UsuarioView/me", "GET");
+        localStorage.setItem("views", JSON.stringify(response));
+      } catch (error) {
+        console.error("Erro ao carregar permissões:", error);
+      }
+    };
 
-  carregarViews();
-  const intervalo = setInterval(carregarViews, 15000);
+    carregarViews();
+    const intervalo = setInterval(carregarViews, 15000);
 
-  return () => clearInterval(intervalo);
-}, [precisaViews]);
+    return () => clearInterval(intervalo);
+  }, [precisaViews]);
 
   return (
     <Routes>
@@ -68,7 +70,9 @@ useEffect(() => {
         path="/painelControle"
         element={
           <PrivateRoute>
-            <AdmLayout activeId="painelcontrole"><PainelControle /></AdmLayout>
+            <AdmLayout activeId="painelcontrole">
+              <PainelControle />
+            </AdmLayout>
           </PrivateRoute>
         }
       />
@@ -76,16 +80,32 @@ useEffect(() => {
         path="/chamadoscomprasstandby"
         element={
           <PrivateRoute>
-            <AdmLayout activeId="historicostandby"><ChamadosComprasStandby /></AdmLayout>
+            <AdmLayout activeId="historicostandby">
+              <ChamadosComprasStandby />
+            </AdmLayout>
           </PrivateRoute>
         }
       />
 
+      <Route path="/solicitar-suporte" element={<SolicitacaoSuporte />} />
+
+      <Route
+        path="/historicosuporte"
+        element={
+          <PrivateRoute>
+            <TILayout activeId="historicosuporte">
+              <HistoricoSuporte />
+            </TILayout>
+          </PrivateRoute>
+        }
+      />
       <Route
         path="/abrirChamado"
         element={
           <PrivateRoute>
-            <TILayout activeId="abrirchamado"><AbrirChamado /></TILayout>
+            <TILayout activeId="abrirchamado">
+              <AbrirChamado />
+            </TILayout>
           </PrivateRoute>
         }
       />
@@ -93,7 +113,9 @@ useEffect(() => {
         path="/dpmoveis"
         element={
           <PrivateRoute>
-            <TILayout activeId="dpmoveis"><DpMoveisPage /></TILayout>
+            <TILayout activeId="dpmoveis">
+              <DpMoveisPage />
+            </TILayout>
           </PrivateRoute>
         }
       />
@@ -101,7 +123,9 @@ useEffect(() => {
         path="/emails"
         element={
           <PrivateRoute>
-            <TILayout activeId="emails"><EmailsPage /></TILayout>
+            <TILayout activeId="emails">
+              <EmailsPage />
+            </TILayout>
           </PrivateRoute>
         }
       />
@@ -109,7 +133,9 @@ useEffect(() => {
         path="/historicochamados"
         element={
           <PrivateRoute>
-            <TILayout activeId="historicochamados"><HistoricoChamados /></TILayout>
+            <TILayout activeId="historicochamados">
+              <HistoricoChamados />
+            </TILayout>
           </PrivateRoute>
         }
       />
@@ -117,7 +143,9 @@ useEffect(() => {
         path="/abrirchamadocompras"
         element={
           <PrivateRoute>
-            <ComprasLayout activeId="abrirchamadocompras"><AbrirChamadoCompras /></ComprasLayout>
+            <ComprasLayout activeId="abrirchamadocompras">
+              <AbrirChamadoCompras />
+            </ComprasLayout>
           </PrivateRoute>
         }
       />
@@ -125,7 +153,9 @@ useEffect(() => {
         path="/historicochamadoscompras"
         element={
           <PrivateRoute>
-            <ComprasLayout activeId="historicochamadocompras"><HistoricoChamadosCompras /></ComprasLayout>
+            <ComprasLayout activeId="historicochamadocompras">
+              <HistoricoChamadosCompras />
+            </ComprasLayout>
           </PrivateRoute>
         }
       />
@@ -134,7 +164,9 @@ useEffect(() => {
         path="/AbrirOrdemServico"
         element={
           <PrivateRoute>
-            <AdmLayout activeId="ordemservico"><AbrirServico /></AdmLayout>
+            <AdmLayout activeId="ordemservico">
+              <AbrirServico />
+            </AdmLayout>
           </PrivateRoute>
         }
       />
@@ -143,7 +175,9 @@ useEffect(() => {
         path="/HistoricoOrdemServico"
         element={
           <PrivateRoute>
-            <AdmLayout activeId="servicosgeral"><HistoricoServiços /></AdmLayout>
+            <AdmLayout activeId="servicosgeral">
+              <HistoricoServiços />
+            </AdmLayout>
           </PrivateRoute>
         }
       />
@@ -164,6 +198,7 @@ useEffect(() => {
         }
       />
       <Route path="/FormularioP" element={<FormularioP />} />
+
       <Route
         path="/cadastrodevalvulasefrascos"
         element={

@@ -88,6 +88,15 @@ export  const menuItems = [
     route: "/historicochamados",
   },
   {
+    id: "historicosuporte",
+    idContent: 3,
+    title: "Solicitações de Suporte",
+    description: "Acompanhe e responda solicitações de ajuda de acesso",
+    icon: icons.chamado,
+    color: "info",
+    route: "/historicosuporte",
+  },
+  {
     id: "dpmoveis",
     idContent: 3,
     title: "Dp Móveis",

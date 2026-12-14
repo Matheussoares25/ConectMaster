@@ -59,21 +59,18 @@ class Api {
             if (!response.ok) {
                 const erro = await response.json();
 
-                if (erro.message.includes('aceite os Termos para prosseguir')) {
+                if (erro.message?.includes('aceite os Termos para prosseguir')) {
                     return {
                         termosPendentes: true,
                         mensagem: erro.message
                     };
                 }
 
-                if (response.status == 401) {
+                if (response.status === 401) {
                     throw new Error('Senha ou login incorretos.');
                 }
 
-                if (response.status === 401) {
-                    throw new Error('Sua sessão expirou, faca login novamente.');
-                }
-
+                throw new Error(erro?.message || `Erro ${response.status}: ${response.statusText}`);
             }
 
             return await response.json();
