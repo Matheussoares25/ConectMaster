@@ -1,6 +1,8 @@
 import React, { useEffect, useState } from "react";
 import Api from "../../../../../../Services/EndPoint";
 import Swal from "sweetalert2";
+import Button from "../../../../../../components/common/Button";
+
 import {
   BarChart,
   Bar,
@@ -46,12 +48,12 @@ export default function HistoricoServicos() {
       }
 
       console.log(servicoEditando, status);
-      if (status === "Concluído") {
+      if (status === "ConcluÃ­do") {
         await Api.CallEndpoint(`Servicos/${id}/fechar`, "PUT", { status });
         await carregarServicos();
         Swal.fire({
           icon: "success",
-          title: "Serviço concluído com sucesso!",
+          title: "ServiÃ§o concluÃ­do com sucesso!",
           background: "#141826",
           color: "#fff",
           confirmButtonColor: "#2f6fed",
@@ -98,8 +100,8 @@ export default function HistoricoServicos() {
   const ApagarServico = async (id) => {
     Swal.fire({
       icon: "question",
-      title: "Apagar Serviço",
-      text: "Tem certeza que deseja apagar este serviço?",
+      title: "Apagar ServiÃ§o",
+      text: "Tem certeza que deseja apagar este serviÃ§o?",
       showCancelButton: true,
       confirmButtonText: "Sim, apagar",
       cancelButtonText: "Cancelar",
@@ -116,7 +118,7 @@ export default function HistoricoServicos() {
       await carregarServicos();
       Swal.fire({
         icon: "success",
-        title: "Serviço apagado com sucesso!",
+        title: "ServiÃ§o apagado com sucesso!",
         background: "#141826",
         color: "#fff",
         confirmButtonColor: "#2f6fed",
@@ -134,11 +136,11 @@ export default function HistoricoServicos() {
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
-    const v = (x) => (x === null || x === undefined || x === "" ? "—" : esc(x));
-    const d = (x) => (x ? new Date(x).toLocaleString("pt-BR") : "—");
+    const v = (x) => (x === null || x === undefined || x === "" ? "â€”" : esc(x));
+    const d = (x) => (x ? new Date(x).toLocaleString("pt-BR") : "â€”");
     const m = (x) =>
       x == null
-        ? "—"
+        ? "â€”"
         : Number(x).toLocaleString("pt-BR", {
             style: "currency",
             currency: "BRL",
@@ -148,7 +150,7 @@ export default function HistoricoServicos() {
 
     Swal.fire({
       icon: "info",
-      title: "Detalhes do Serviço",
+      title: "Detalhes do ServiÃ§o",
       width: 700,
       background: "#141826",
       color: "#fff",
@@ -156,33 +158,33 @@ export default function HistoricoServicos() {
       html: `
     <div style="text-align:left;max-height:60vh;overflow-y:auto">
       ${linha("ID", s.id)}
-      ${linha("Título", v(s.titulo))}
+      ${linha("TÃ­tulo", v(s.titulo))}
       ${linha("E-mail", v(s.email))}
       ${linha("Setor", v(s.setor))}
       ${linha("Categoria", v(s.categoria))}
       ${linha("Prioridade", v(s.prioridade))}
       ${linha("Status", v(s.status))}
-      ${linha("Descrição", v(s.descricao))}
+      ${linha("DescriÃ§Ã£o", v(s.descricao))}
       <hr>
       ${linha("Cliente", v(s.clienteNome))}
       ${linha("Documento", v(s.clienteDocumento))}
       ${linha("Telefone", v(s.clienteTelefone))}
       ${linha("Contato", v(s.clienteContato))}
       <hr>
-      ${linha("Descrição da carga", v(s.descricaoCarga))}
+      ${linha("DescriÃ§Ã£o da carga", v(s.descricaoCarga))}
       ${linha("Natureza", v(s.naturezaCarga))}
       ${linha("Peso bruto", v(s.pesoBruto))}
       ${linha("Volume", v(s.volume))}
       ${linha("Qtd. volumes", v(s.qtdVolumes))}
       ${linha("Valor da mercadoria", m(s.valorMercadoria))}
       <hr>
-      ${linha("Endereço de coleta", v(s.enderecoColeta))}
+      ${linha("EndereÃ§o de coleta", v(s.enderecoColeta))}
       ${linha("Data de coleta", d(s.dataColeta))}
-      ${linha("Endereço de entrega", v(s.enderecoEntrega))}
+      ${linha("EndereÃ§o de entrega", v(s.enderecoEntrega))}
       ${linha("Data de entrega", d(s.dataEntrega))}
       <hr>
       ${linha("Placa", v(s.placaVeiculo))}
-      ${linha("Tipo de veículo", v(s.tipoVeiculo))}
+      ${linha("Tipo de veÃ­culo", v(s.tipoVeiculo))}
       ${linha("Motorista", v(s.motoristaNome))}
       ${linha("Tel. motorista", v(s.motoristaTelefone))}
       <hr>
@@ -192,7 +194,7 @@ export default function HistoricoServicos() {
       ${linha("Forma de pagamento", v(s.formaPagamento))}
       <hr>
       ${linha("Abertura", d(s.dataAbertura))}
-      ${linha("Última alteração", d(s.dataAlteracao))}
+      ${linha("Ãšltima alteraÃ§Ã£o", d(s.dataAlteracao))}
       ${linha("Fechamento", d(s.dataFechamento))}
     </div>`,
     });
@@ -222,7 +224,7 @@ export default function HistoricoServicos() {
   ).length;
   const Finalizados = servicos.filter((s) => s.status === "Finalizado").length;
 
-  const prioridadeLabel = { 1: "Baixa", 2: "Média", 3: "Alta", 4: "Crítica" };
+  const prioridadeLabel = { 1: "Baixa", 2: "MÃ©dia", 3: "Alta", 4: "CrÃ­tica" };
 
   const dadosStatus = [
     {
@@ -263,7 +265,7 @@ export default function HistoricoServicos() {
   const classePrioridade = (p) => `hc-badge hc-badge--prioridade-${p}`;
 
   const formatarData = (data) => {
-    if (!data) return "—";
+    if (!data) return "â€”";
     const d = new Date(data);
     return `${d.toLocaleDateString("pt-BR")} ${d.toLocaleTimeString("pt-BR", {
       hour: "2-digit",
@@ -275,17 +277,17 @@ export default function HistoricoServicos() {
     <div className="hc-wrapper adm-services-history">
       <div className="mb-4">
         <h2 className="h4 fw-bold mb-1 hc-text-primary">
-          Histórico de Serviços
+          HistÃ³rico de ServiÃ§os
         </h2>
-        <p className="hc-text-muted mb-0">Consulte serviços em abertos</p>
+        <p className="hc-text-muted mb-0">Consulte serviÃ§os em abertos</p>
       </div>
 
-      {/* ===== CARDS DE MÉTRICAS ===== */}
+      {/* ===== CARDS DE MÃ‰TRICAS ===== */}
       <div className="row g-3 mb-4">
         <div className="col-6 col-md-3">
           <div className="hc-card p-3">
             <p className="hc-text-muted mb-1 hc-metric-label">
-              Total de Serviços
+              Total de ServiÃ§os
             </p>
             <h3 className="hc-text-primary fw-bold mb-0">{total}</h3>
           </div>
@@ -327,7 +329,7 @@ export default function HistoricoServicos() {
         </div>
       </div>
 
-      {/* ===== GRÁFICO POR PRIORIDADE ===== */}
+      {/* ===== GRÃFICO POR PRIORIDADE ===== */}
       <div className="hc-card p-4 mb-4">
         <div
           className="d-flex justify-content-between align-items-center"
@@ -360,10 +362,10 @@ export default function HistoricoServicos() {
         )}
       </div>
 
-      {/* ===== LISTA DE SERVIÇOS ===== */}
+      {/* ===== LISTA DE SERVIÃ‡OS ===== */}
       <div className="hc-card p-4">
         <h3 className="h6 fw-semibold mb-3 hc-text-primary">
-          Serviços registrados
+          ServiÃ§os registrados
         </h3>
 
         <div className="row g-2 mb-3">
@@ -371,7 +373,7 @@ export default function HistoricoServicos() {
             <input
               type="text"
               className="form-control hc-input"
-              placeholder="Buscar por título ou categoria..."
+              placeholder="Buscar por tÃ­tulo ou categoria..."
               value={filtroTexto}
               onChange={(e) => setFiltroTexto(e.target.value)}
             />
@@ -400,33 +402,33 @@ export default function HistoricoServicos() {
             >
               <option value="">Todas as prioridades</option>
               <option value="1">Baixa</option>
-              <option value="2">Média</option>
+              <option value="2">MÃ©dia</option>
               <option value="3">Alta</option>
-              <option value="4">Crítica</option>
+              <option value="4">CrÃ­tica</option>
             </select>
           </div>
         </div>
 
         {carregando ? (
-          <p className="hc-text-muted mb-0">Carregando serviços...</p>
+          <p className="hc-text-muted mb-0">Carregando serviÃ§os...</p>
         ) : servicosFiltrados.length === 0 ? (
-          <p className="hc-text-muted mb-0">Nenhum serviço encontrado.</p>
+          <p className="hc-text-muted mb-0">Nenhum serviÃ§o encontrado.</p>
         ) : (
           <div className="table-responsive">
             <table className="table hc-table align-middle mb-0">
               <thead>
                 <tr>
                   <th>ID</th>
-                  <th>Título</th>
-                  <th>Usuário / email </th>
+                  <th>TÃ­tulo</th>
+                  <th>UsuÃ¡rio / email </th>
                   <th>Departamento</th>
                   <th>Categoria</th>
                   <th>Prioridade</th>
                   <th>Status</th>
 
-                  <th className="text-end">Ações</th>
+                  <th className="text-end">AÃ§Ãµes</th>
                   <th>Data de abertura</th>
-                  <th>Data de conclusão</th>
+                  <th>Data de conclusÃ£o</th>
                 </tr>
               </thead>
               <tbody>
@@ -465,12 +467,12 @@ export default function HistoricoServicos() {
                             </select>
                           </td>
                           <td className="text-end">
-                            <button
+                            <Button
                               className="btn btn-sm btn-outline-secondary"
                               onClick={() => setServicoEditando(null)}
                             >
                               Cancelar
-                            </button>
+                            </Button>
                           </td>
                         </React.Fragment>
                       ) : (
@@ -485,27 +487,27 @@ export default function HistoricoServicos() {
                             </span>
                           </td>
                           <td className="text-end">
-                            <button
+                            <Button
                               className="btn btn-sm hc-btn-icon"
                               title="Editar status"
                               onClick={() => setServicoEditando(servico)}
                             >
-                              ✎
-                            </button>
-                            <button
+                              âœŽ
+                            </Button>
+                            <Button
                               className="btn btn-sm hc-btn-icon"
-                              title="Apagar serviço"
+                              title="Apagar serviÃ§o"
                               onClick={() => ApagarServico(servico.id)}
                             >
-                              🗑
-                            </button>
-                            <button
+                              ðŸ—‘
+                            </Button>
+                            <Button
                               className="btn btn-sm hc-btn-icon"
                               title="Visualizar detalhes"
                               onClick={() => DetalhesServico(servico.id)}
                             >
-                              🕒
-                            </button>
+                              ðŸ•’
+                            </Button>
                           </td>
                         </React.Fragment>
                       )}
@@ -523,7 +525,7 @@ export default function HistoricoServicos() {
         )}
 
         <p className="hc-text-muted mb-0 hc-footer-count">
-          Exibindo {servicosFiltrados.length} de {servicos.length} serviço(s).
+          Exibindo {servicosFiltrados.length} de {servicos.length} serviÃ§o(s).
         </p>
       </div>
     </div>

@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import Api from "../../Services/EndPoint";
+import Button from "../../components/common/Button";
 import "./FormularioP.css";
 
 const formularioInicial = {
@@ -32,11 +33,15 @@ export default function FormularioP() {
       try {
         const resposta = await Api.CallEndpoint("Veiculos", "GET");
         if (!Array.isArray(resposta)) {
-          throw new Error("A resposta da lista de veículos está em formato inválido.");
+          throw new Error(
+            "A resposta da lista de veículos está em formato inválido."
+          );
         }
         setVeiculos(resposta);
       } catch (error) {
-        setErroVeiculos(error.message || "Não foi possível carregar os veículos.");
+        setErroVeiculos(
+          error.message || "Não foi possível carregar os veículos."
+        );
         Swal.fire({
           icon: "error",
           title: "Erro ao carregar veículos",
@@ -101,44 +106,93 @@ export default function FormularioP() {
         <header className="formulario-p-header">
           <span className="formulario-p-eyebrow">Portaria</span>
           <h1>Cadastro de coleta</h1>
-          <p>Preencha os dados do motorista e da coleta para registro na portaria.</p>
+          <p>
+            Preencha os dados do motorista e da coleta para registro na
+            portaria.
+          </p>
         </header>
 
         <form className="formulario-p-card" onSubmit={enviarFormulario}>
-          <section className="formulario-p-section" aria-labelledby="formulario-p-motorista">
+          <section
+            className="formulario-p-section"
+            aria-labelledby="formulario-p-motorista"
+          >
             <div className="formulario-p-section-title">
               <span className="formulario-p-step">01</span>
               <div>
                 <h2 id="formulario-p-motorista">Motorista e responsável</h2>
-                <p>Identifique o motorista e quem está registrando a entrada.</p>
+                <p>
+                  Identifique o motorista e quem está registrando a entrada.
+                </p>
               </div>
             </div>
 
             <div className="formulario-p-grid">
               <label className="formulario-p-field">
-                <span>Despachante <b aria-hidden="true">*</b></span>
-                <input autoComplete="name" maxLength={100} name="despachante" onChange={handleChange} required value={formulario.despachante} />
+                <span>
+                  Despachante <b aria-hidden="true">*</b>
+                </span>
+                <input
+                  autoComplete="name"
+                  maxLength={100}
+                  name="despachante"
+                  onChange={handleChange}
+                  required
+                  value={formulario.despachante}
+                />
               </label>
               <label className="formulario-p-field">
-                <span>Nome do motorista <b aria-hidden="true">*</b></span>
-                <input autoComplete="name" maxLength={150} name="motorista" onChange={handleChange} placeholder="Ex.: João da Silva" required value={formulario.motorista} />
+                <span>
+                  Nome do motorista <b aria-hidden="true">*</b>
+                </span>
+                <input
+                  autoComplete="name"
+                  maxLength={150}
+                  name="motorista"
+                  onChange={handleChange}
+                  placeholder="Ex.: João da Silva"
+                  required
+                  value={formulario.motorista}
+                />
               </label>
               <label className="formulario-p-field">
                 <span>CNH</span>
-                <input autoComplete="off" maxLength={30} name="cnh" onChange={handleChange} value={formulario.cnh} />
+                <input
+                  autoComplete="off"
+                  maxLength={30}
+                  name="cnh"
+                  onChange={handleChange}
+                  value={formulario.cnh}
+                />
               </label>
               <label className="formulario-p-field">
                 <span>Telefone / WhatsApp</span>
-                <input autoComplete="tel" inputMode="tel" maxLength={30} name="telefoneMotorista" onChange={handleChange} placeholder="Ex.: (11) 99999-9999" value={formulario.telefoneMotorista} />
+                <input
+                  autoComplete="tel"
+                  inputMode="tel"
+                  maxLength={30}
+                  name="telefoneMotorista"
+                  onChange={handleChange}
+                  placeholder="Ex.: (11) 99999-9999"
+                  value={formulario.telefoneMotorista}
+                />
               </label>
               <label className="formulario-p-field">
                 <span>Transportadora</span>
-                <input maxLength={150} name="transportadora" onChange={handleChange} value={formulario.transportadora} />
+                <input
+                  maxLength={150}
+                  name="transportadora"
+                  onChange={handleChange}
+                  value={formulario.transportadora}
+                />
               </label>
             </div>
           </section>
 
-          <section className="formulario-p-section" aria-labelledby="formulario-p-veiculo">
+          <section
+            className="formulario-p-section"
+            aria-labelledby="formulario-p-veiculo"
+          >
             <div className="formulario-p-section-title">
               <span className="formulario-p-step">02</span>
               <div>
@@ -150,29 +204,58 @@ export default function FormularioP() {
             <div className="formulario-p-grid">
               <label className="formulario-p-field">
                 <span>Tipo do veículo</span>
-                <select disabled={carregandoVeiculos} name="veiculo" onChange={handleChange} value={formulario.veiculo}>
-                  <option value="">{carregandoVeiculos ? "Carregando veículos..." : "Selecione"}</option>
+                <select
+                  disabled={carregandoVeiculos}
+                  name="veiculo"
+                  onChange={handleChange}
+                  value={formulario.veiculo}
+                >
+                  <option value="">
+                    {carregandoVeiculos
+                      ? "Carregando veículos..."
+                      : "Selecione"}
+                  </option>
                   {veiculos.map((veiculo) => (
-                    <option key={veiculo.id} value={veiculo.id}>{veiculo.modelo}</option>
+                    <option key={veiculo.id} value={veiculo.id}>
+                      {veiculo.modelo}
+                    </option>
                   ))}
                 </select>
               </label>
               <label className="formulario-p-field">
                 <span>Veículo aberto?</span>
-                <select name="veiculoAberto" onChange={handleChange} value={formulario.veiculoAberto}>
+                <select
+                  name="veiculoAberto"
+                  onChange={handleChange}
+                  value={formulario.veiculoAberto}
+                >
                   <option value="false">Não</option>
                   <option value="true">Sim</option>
                 </select>
               </label>
               <label className="formulario-p-field">
                 <span>Placa</span>
-                <input autoCapitalize="characters" maxLength={10} name="placa" onChange={handleChange} placeholder="Ex.: ABC1D23" value={formulario.placa} />
+                <input
+                  autoCapitalize="characters"
+                  maxLength={10}
+                  name="placa"
+                  onChange={handleChange}
+                  placeholder="Ex.: ABC1D23"
+                  value={formulario.placa}
+                />
               </label>
             </div>
-            {erroVeiculos && <p className="formulario-p-error" role="alert">{erroVeiculos}</p>}
+            {erroVeiculos && (
+              <p className="formulario-p-error" role="alert">
+                {erroVeiculos}
+              </p>
+            )}
           </section>
 
-          <section className="formulario-p-section" aria-labelledby="formulario-p-coleta">
+          <section
+            className="formulario-p-section"
+            aria-labelledby="formulario-p-coleta"
+          >
             <div className="formulario-p-section-title">
               <span className="formulario-p-step">03</span>
               <div>
@@ -183,8 +266,15 @@ export default function FormularioP() {
 
             <div className="formulario-p-grid">
               <label className="formulario-p-field">
-                <span>Serviço <b aria-hidden="true">*</b></span>
-                <select name="servico" onChange={handleChange} required value={formulario.servico}>
+                <span>
+                  Serviço <b aria-hidden="true">*</b>
+                </span>
+                <select
+                  name="servico"
+                  onChange={handleChange}
+                  required
+                  value={formulario.servico}
+                >
                   <option value="">Selecione</option>
                   <option value="Coleta">Coleta</option>
                   <option value="Retira">Retira</option>
@@ -192,20 +282,33 @@ export default function FormularioP() {
               </label>
               <label className="formulario-p-field">
                 <span>Número da NF / coleta</span>
-                <input maxLength={100} name="numeroNf" onChange={handleChange} value={formulario.numeroNf} />
+                <input
+                  maxLength={100}
+                  name="numeroNf"
+                  onChange={handleChange}
+                  value={formulario.numeroNf}
+                />
               </label>
               <label className="formulario-p-field">
                 <span>Quantidade de volumes</span>
-                <input min="0" name="quantidade" onChange={handleChange} type="number" value={formulario.quantidade} />
+                <input
+                  min="0"
+                  name="quantidade"
+                  onChange={handleChange}
+                  type="number"
+                  value={formulario.quantidade}
+                />
               </label>
             </div>
           </section>
 
           <div className="formulario-p-actions">
-            <p><b>*</b> Campos obrigatórios</p>
-            <button disabled={enviando} type="submit">
+            <p>
+              <b>*</b> Campos obrigatórios
+            </p>
+            <Button disabled={enviando} type="submit">
               {enviando ? "Enviando..." : "Enviar cadastro"}
-            </button>
+            </Button>
           </div>
         </form>
       </div>

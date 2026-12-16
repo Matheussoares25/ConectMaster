@@ -29,7 +29,9 @@ export default function SeletorTema() {
       onChange={(e) => trocar(e.target.value)}
     >
       {TEMAS.map((t) => (
-        <option key={t.id} value={t.id}>{t.nome}</option>
+        <option key={t.id} value={t.id}>
+          {t.nome}
+        </option>
       ))}
     </select>
   );

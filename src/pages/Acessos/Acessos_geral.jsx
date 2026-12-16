@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { menuItems } from "./AcessosConfig.jsx";
-import "./Acessos.css"
+import Button from "../../components/common/Button";
+import "./Acessos.css";
 export default function AcessosGeral({ idContent }) {
   const navigate = useNavigate();
   const [user, setUser] = useState({});
@@ -25,7 +26,7 @@ export default function AcessosGeral({ idContent }) {
           ? item.views.some((view) => viewsLimpa.includes(view))
           : viewsLimpa.includes(item.id);
         return item.idContent === idContent && viewsPermitidas;
-      }),
+      })
     );
     setActiveItem(null);
   }, [idContent]);
@@ -41,13 +42,20 @@ export default function AcessosGeral({ idContent }) {
   return (
     <>
       <div className="Acesso-welcome">
-        <h1 className="Acesso-title">Olá, {user?.nome || "bem-vindo de volta"}</h1>
-        <p className="Acesso-subtitle">{visibleItems.length === 0 ? "Você não tem acesso a nenhum recurso" : visibleItems.length} recursos disponíveis</p>
+        <h1 className="Acesso-title">
+          Olá, {user?.nome || "bem-vindo de volta"}
+        </h1>
+        <p className="Acesso-subtitle">
+          {visibleItems.length === 0
+            ? "Você não tem acesso a nenhum recurso"
+            : visibleItems.length}{" "}
+          recursos disponíveis
+        </p>
       </div>
 
       <div className="Acesso-grid">
         {visibleItems.map((item) => (
-          <button
+          <Button
             key={item.id}
             className={`Acesso-card Acesso-card--${item.color}`}
             onClick={() => handleClickItem(item)}
@@ -58,7 +66,7 @@ export default function AcessosGeral({ idContent }) {
             <h3 className="Acesso-card-title">{item.title}</h3>
             <p className="Acesso-card-description">{item.description}</p>
             <span className="Acesso-card-arrow">→</span>
-          </button>
+          </Button>
         ))}
       </div>
     </>

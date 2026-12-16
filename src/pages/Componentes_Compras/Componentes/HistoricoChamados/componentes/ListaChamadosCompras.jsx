@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from "react";
 import Api from "../../../../../Services/EndPoint";
+import Button from "../../../../../components/common/Button";
 import Swal from "sweetalert2";
 import {
   BarChart,
@@ -22,7 +23,9 @@ const escaparHtml = (valor) =>
   String(valor ?? "").replace(
     /[&<>"']/g,
     (c) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[
+        c
+      ])
   );
 
 export default function ListaChamadosCompras() {
@@ -148,8 +151,8 @@ export default function ListaChamadosCompras() {
       );
       setChamados((anteriores) =>
         anteriores.map((item) =>
-          item.id === chamado.id ? { ...item, standby: true } : item,
-        ),
+          item.id === chamado.id ? { ...item, standby: true } : item
+        )
       );
       Swal.fire({
         icon: "success",
@@ -213,7 +216,7 @@ export default function ListaChamadosCompras() {
       const resultado = await Api.CallEndpoint(
         `ChamadosCompras/${chamadoId}/upload`,
         "POST",
-        dados,
+        dados
       );
       Swal.fire({
         icon: "success",
@@ -286,7 +289,7 @@ export default function ListaChamadosCompras() {
   const total = chamados.length;
   const abertos = chamados.filter((c) => c.status === "Aberto").length;
   const emAndamento = chamados.filter(
-    (c) => c.status === "Em andamento",
+    (c) => c.status === "Em andamento"
   ).length;
   const concluidos = chamados.filter((c) => c.status === "Concluído").length;
 
@@ -349,26 +352,47 @@ export default function ListaChamadosCompras() {
 
     const html = `
       <div class="hc-details-grid">
-        ${campo("Descrição completa", texto(chamado.descricao), "hc-details-item--full")}
+        ${campo(
+          "Descrição completa",
+          texto(chamado.descricao),
+          "hc-details-item--full"
+        )}
         ${campo("Solicitante", texto(chamado.usuario?.nome))}
         ${campo("E-mail", texto(chamado.email || chamado.usuario?.email))}
-        ${campo("Departamento", texto(chamado.usuario?.departamentoNome || chamado.setor))}
+        ${campo(
+          "Departamento",
+          texto(chamado.usuario?.departamentoNome || chamado.setor)
+        )}
         ${campo("Categoria", texto(chamado.categoria))}
         ${campo(
           "Prioridade",
           `<span class="${classePrioridade(chamado.prioridade)}">${escaparHtml(
-            prioridadeLabel[chamado.prioridade] || "N/A",
-          )}</span>`,
+            prioridadeLabel[chamado.prioridade] || "N/A"
+          )}</span>`
         )}
         ${campo(
           "Status",
-          `<span class="${classeStatus(chamado.status)}">${texto(chamado.status)}</span>`,
+          `<span class="${classeStatus(chamado.status)}">${texto(
+            chamado.status
+          )}</span>`
         )}
-        ${campo("Aprovado", escaparHtml(chamado.aprovado ? "Sim (gestão)" : "Não"))}
+        ${campo(
+          "Aprovado",
+          escaparHtml(chamado.aprovado ? "Sim (gestão)" : "Não")
+        )}
         ${campo("Standby", escaparHtml(chamado.standby ? "Sim" : "Não"))}
-        ${campo("Data de abertura", escaparHtml(formatarData(chamado.dataAbertura)))}
-        ${campo("Data de aprovação", escaparHtml(formatarData(chamado.dataAprovacao)))}
-        ${campo("Data de conclusão", escaparHtml(formatarData(chamado.dataFechamento)))}
+        ${campo(
+          "Data de abertura",
+          escaparHtml(formatarData(chamado.dataAbertura))
+        )}
+        ${campo(
+          "Data de aprovação",
+          escaparHtml(formatarData(chamado.dataAprovacao))
+        )}
+        ${campo(
+          "Data de conclusão",
+          escaparHtml(formatarData(chamado.dataFechamento))
+        )}
       </div>`;
 
     Swal.fire({
@@ -458,7 +482,7 @@ export default function ListaChamadosCompras() {
                 Chamados por status
               </h3>
             </div>
-            <button
+            <Button
               type="button"
               className="hc-chart-toggle"
               aria-expanded={Boolean(graficoAberto)}
@@ -466,7 +490,7 @@ export default function ListaChamadosCompras() {
             >
               {graficoAberto ? "Recolher gráfico" : "Expandir gráfico"}
               <span aria-hidden="true">{graficoAberto ? "−" : "+"}</span>
-            </button>
+            </Button>
           </div>
 
           {graficoAberto && (
@@ -478,7 +502,10 @@ export default function ListaChamadosCompras() {
                       stroke="var(--border-card)"
                       strokeDasharray="4 4"
                     />
-                    <XAxis dataKey="nome" tick={{ fill: "var(--text-muted)" }} />
+                    <XAxis
+                      dataKey="nome"
+                      tick={{ fill: "var(--text-muted)" }}
+                    />
                     <YAxis tick={{ fill: "var(--text-muted)" }} />
                     <Tooltip
                       contentStyle={{
@@ -601,14 +628,14 @@ export default function ListaChamadosCompras() {
                     return (
                       <tr key={chamado.id}>
                         <td>
-                          <button
+                          <Button
                             type="button"
                             className="btn btn-sm hc-btn-icon"
                             title="Expandir detalhes"
                             onClick={() => abrirDetalhes(chamado)}
                           >
                             ⤢
-                          </button>
+                          </Button>
                         </td>
                         <td>{chamado.id}</td>
                         <td>{chamado.titulo}</td>
@@ -677,10 +704,7 @@ export default function ListaChamadosCompras() {
                                 className="form-select form-select-sm hc-input"
                                 value={chamado.status}
                                 onChange={(e) =>
-                                  handleStatusChange(
-                                    chamado.id,
-                                    e.target.value,
-                                  )
+                                  handleStatusChange(chamado.id, e.target.value)
                                 }
                               >
                                 {optionstatus.map((status) => (
@@ -692,13 +716,13 @@ export default function ListaChamadosCompras() {
                             </td>
                             <td className="text-end">
                               <div className="d-flex justify-content-end gap-2">
-                                <button
+                                <Button
                                   className="btn btn-sm btn-outline-secondary"
                                   onClick={() => setChamadoEditando(null)}
                                 >
                                   Cancelar
-                                </button>
-                                <button
+                                </Button>
+                                <Button
                                   type="button"
                                   className="btn btn-sm btn-outline-primary"
                                   disabled={
@@ -711,12 +735,11 @@ export default function ListaChamadosCompras() {
                                   {chamado.aprovado
                                     ? "Aprovado"
                                     : chamado.standby
-                                      ? "Aguardando gestão"
-                                      : chamadoSolicitandoAprovacao ===
-                                          chamado.id
-                                        ? "Enviando..."
-                                        : "Solicitar aprovação"}
-                                </button>
+                                    ? "Aguardando gestão"
+                                    : chamadoSolicitandoAprovacao === chamado.id
+                                    ? "Enviando..."
+                                    : "Solicitar aprovação"}
+                                </Button>
                               </div>
                             </td>
                           </React.Fragment>
@@ -732,21 +755,21 @@ export default function ListaChamadosCompras() {
                               </span>
                             </td>
                             <td className="text-end">
-                              <button
+                              <Button
                                 className="btn btn-sm hc-btn-icon"
                                 title="Editar status"
                                 onClick={() => setChamadoEditando(chamado)}
                               >
                                 ✎
-                              </button>
-                              <button
+                              </Button>
+                              <Button
                                 className="btn btn-sm hc-btn-icon"
                                 title="Apagar chamado"
                                 onClick={() => ApagarChamado(chamado.id)}
                               >
                                 🗑️
-                              </button>
-                              <button
+                              </Button>
+                              <Button
                                 type="button"
                                 className="btn btn-sm btn-outline-info ms-2"
                                 disabled={chamadoEnviandoAnexo === chamado.id}
@@ -758,8 +781,8 @@ export default function ListaChamadosCompras() {
                                 {chamadoEnviandoAnexo === chamado.id
                                   ? "Enviando..."
                                   : "Anexar XLS"}
-                              </button>
-                              <button
+                              </Button>
+                              <Button
                                 type="button"
                                 className="btn btn-sm btn-outline-primary ms-2"
                                 disabled={
@@ -772,12 +795,11 @@ export default function ListaChamadosCompras() {
                                 {chamado.aprovado
                                   ? "Aprovado"
                                   : chamado.standby
-                                    ? "Aguardando gestão"
-                                    : chamadoSolicitandoAprovacao ===
-                                        chamado.id
-                                      ? "Enviando..."
-                                      : "Solicitar aprovação"}
-                              </button>
+                                  ? "Aguardando gestão"
+                                  : chamadoSolicitandoAprovacao === chamado.id
+                                  ? "Enviando..."
+                                  : "Solicitar aprovação"}
+                              </Button>
                             </td>
                           </React.Fragment>
                         )}
@@ -801,8 +823,7 @@ export default function ListaChamadosCompras() {
           )}
 
           <p className="hc-text-muted mb-0 hc-footer-count">
-            Exibindo {chamadosFiltrados.length} de {chamados.length}{" "}
-            chamado(s).
+            Exibindo {chamadosFiltrados.length} de {chamados.length} chamado(s).
           </p>
         </div>
       </div>

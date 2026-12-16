@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import Api, { swalBase } from "../../../../../Services/EndPoint";
+import Button from "../../../../../components/common/Button";
 import "../DpMoveis.css";
 
 const formularioInicial = {
@@ -25,7 +26,9 @@ export default function CadastroDpMoveis() {
         const resposta = await Api.CallEndpoint("Departamentos", "GET");
         const lista = resposta?.departamentos || resposta;
         if (!Array.isArray(lista)) {
-          throw new Error("A resposta da API não contém uma lista válida de departamentos.");
+          throw new Error(
+            "A resposta da API não contém uma lista válida de departamentos."
+          );
         }
         if (mounted) setDepartamentos(lista);
       } catch (error) {
@@ -41,7 +44,9 @@ export default function CadastroDpMoveis() {
     };
 
     carregarDepartamentos();
-    return () => { mounted = false; };
+    return () => {
+      mounted = false;
+    };
   }, []);
 
   const handleChange = (event) => {
@@ -95,7 +100,13 @@ export default function CadastroDpMoveis() {
         : "",
     };
 
-    if (!registro.departamentoId || !registro.aparelho || !registro.responsavel || !formulario.dataDoTermo || !termoPdf) {
+    if (
+      !registro.departamentoId ||
+      !registro.aparelho ||
+      !registro.responsavel ||
+      !formulario.dataDoTermo ||
+      !termoPdf
+    ) {
       Swal.fire({
         ...swalBase,
         icon: "warning",
@@ -160,39 +171,92 @@ export default function CadastroDpMoveis() {
         <div className="dp-moveis-form-grid">
           <label className="dp-moveis-field">
             <span>Departamento</span>
-            <select className="dp-moveis-select" disabled={carregandoDepartamentos} name="departamentoId" onChange={handleChange} required value={formulario.departamentoId}>
-              <option value="">{carregandoDepartamentos ? "Carregando departamentos..." : "Selecione um departamento"}</option>
+            <select
+              className="dp-moveis-select"
+              disabled={carregandoDepartamentos}
+              name="departamentoId"
+              onChange={handleChange}
+              required
+              value={formulario.departamentoId}
+            >
+              <option value="">
+                {carregandoDepartamentos
+                  ? "Carregando departamentos..."
+                  : "Selecione um departamento"}
+              </option>
               {departamentos.map((departamento) => (
-                <option key={departamento.id} value={departamento.id}>{departamento.nome}</option>
+                <option key={departamento.id} value={departamento.id}>
+                  {departamento.nome}
+                </option>
               ))}
             </select>
           </label>
           <label className="dp-moveis-field">
             <span>Aparelho</span>
-            <input maxLength={150} name="aparelho" onChange={handleChange} placeholder="Ex.: Notebook Dell Latitude" required value={formulario.aparelho} />
+            <input
+              maxLength={150}
+              name="aparelho"
+              onChange={handleChange}
+              placeholder="Ex.: Notebook Dell Latitude"
+              required
+              value={formulario.aparelho}
+            />
           </label>
           <label className="dp-moveis-field">
             <span>Responsável</span>
-            <input autoComplete="name" maxLength={100} name="responsavel" onChange={handleChange} placeholder="Nome de quem recebeu o aparelho" required value={formulario.responsavel} />
+            <input
+              autoComplete="name"
+              maxLength={100}
+              name="responsavel"
+              onChange={handleChange}
+              placeholder="Nome de quem recebeu o aparelho"
+              required
+              value={formulario.responsavel}
+            />
           </label>
           <label className="dp-moveis-field">
             <span>Contato</span>
-            <input autoComplete="tel" maxLength={150} name="contato" onChange={handleChange} placeholder="Telefone, ramal ou e-mail" value={formulario.contato} />
+            <input
+              autoComplete="tel"
+              maxLength={150}
+              name="contato"
+              onChange={handleChange}
+              placeholder="Telefone, ramal ou e-mail"
+              value={formulario.contato}
+            />
           </label>
           <label className="dp-moveis-field">
             <span>Data do termo</span>
-            <input name="dataDoTermo" onChange={handleChange} required type="date" value={formulario.dataDoTermo} />
+            <input
+              name="dataDoTermo"
+              onChange={handleChange}
+              required
+              type="date"
+              value={formulario.dataDoTermo}
+            />
           </label>
           <label className="dp-moveis-field dp-moveis-file-field">
             <span>Termo assinado (PDF, até 10 MB)</span>
-            <input accept="application/pdf,.pdf" id="dp-moveis-termo-pdf" onChange={handlePdfChange} required type="file" />
+            <input
+              accept="application/pdf,.pdf"
+              id="dp-moveis-termo-pdf"
+              onChange={handlePdfChange}
+              required
+              type="file"
+            />
           </label>
         </div>
 
         <div className="dp-moveis-form-actions">
-          <button className="dp-moveis-button" disabled={salvando || carregandoDepartamentos || departamentos.length === 0} type="submit">
+          <Button
+            className="dp-moveis-button"
+            disabled={
+              salvando || carregandoDepartamentos || departamentos.length === 0
+            }
+            type="submit"
+          >
             {salvando ? "Salvando..." : "Cadastrar aparelho"}
-          </button>
+          </Button>
         </div>
       </form>
     </section>

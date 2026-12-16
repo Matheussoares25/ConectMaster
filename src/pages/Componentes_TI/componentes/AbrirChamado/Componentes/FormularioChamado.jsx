@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import Swal from "sweetalert2";
 import Api from "../../../../../Services/EndPoint";
 import { useNavigate } from "react-router-dom";
+import Button from "../../../../../components/common/Button";
 import "../css/AbrirChamado.css";
 
 export default function FormularioChamado() {
@@ -9,10 +10,13 @@ export default function FormularioChamado() {
   const [categoria, setCategoria] = useState("");
   const [prioridade, setPrioridade] = useState(1);
   const [descricao, setDescricao] = useState("");
-  const [setor, setSetor] = useState(JSON.parse(localStorage.getItem("user") || sessionStorage.getItem("user"))?.departamentoNome || "");
+  const [setor, setSetor] = useState(
+    JSON.parse(localStorage.getItem("user") || sessionStorage.getItem("user"))
+      ?.departamentoNome || ""
+  );
   const [email, setEmail] = useState(
     JSON.parse(localStorage.getItem("user") || sessionStorage.getItem("user"))
-      ?.email || "",
+      ?.email || ""
   );
 
   const abrirChamado = async (e) => {
@@ -36,7 +40,7 @@ export default function FormularioChamado() {
         setor,
         email,
         status: "Aberto",
-        tipoChamadoId: 2
+        tipoChamadoId: 2,
       });
 
       Swal.fire({
@@ -94,9 +98,7 @@ export default function FormularioChamado() {
                   type="text"
                   value={setor}
                   onChange={(e) => setSetor(e.target.value)}
-                
                 />
-
               </div>
             </div>
 
@@ -139,14 +141,12 @@ export default function FormularioChamado() {
               />
             </div>
 
-            <button type="submit" className="chamado-button">
+            <Button type="submit" className="-enter">
               Abrir Chamado
-            </button>
+            </Button>
           </form>
         </div>
       </div>
     </div>
   );
 }
-
-

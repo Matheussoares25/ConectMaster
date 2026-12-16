@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import Api from "../../../../../Services/EndPoint";
-
+import Button from "../../../../../components/common/Button";
 
 export default function DetalheSuporte({ solicitacao, onFechar }) {
   const [resposta, setResposta] = useState("");
@@ -13,7 +13,10 @@ export default function DetalheSuporte({ solicitacao, onFechar }) {
     const carregarDetalhe = async () => {
       if (!solicitacao?.id) return;
       try {
-        const data = await Api.CallEndpoint(`SuporteTI/${solicitacao.id}`, "GET");
+        const data = await Api.CallEndpoint(
+          `SuporteTI/${solicitacao.id}`,
+          "GET"
+        );
         setDetalhe(data);
         if (data?.status) setStatus(data.status);
       } catch (error) {
@@ -54,11 +57,10 @@ export default function DetalheSuporte({ solicitacao, onFechar }) {
 
     setCarregando(true);
     try {
-      await Api.CallEndpoint(
-        `SuporteTI/${solicitacao.id}/responder`,
-        "PUT",
-        { Resposta: resposta, Status: status }
-      );
+      await Api.CallEndpoint(`SuporteTI/${solicitacao.id}/responder`, "PUT", {
+        Resposta: resposta,
+        Status: status,
+      });
       Swal.fire({
         icon: "success",
         title: "Resposta enviada",
@@ -86,11 +88,9 @@ export default function DetalheSuporte({ solicitacao, onFechar }) {
   const handleAlterarStatus = async () => {
     setCarregando(true);
     try {
-      await Api.CallEndpoint(
-        `SuporteTI/${solicitacao.id}/status`,
-        "PATCH",
-        { Status: status }
-      );
+      await Api.CallEndpoint(`SuporteTI/${solicitacao.id}/status`, "PATCH", {
+        Status: status,
+      });
       Swal.fire({
         icon: "success",
         title: "Status atualizado",
@@ -117,13 +117,18 @@ export default function DetalheSuporte({ solicitacao, onFechar }) {
   const d = detalhe || solicitacao;
 
   return (
-    <div className="modal-overlay" onClick={(e) => {
-      if (e.target === e.currentTarget) onFechar();
-    }}>
+    <div
+      className="modal-overlay"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onFechar();
+      }}
+    >
       <div className="modal-content" onClick={(e) => e.stopPropagation()}>
         <div className="modal-header">
           <h2 className="modal-title">Solicitação #{d?.id}</h2>
-          <button className="modal-close" onClick={onFechar}>×</button>
+          <Button className="modal-close" onClick={onFechar}>
+            ×
+          </Button>
         </div>
 
         <div className="d-flex flex-direction-column gap-4">
@@ -156,18 +161,25 @@ export default function DetalheSuporte({ solicitacao, onFechar }) {
 
           <div className="modal-field">
             <label className="modal-label">Status atual</label>
-            <div className="modal-value modal-value-readonly">
-              {d?.status}
-            </div>
+            <div className="modal-value modal-value-readonly">{d?.status}</div>
           </div>
 
           {d?.resposta && (
             <div className="modal-field">
               <label className="modal-label">Resposta da TI</label>
-              <div className="modal-value modal-value-readonly">{d?.resposta}</div>
+              <div className="modal-value modal-value-readonly">
+                {d?.resposta}
+              </div>
               {d?.dataResposta && (
-                <div style={{ fontSize: "11px", color: "#64748b", marginTop: "4px" }}>
-                  Respondido em: {new Date(d.dataResposta).toLocaleString("pt-BR")}
+                <div
+                  style={{
+                    fontSize: "11px",
+                    color: "#64748b",
+                    marginTop: "4px",
+                  }}
+                >
+                  Respondido em:{" "}
+                  {new Date(d.dataResposta).toLocaleString("pt-BR")}
                 </div>
               )}
             </div>
@@ -199,20 +211,20 @@ export default function DetalheSuporte({ solicitacao, onFechar }) {
           </div>
 
           <div className="modal-actions">
-            <button
+            <Button
               className="btn btn-outline btn-sm"
               onClick={handleAlterarStatus}
               disabled={carregando}
             >
               Atualizar Status
-            </button>
-            <button
+            </Button>
+            <Button
               className="btn btn-primary btn-sm"
               onClick={handleResponder}
               disabled={carregando}
             >
               {carregando ? "Enviando..." : "Enviar Resposta"}
-            </button>
+            </Button>
           </div>
         </div>
       </div>

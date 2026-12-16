@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import Api from "../../../../Services/EndPoint";
+import Button from "../../../../components/common/Button";
 import DetalheSuporte from "./Componentes/DetalheSuporte";
 import "./css/historicoSuporte.css";
 
@@ -60,7 +61,8 @@ export default function HistoricoSuporte() {
         <div>
           <h1 className="suporte-title">Solicitações de Suporte</h1>
           <p className="suporte-subtitle">
-            Acompanhe e responda às solicitações de ajuda de acesso dos usuários.
+            Acompanhe e responda às solicitações de ajuda de acesso dos
+            usuários.
           </p>
         </div>
         <div className="suporte-toolbar">
@@ -75,13 +77,13 @@ export default function HistoricoSuporte() {
               </option>
             ))}
           </select>
-          <button
+          <Button
             className="btn btn-primary btn-sm"
             onClick={carregarSolicitacoes}
             disabled={carregando}
           >
             {carregando ? "Carregando..." : "Atualizar"}
-          </button>
+          </Button>
         </div>
       </div>
 
@@ -102,28 +104,18 @@ export default function HistoricoSuporte() {
               onClick={() => setDetalheAberto(s)}
             >
               <div className="suporte-card-header">
-                <h3 className="suporte-card-titulo">
-                  Solicitação #{s.id}
-                </h3>
-                <span
-                  className={`suporte-card-status status-${s.status}`}
-                >
+                <h3 className="suporte-card-titulo">Solicitação #{s.id}</h3>
+                <span className={`suporte-card-status status-${s.status}`}>
                   {s.status}
                 </span>
               </div>
               <p className="suporte-card-tipo">
                 {tiposProblemaNome[s.tipoProblema] || s.tipoProblema}
               </p>
-              <p className="suporte-card-descricao">
-                {s.descricao}
-              </p>
+              <p className="suporte-card-descricao">{s.descricao}</p>
               <div className="suporte-card-meta">
-                <span>
-                  👤 {s.nome}
-                </span>
-                <span>
-                  📧 {s.email}
-                </span>
+                <span>👤 {s.nome}</span>
+                <span>📧 {s.email}</span>
                 <span>
                   📅 {new Date(s.dataCriacao).toLocaleDateString("pt-BR")}
                 </span>

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import Api from "../../../../../Services/EndPoint";
 import "../../../css/ChamadosStand.css";
+import Button from "../../../../../components/common/Button";
 
 const prioridadeLabel = { 1: "Baixa", 2: "Média", 3: "Alta", 4: "Crítica" };
 
@@ -42,15 +43,20 @@ export default function ChamadosComprasStandby() {
         const listaAprovados = responseAprovados?.chamados || responseAprovados;
 
         if (!Array.isArray(listaStandby) || !Array.isArray(listaAprovados)) {
-          throw new Error("A resposta da API não contém listas de chamados válidas.");
+          throw new Error(
+            "A resposta da API não contém listas de chamados válidas."
+          );
         }
 
         if (ativo) {
-          setChamados(listaStandby.filter((chamado) => chamado.standby === true));
+          setChamados(
+            listaStandby.filter((chamado) => chamado.standby === true)
+          );
           setChamadosAprovados(
             listaAprovados.filter(
-              (chamado) => chamado.standby === false && chamado.aprovado === true,
-            ),
+              (chamado) =>
+                chamado.standby === false && chamado.aprovado === true
+            )
           );
         }
       } catch (error) {
@@ -95,7 +101,7 @@ export default function ChamadosComprasStandby() {
       await Api.CallEndpoint(
         `ChamadosCompras/${chamado.id}/standby`,
         "PATCH",
-        "aprovar",
+        "aprovar"
       );
 
       const chamadoAprovado = {
@@ -182,12 +188,12 @@ export default function ChamadosComprasStandby() {
       await Api.CallEndpoint(
         `ChamadosCompras/${chamado.id}/contestacao`,
         "POST",
-        { contestacao },
+        { contestacao }
       );
       setChamados((atual) =>
         atual.map((item) =>
-          item.id === chamado.id ? { ...item, contestacao } : item,
-        ),
+          item.id === chamado.id ? { ...item, contestacao } : item
+        )
       );
       await Swal.fire({
         icon: "success",
@@ -231,12 +237,12 @@ export default function ChamadosComprasStandby() {
       await Api.CallEndpoint(
         `ChamadosCompras/${chamado.id}/manifestacao`,
         "POST",
-        { manifestacao },
+        { manifestacao }
       );
       setChamados((atual) =>
         atual.map((item) =>
-          item.id === chamado.id ? { ...item, manifestacao } : item,
-        ),
+          item.id === chamado.id ? { ...item, manifestacao } : item
+        )
       );
       await Swal.fire({
         icon: "success",
@@ -277,13 +283,13 @@ export default function ChamadosComprasStandby() {
           {carregando ? (
             <p className="gu-text-muted mb-0">Carregando chamados...</p>
           ) : chamados.length === 0 ? (
-              <p className="gu-text-muted mb-0">
-                Não há chamados de Compras em standby.
-              </p>
-            ) : (
-              <div className="table-responsive">
-                <table className="table gu-table standby-tickets-table align-middle mb-0">
-                  <thead>
+            <p className="gu-text-muted mb-0">
+              Não há chamados de Compras em standby.
+            </p>
+          ) : (
+            <div className="table-responsive">
+              <table className="table gu-table standby-tickets-table align-middle mb-0">
+                <thead>
                   <tr>
                     <th>ID</th>
                     <th>Título</th>
@@ -307,9 +313,7 @@ export default function ChamadosComprasStandby() {
                     <tr key={chamado.id}>
                       <td>{chamado.id}</td>
                       <td>{chamado.titulo || "—"}</td>
-                      <td className="text-break">
-                        {chamado.descricao || "—"}
-                      </td>
+                      <td className="text-break">{chamado.descricao || "—"}</td>
                       <td>{chamado.usuario?.nome || "—"}</td>
                       <td>
                         {chamado.setor ||
@@ -345,19 +349,21 @@ export default function ChamadosComprasStandby() {
                                   "Baixar cotação";
 
                                 return (
-                                  <button
+                                  <Button
                                     key={arquivoId}
                                     type="button"
                                     className="btn btn-outline-primary btn-sm"
-                                    onClick={() => baixarCotacao(chamado, arquivo)}
+                                    onClick={() =>
+                                      baixarCotacao(chamado, arquivo)
+                                    }
                                     disabled={baixandoArquivoId === arquivoId}
                                   >
                                     {baixandoArquivoId === arquivoId
                                       ? "Baixando..."
                                       : `Baixar ${nomeOriginal}`}
-                                  </button>
+                                  </Button>
                                 );
-                              },
+                              }
                             )}
                           </div>
                         )}
@@ -370,45 +376,45 @@ export default function ChamadosComprasStandby() {
                       </td>
                       <td>
                         <div className="standby-actions">
-                            <button
+                          <Button
+                            type="button"
+                            className="btn btn-outline-primary btn-sm"
+                            onClick={() => manifestarChamado(chamado)}
+                            disabled={manifestandoId === chamado.id}
+                          >
+                            {manifestandoId === chamado.id
+                              ? "Salvando..."
+                              : chamado.manifestacao
+                              ? "Editar manifestação"
+                              : "Manifestar"}
+                          </Button>
+                          <Button
+                            type="button"
+                            className="btn btn-outline-danger btn-sm"
+                            onClick={() => contestarChamado(chamado)}
+                            disabled={contestandoId === chamado.id}
+                          >
+                            {contestandoId === chamado.id
+                              ? "Salvando..."
+                              : chamado.contestacao
+                              ? "Editar contestação"
+                              : "Contestar"}
+                          </Button>
+                          {!chamado.aprovado && (
+                            <Button
                               type="button"
-                              className="btn btn-outline-primary btn-sm"
-                              onClick={() => manifestarChamado(chamado)}
-                              disabled={manifestandoId === chamado.id}
+                              className="btn btn-success btn-sm"
+                              onClick={() => aprovarChamado(chamado)}
+                              disabled={aprovandoId === chamado.id}
                             >
-                              {manifestandoId === chamado.id
-                                ? "Salvando..."
-                                : chamado.manifestacao
-                                  ? "Editar manifestação"
-                                  : "Manifestar"}
-                            </button>
-                            <button
-                              type="button"
-                              className="btn btn-outline-danger btn-sm"
-                              onClick={() => contestarChamado(chamado)}
-                              disabled={contestandoId === chamado.id}
-                            >
-                              {contestandoId === chamado.id
-                                ? "Salvando..."
-                                : chamado.contestacao
-                                  ? "Editar contestação"
-                                  : "Contestar"}
-                            </button>
-                            {!chamado.aprovado && (
-                              <button
-                                type="button"
-                                className="btn btn-success btn-sm"
-                                onClick={() => aprovarChamado(chamado)}
-                                disabled={aprovandoId === chamado.id}
-                              >
-                                {aprovandoId === chamado.id
-                                  ? "Aprovando..."
-                                  : "Aprovar"}
-                              </button>
-                            )}
-                          </div>
-                        </td>
-                      </tr>
+                              {aprovandoId === chamado.id
+                                ? "Aprovando..."
+                                : "Aprovar"}
+                            </Button>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
                   ))}
                 </tbody>
               </table>

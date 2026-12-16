@@ -2,18 +2,35 @@ import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
 import Api, { swalBase } from "../../Services/EndPoint";
+import Button from "../../components/common/Button";
 import "./css/AdmLayout.css";
 
 const itensMenu = [
   { id: "ordemservico", titulo: "Abrir serviço", rota: "/AbrirOrdemServico" },
-  { id: "servicosgeral", titulo: "Histórico de ordens de serviço", rota: "/HistoricoOrdemServico" },
-  { id: "painelcontrole", titulo: "Painel de controle", rota: "/painelControle" },
-  { id: "historicostandby", titulo: "Chamados de Compras em standby", rota: "/chamadoscomprasstandby" },
+  {
+    id: "servicosgeral",
+    titulo: "Histórico de ordens de serviço",
+    rota: "/HistoricoOrdemServico",
+  },
+  {
+    id: "painelcontrole",
+    titulo: "Painel de controle",
+    rota: "/painelControle",
+  },
+  {
+    id: "historicostandby",
+    titulo: "Chamados de Compras em standby",
+    rota: "/chamadoscomprasstandby",
+  },
 ];
 
 const lerUsuario = () => {
   try {
-    return JSON.parse(localStorage.getItem("user")) || JSON.parse(sessionStorage.getItem("user")) || {};
+    return (
+      JSON.parse(localStorage.getItem("user")) ||
+      JSON.parse(sessionStorage.getItem("user")) ||
+      {}
+    );
   } catch {
     return {};
   }
@@ -44,7 +61,9 @@ export default function AdmLayout({ activeId, children }) {
             ...swalBase,
             icon: "error",
             title: "Erro ao carregar permissões",
-            text: error.message || "Não foi possível verificar o acesso ao módulo ADM.",
+            text:
+              error.message ||
+              "Não foi possível verificar o acesso ao módulo ADM.",
           });
         }
       } finally {
@@ -53,7 +72,9 @@ export default function AdmLayout({ activeId, children }) {
     };
 
     carregarViews();
-    return () => { mounted = false; };
+    return () => {
+      mounted = false;
+    };
   }, []);
 
   const itensVisiveis = itensMenu.filter((item) => views.includes(item.id));
@@ -69,15 +90,17 @@ export default function AdmLayout({ activeId, children }) {
         <aside className="home-sidebar adm-sidebar">
           <div>
             <div className="d-flex align-items-center gap-2 mb-4 px-1">
-              <button
+              <Button
                 aria-label="Voltar para início"
                 className="btn btn-sm panel-back-btn d-flex align-items-center justify-content-center"
                 onClick={() => navigate("/home")}
                 type="button"
               >
                 ←
-              </button>
-              <div className="panel-logo-mark d-flex align-items-center justify-content-center fw-bold">C</div>
+              </Button>
+              <div className="panel-logo-mark d-flex align-items-center justify-content-center fw-bold">
+                C
+              </div>
               <span className="home-logo-text">ConectMaster</span>
             </div>
 
@@ -85,14 +108,16 @@ export default function AdmLayout({ activeId, children }) {
               <ul className="nav nav-pills flex-column gap-1">
                 {itensVisiveis.map((item) => (
                   <li className="nav-item" key={item.id}>
-                    <button
+                    <Button
                       aria-current={activeId === item.id ? "page" : undefined}
-                      className={`nav-link w-100 text-start d-flex align-items-center gap-2 panel-nav-link ${activeId === item.id ? "active" : ""}`}
+                      className={`nav-link w-100 text-start d-flex align-items-center gap-2 panel-nav-link ${
+                        activeId === item.id ? "active" : ""
+                      }`}
                       onClick={() => selecionarItem(item)}
                       type="button"
                     >
                       <span>{item.titulo}</span>
-                    </button>
+                    </Button>
                   </li>
                 ))}
               </ul>
@@ -104,17 +129,25 @@ export default function AdmLayout({ activeId, children }) {
               {user?.nome?.[0]?.toUpperCase() || "?"}
             </div>
             <div className="d-flex flex-column overflow-hidden">
-              <span className="small fw-semibold text-truncate">{user?.nome || "Usuário"}</span>
-              <span className="text-muted" style={{ fontSize: "11px" }}>{user?.perfil}</span>
+              <span className="small fw-semibold text-truncate">
+                {user?.nome || "Usuário"}
+              </span>
+              <span className="text-muted" style={{ fontSize: "11px" }}>
+                {user?.perfil}
+              </span>
             </div>
           </div>
         </aside>
 
         <main className="flex-grow-1 p-5 panel-content adm-panel-content">
           {carregandoViews ? (
-            <p className="text-muted" role="status">Carregando permissões...</p>
+            <p className="text-muted" role="status">
+              Carregando permissões...
+            </p>
           ) : !temAcesso ? (
-            <p className="text-muted" role="alert">Você não tem acesso a esta página de Administração.</p>
+            <p className="text-muted" role="alert">
+              Você não tem acesso a esta página de Administração.
+            </p>
           ) : (
             <div className="adm-page-content">{children}</div>
           )}

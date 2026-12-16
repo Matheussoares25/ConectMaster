@@ -1,13 +1,14 @@
 // src/pages/PainelControle/sections/LogsSistema.jsx
-import React, { useEffect, useState } from 'react';
-import Swal from 'sweetalert2';
-import Api from '../../../../../Services/EndPoint';
+import React, { useEffect, useState } from "react";
+import Swal from "sweetalert2";
+import Api from "../../../../../Services/EndPoint";
+import Button from "../../../../../components/common/Button";
 
 export default function LogsSistema() {
   const [logs, setLogs] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [filtroTexto, setFiltroTexto] = useState('');
-  const [filtroAcao, setFiltroAcao] = useState('');
+  const [filtroTexto, setFiltroTexto] = useState("");
+  const [filtroAcao, setFiltroAcao] = useState("");
 
   useEffect(() => {
     carregarLogs();
@@ -16,17 +17,17 @@ export default function LogsSistema() {
   const carregarLogs = async () => {
     setLoading(true);
     try {
-      const response = await Api.CallEndpoint('Logs', 'GET');
+      const response = await Api.CallEndpoint("Logs", "GET");
       setLogs(response?.logs || response || []);
     } catch (error) {
       console.error(error);
       Swal.fire({
-        icon: 'error',
-        title: 'Erro',
-        text: 'Não foi possível carregar os logs.',
-        background: '#141826',
-        color: '#fff',
-        confirmButtonColor: '#2f6fed',
+        icon: "error",
+        title: "Erro",
+        text: "Não foi possível carregar os logs.",
+        background: "#141826",
+        color: "#fff",
+        confirmButtonColor: "#2f6fed",
       });
     } finally {
       setLoading(false);
@@ -35,7 +36,9 @@ export default function LogsSistema() {
 
   // ===== AÇÕES DISPONÍVEIS PARA O FILTRO =====
   // Gerado dinamicamente a partir dos próprios logs carregados
-  const acoesDisponiveis = [...new Set(logs.map((log) => log.acao).filter(Boolean))];
+  const acoesDisponiveis = [
+    ...new Set(logs.map((log) => log.acao).filter(Boolean)),
+  ];
 
   const logsFiltrados = logs.filter((log) => {
     const bateTexto =
@@ -50,27 +53,27 @@ export default function LogsSistema() {
   });
 
   const formatarData = (dataHora) => {
-    if (!dataHora) return '—';
+    if (!dataHora) return "—";
     const data = new Date(dataHora);
-    return data.toLocaleString('pt-BR', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
+    return data.toLocaleString("pt-BR", {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
     });
   };
 
   const corBadgeAcao = (acao) => {
     switch (acao?.toLowerCase()) {
-      case 'criar':
-        return 'text-bg-success';
-      case 'editar':
-        return 'text-bg-warning';
-      case 'excluir':
-        return 'text-bg-danger';
+      case "criar":
+        return "text-bg-success";
+      case "editar":
+        return "text-bg-warning";
+      case "excluir":
+        return "text-bg-danger";
       default:
-        return 'text-bg-secondary';
+        return "text-bg-secondary";
     }
   };
 
@@ -78,23 +81,25 @@ export default function LogsSistema() {
     <div className="container-fluid">
       <div className="d-flex justify-content-between align-items-center mb-4">
         <div>
-          <h2 className="h4 fw-bold mb-1 panel-text-primary">Logs do Sistema</h2>
+          <h2 className="h4 fw-bold mb-1 panel-text-primary">
+            Logs do Sistema
+          </h2>
           <p className="panel-text-muted mb-0">
             Acompanhe as ações realizadas na plataforma.
           </p>
         </div>
 
-        <button
+        <Button
           className="btn btn-outline-light btn-sm"
           onClick={carregarLogs}
           disabled={loading}
         >
-          {loading ? 'Atualizando...' : '↻ Atualizar'}
-        </button>
+          {loading ? "Atualizando..." : "↻ Atualizar"}
+        </Button>
       </div>
 
       {/* ===== FILTROS ===== */}
-      
+
       <div className="gu-card p-3 mb-3">
         <div className="row g-2">
           <div className="col-12 col-md-8">
@@ -146,19 +151,21 @@ export default function LogsSistema() {
                 <tbody>
                   {logsFiltrados.map((log) => (
                     <tr key={log.id}>
-                      <td className="text-nowrap">{formatarData(log.dataHora)}</td>
-                      <td>{log.usuarioNome || `ID ${log.usuarioId}` || '—'}</td>
+                      <td className="text-nowrap">
+                        {formatarData(log.dataHora)}
+                      </td>
+                      <td>{log.usuarioNome || `ID ${log.usuarioId}` || "—"}</td>
                       <td>
                         <span className={`badge ${corBadgeAcao(log.acao)}`}>
-                          {log.acao || '—'}
+                          {log.acao || "—"}
                         </span>
                       </td>
                       <td>
                         {log.entidade}
-                        {log.entidadeId ? ` #${log.entidadeId}` : ''}
+                        {log.entidadeId ? ` #${log.entidadeId}` : ""}
                       </td>
                       <td className="text-truncate" style={{ maxWidth: 320 }}>
-                        {log.detalhes || '—'}
+                        {log.detalhes || "—"}
                       </td>
                     </tr>
                   ))}

@@ -1,6 +1,7 @@
 import { Fragment, useCallback, useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import Api, { swalBase } from "../../../Services/EndPoint";
+import Button from "../../../components/common/Button";
 
 export default function CadastroVeiculo() {
   const [modelo, setModelo] = useState("");
@@ -22,7 +23,9 @@ export default function CadastroVeiculo() {
       }
       setVeiculos(resposta);
     } catch (error) {
-      setErro(error.message || "Não foi possível carregar os veículos cadastrados.");
+      setErro(
+        error.message || "Não foi possível carregar os veículos cadastrados."
+      );
     } finally {
       setCarregando(false);
     }
@@ -43,7 +46,13 @@ export default function CadastroVeiculo() {
       await Api.CallEndpoint("Veiculos", "POST", { modelo: nomeModelo });
       setModelo("");
       await carregarVeiculos();
-      await Swal.fire({ ...swalBase, icon: "success", title: "Veículo cadastrado", timer: 1600, showConfirmButton: false });
+      await Swal.fire({
+        ...swalBase,
+        icon: "success",
+        title: "Veículo cadastrado",
+        timer: 1600,
+        showConfirmButton: false,
+      });
     } catch (error) {
       setErro(error.message || "Não foi possível cadastrar o veículo.");
     } finally {
@@ -73,12 +82,28 @@ export default function CadastroVeiculo() {
 
     setSalvando(true);
     try {
-      await Api.CallEndpoint("Veiculos", "PUT", { modelo: nomeModelo }, editandoId);
+      await Api.CallEndpoint(
+        "Veiculos",
+        "PUT",
+        { modelo: nomeModelo },
+        editandoId
+      );
       cancelarEdicao();
       await carregarVeiculos();
-      await Swal.fire({ ...swalBase, icon: "success", title: "Veículo atualizado", timer: 1600, showConfirmButton: false });
+      await Swal.fire({
+        ...swalBase,
+        icon: "success",
+        title: "Veículo atualizado",
+        timer: 1600,
+        showConfirmButton: false,
+      });
     } catch (error) {
-      Swal.fire({ ...swalBase, icon: "error", title: "Erro ao atualizar", text: error.message || "Não foi possível atualizar o veículo." });
+      Swal.fire({
+        ...swalBase,
+        icon: "error",
+        title: "Erro ao atualizar",
+        text: error.message || "Não foi possível atualizar o veículo.",
+      });
     } finally {
       setSalvando(false);
     }
@@ -102,9 +127,20 @@ export default function CadastroVeiculo() {
       await Api.CallEndpoint("Veiculos", "DELETE", null, veiculo.id);
       if (editandoId === veiculo.id) cancelarEdicao();
       await carregarVeiculos();
-      await Swal.fire({ ...swalBase, icon: "success", title: "Veículo excluído", timer: 1600, showConfirmButton: false });
+      await Swal.fire({
+        ...swalBase,
+        icon: "success",
+        title: "Veículo excluído",
+        timer: 1600,
+        showConfirmButton: false,
+      });
     } catch (error) {
-      Swal.fire({ ...swalBase, icon: "error", title: "Erro ao excluir", text: error.message || "Não foi possível excluir o veículo." });
+      Swal.fire({
+        ...swalBase,
+        icon: "error",
+        title: "Erro ao excluir",
+        text: error.message || "Não foi possível excluir o veículo.",
+      });
     } finally {
       setExcluindoId(null);
     }
@@ -116,13 +152,18 @@ export default function CadastroVeiculo() {
         <div>
           <span className="portaria-eyebrow">Portaria</span>
           <h1>Cadastrar veículo</h1>
-          <p>Adicione um modelo à lista de veículos disponível nos cadastros de acesso.</p>
+          <p>
+            Adicione um modelo à lista de veículos disponível nos cadastros de
+            acesso.
+          </p>
         </div>
       </header>
 
       <form className="portaria-form-card" onSubmit={cadastrarVeiculo}>
         <label className="portaria-field" htmlFor="portaria-veiculo-modelo">
-          <span>Modelo do veículo <b aria-hidden="true">*</b></span>
+          <span>
+            Modelo do veículo <b aria-hidden="true">*</b>
+          </span>
           <input
             autoComplete="off"
             id="portaria-veiculo-modelo"
@@ -133,35 +174,61 @@ export default function CadastroVeiculo() {
             value={modelo}
           />
         </label>
-        {erro && <p className="portaria-error-message" role="alert">{erro}</p>}
+        {erro && (
+          <p className="portaria-error-message" role="alert">
+            {erro}
+          </p>
+        )}
         <div className="portaria-form-actions">
-          <p><b>*</b> Campo obrigatório</p>
-          <button className="portaria-primary-button" disabled={salvando || !modelo.trim()} type="submit">
+          <p>
+            <b>*</b> Campo obrigatório
+          </p>
+          <Button
+            className="portaria-primary-button"
+            disabled={salvando || !modelo.trim()}
+            type="submit"
+          >
             {salvando ? "Cadastrando..." : "Cadastrar veículo"}
-          </button>
+          </Button>
         </div>
       </form>
 
-      <section className="portaria-list-card portaria-vehicles-card" aria-labelledby="portaria-veiculos-lista">
+      <section
+        className="portaria-list-card portaria-vehicles-card"
+        aria-labelledby="portaria-veiculos-lista"
+      >
         <div className="portaria-list-toolbar">
           <div>
             <h2 id="portaria-veiculos-lista">Veículos cadastrados</h2>
-            <p>{veiculos.length} {veiculos.length === 1 ? "modelo" : "modelos"}</p>
+            <p>
+              {veiculos.length} {veiculos.length === 1 ? "modelo" : "modelos"}
+            </p>
           </div>
-          <button className="portaria-refresh" disabled={carregando} onClick={carregarVeiculos} type="button">
+          <Button
+            className="portaria-refresh"
+            disabled={carregando}
+            onClick={carregarVeiculos}
+            type="button"
+          >
             {carregando ? "Atualizando..." : "Atualizar lista"}
-          </button>
+          </Button>
         </div>
 
         {carregando ? (
-          <p className="portaria-message" role="status">Carregando veículos...</p>
+          <p className="portaria-message" role="status">
+            Carregando veículos...
+          </p>
         ) : veiculos.length === 0 ? (
           <p className="portaria-message">Nenhum veículo cadastrado.</p>
         ) : (
           <div className="table-responsive">
             <table className="table portaria-table align-middle mb-0">
               <thead>
-                <tr><th scope="col">ID</th><th scope="col">Modelo</th><th scope="col">Ações</th></tr>
+                <tr>
+                  <th scope="col">ID</th>
+                  <th scope="col">Modelo</th>
+                  <th scope="col">Ações</th>
+                </tr>
               </thead>
               <tbody>
                 {veiculos.map((veiculo) => (
@@ -171,22 +238,68 @@ export default function CadastroVeiculo() {
                       <td>{veiculo.modelo || "—"}</td>
                       <td>
                         <div className="portaria-row-actions">
-                          <button className="btn-edit" disabled={salvando || excluindoId === veiculo.id} onClick={() => iniciarEdicao(veiculo)} type="button">{editandoId === veiculo.id ? "Fechar edição" : "Editar"}</button>
-                          <button className="btn-delete" disabled={salvando || excluindoId === veiculo.id} onClick={() => excluirVeiculo(veiculo)} type="button">{excluindoId === veiculo.id ? "Excluindo..." : "Excluir"}</button>
+                          <Button
+                            className="btn-edit"
+                            disabled={salvando || excluindoId === veiculo.id}
+                            onClick={() => iniciarEdicao(veiculo)}
+                            type="button"
+                          >
+                            {editandoId === veiculo.id
+                              ? "Fechar edição"
+                              : "Editar"}
+                          </Button>
+                          <Button
+                            className="btn-delete"
+                            disabled={salvando || excluindoId === veiculo.id}
+                            onClick={() => excluirVeiculo(veiculo)}
+                            type="button"
+                          >
+                            {excluindoId === veiculo.id
+                              ? "Excluindo..."
+                              : "Excluir"}
+                          </Button>
                         </div>
                       </td>
                     </tr>
                     {editandoId === veiculo.id && (
                       <tr key={`${veiculo.id}-edit`}>
                         <td className="portaria-edit-cell" colSpan={3}>
-                          <form className="portaria-vehicle-edit" onSubmit={salvarEdicao}>
-                            <label className="portaria-field" htmlFor={`portaria-modelo-edit-${veiculo.id}`}>
+                          <form
+                            className="portaria-vehicle-edit"
+                            onSubmit={salvarEdicao}
+                          >
+                            <label
+                              className="portaria-field"
+                              htmlFor={`portaria-modelo-edit-${veiculo.id}`}
+                            >
                               <span>Modelo do veículo</span>
-                              <input autoComplete="off" id={`portaria-modelo-edit-${veiculo.id}`} maxLength={150} onChange={(event) => setModeloEditado(event.target.value)} required value={modeloEditado} />
+                              <input
+                                autoComplete="off"
+                                id={`portaria-modelo-edit-${veiculo.id}`}
+                                maxLength={150}
+                                onChange={(event) =>
+                                  setModeloEditado(event.target.value)
+                                }
+                                required
+                                value={modeloEditado}
+                              />
                             </label>
                             <div className="portaria-edit-actions">
-                              <button className="portaria-primary-button" disabled={salvando || !modeloEditado.trim()} type="submit">{salvando ? "Salvando..." : "Salvar alterações"}</button>
-                              <button className="portaria-refresh" disabled={salvando} onClick={cancelarEdicao} type="button">Cancelar</button>
+                              <Button
+                                className="portaria-primary-button"
+                                disabled={salvando || !modeloEditado.trim()}
+                                type="submit"
+                              >
+                                {salvando ? "Salvando..." : "Salvar alterações"}
+                              </Button>
+                              <Button
+                                className="portaria-refresh"
+                                disabled={salvando}
+                                onClick={cancelarEdicao}
+                                type="button"
+                              >
+                                Cancelar
+                              </Button>
                             </div>
                           </form>
                         </td>

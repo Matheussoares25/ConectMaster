@@ -1,10 +1,10 @@
 import { icons } from "../../Themes/icons";
 
-export  const menuItems = [
-    //administração 
+export const menuItems = [
+  //administração
   {
     id: "ordemservico",
-     idContent: 1,
+    idContent: 1,
     title: "Abrir Serviço",
     description: "Registre um novo serviço solicitado",
     icon: icons.chamado,
@@ -13,7 +13,7 @@ export  const menuItems = [
   },
   {
     id: "servicosgeral",
-     idContent: 1,
+    idContent: 1,
     title: "Histórico de Ordens de Servico",
     description:
       "Consulte ordens de serviço abertas, em andamento ou finalizadas",
@@ -23,7 +23,7 @@ export  const menuItems = [
   },
   {
     id: "painelcontrole",
-     idContent: 1,
+    idContent: 1,
     title: "Painel de controle",
     description: "Acesse o painel de controle para gerenciar seus chamados",
     icon: icons.paineldecontrole,
@@ -32,7 +32,7 @@ export  const menuItems = [
   },
   {
     id: "historicostandby",
-     idContent: 1,
+    idContent: 1,
     title: "Chamados de Compras em standby",
     description: "Consulte chamados de Compras aguardando atendimento",
     icon: icons.chamado,
@@ -41,7 +41,7 @@ export  const menuItems = [
   },
   {
     id: "historicochamadocompras",
-      idContent: 1,
+    idContent: 1,
     title: "Cadastrar Notícia",
     description: "Cadastre uma nova notícia para o portal",
     icon: icons.noticia,
@@ -49,7 +49,7 @@ export  const menuItems = [
     route: "/CadastrarNoticia",
   },
   //compras
-    {
+  {
     id: "abrirchamadocompras",
     idContent: 2,
     title: "Abrir chamado de Compras",
@@ -69,7 +69,7 @@ export  const menuItems = [
     route: "/historicochamadoscompras",
   },
   //Ti
-    {
+  {
     id: "abrirchamado",
     idContent: 3,
     title: "Abrir Chamado",
@@ -109,14 +109,14 @@ export  const menuItems = [
     id: "ti",
     idContent: 3,
     title: "Gerenciar e-mails",
-    description: "Cadastre e consulte os e-mails dos departamentos e seus responsáveis",
+    description:
+      "Cadastre e consulte os e-mails dos departamentos e seus responsáveis",
     icon: icons.servicos,
     color: "primary",
     route: "/emails",
-   
   },
   //Menu_one
-    {
+  {
     id: "abriruber",
     idContent: 4,
     title: "Uber",
@@ -163,14 +163,14 @@ export  const menuItems = [
     route: "/historicopedidos",
   },
   {
-     id: "estoque",
+    id: "estoque",
     idContent: 5,
     title: "Estoque",
     description: "Acesse o estoque disponível",
     icon: icons.comercial,
     color: "primary",
     route: "/estoque",
-  }, 
+  },
   //Portaria
   {
     id: "portaria",
@@ -180,6 +180,5 @@ export  const menuItems = [
     icon: icons.portaria,
     color: "success",
     route: "/ControlePortaria",
-  }
-
+  },
 ];

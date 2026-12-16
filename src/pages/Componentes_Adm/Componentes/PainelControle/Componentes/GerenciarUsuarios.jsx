@@ -1,11 +1,11 @@
 // src/pages/PainelControle/sections/GerenciarUsuarios.jsx
 import React, { useEffect, useState } from "react";
-import "../../../../Componentes_Adm/css/GerenciarUsuarios.css"
+import "../../../../Componentes_Adm/css/GerenciarUsuarios.css";
 import Api from "../../../../../Services/EndPoint";
 import Swal from "sweetalert2";
 import { swalBase } from "../../../../../Services/EndPoint";
-
-
+import Button from "../../../../../components/common/Button";
+import ButtonDelete from "../../../../../components/common/ButtonDelete";
 const escapeHtml = (texto = "") =>
   String(texto)
     .replaceAll("&", "&amp;")
@@ -74,11 +74,11 @@ export default function GerenciarUsuarios() {
         listaUsuarios.map((u) => ({
           ...u,
           views: viewsPorUsuario[u.id] || [],
-        })),
+        }))
       );
       setPerfis(dataPerfis?.perfis || dataPerfis || []);
       setDepartamentos(
-        dataDepartamentos?.departamentos || dataDepartamentos || [],
+        dataDepartamentos?.departamentos || dataDepartamentos || []
       );
     } catch (error) {
       Swal.fire({
@@ -150,7 +150,7 @@ export default function GerenciarUsuarios() {
         (p) =>
           `<option value="${p.id}" ${
             p.id === usuario.perfilId ? "selected" : ""
-          }>${escapeHtml(p.name)}</option>`,
+          }>${escapeHtml(p.name)}</option>`
       )
       .join("");
 
@@ -159,7 +159,7 @@ export default function GerenciarUsuarios() {
         (d) =>
           `<option value="${d.id}" ${
             d.id === usuario.departamentoId ? "selected" : ""
-          }>${escapeHtml(d.nome)}</option>`,
+          }>${escapeHtml(d.nome)}</option>`
       )
       .join("");
 
@@ -216,7 +216,7 @@ export default function GerenciarUsuarios() {
 
         if (!nome || !email || !perfilId) {
           Swal.showValidationMessage(
-            "Nome, e-mail e permissão são obrigatórios.",
+            "Nome, e-mail e permissão são obrigatórios."
           );
           return false;
         }
@@ -327,7 +327,7 @@ export default function GerenciarUsuarios() {
     setViewsSelecionadas((atuais) =>
       atuais.includes(viewId)
         ? atuais.filter((id) => id !== viewId)
-        : [...atuais, viewId],
+        : [...atuais, viewId]
     );
   };
 
@@ -338,10 +338,11 @@ export default function GerenciarUsuarios() {
     const idsAtuais = new Set(usuario.views.map((view) => Number(view.viewId)));
     const idsSelecionados = new Set(viewsSelecionadas.map(Number));
     const paraRemover = usuario.views.filter(
-      (view) => !idsSelecionados.has(Number(view.viewId)),
+      (view) => !idsSelecionados.has(Number(view.viewId))
     );
     const paraAdicionar = viewsDisponiveis.filter(
-      (view) => idsSelecionados.has(Number(view.id)) && !idsAtuais.has(Number(view.id)),
+      (view) =>
+        idsSelecionados.has(Number(view.id)) && !idsAtuais.has(Number(view.id))
     );
 
     setSalvandoViews(true);
@@ -449,7 +450,7 @@ export default function GerenciarUsuarios() {
               value={form.perfilId}
               onChange={handleChange}
             >
-              <option value="" >Selecione um perfil</option>
+              <option value="">Selecione um perfil</option>
               {perfis.map((perfil) => (
                 <option key={perfil.id} value={perfil.id}>
                   {perfil.name}
@@ -501,13 +502,13 @@ export default function GerenciarUsuarios() {
         </div>
 
         <div className="d-flex justify-content-end mt-4">
-          <button
+          <Button
             type="submit"
             className="btn gu-btn-primary"
             disabled={salvando}
           >
             {salvando ? "Salvando..." : "Cadastrar usuário"}
-          </button>
+          </Button>
         </div>
       </form>
 
@@ -575,9 +576,11 @@ export default function GerenciarUsuarios() {
                       </td>
                       <td className="text-end">
                         <div className="d-flex gap-2 justify-content-end">
-                          <button
+                          <Button
                             type="button"
-                            className={`btn btn-sm gu-btn-icon ${usuarioAberto === usuario.id ? "is-active" : ""}`}
+                            className={`btn btn-sm gu-btn-icon ${
+                              usuarioAberto === usuario.id ? "is-active" : ""
+                            }`}
                             title="Gerenciar páginas visíveis"
                             aria-label={`Gerenciar páginas visíveis de ${usuario.nome}`}
                             aria-expanded={usuarioAberto === usuario.id}
@@ -585,48 +588,53 @@ export default function GerenciarUsuarios() {
                             disabled={carregandoViews}
                           >
                             👁
-                          </button>
-                          <button
+                          </Button>
+                          <Button
                             type="button"
                             className="btn btn-sm gu-btn-icon"
                             title="Editar"
                             onClick={() => handleEditar(usuario)}
                           >
                             ✎
-                          </button>
-                          <button
+                          </Button>
+                          <ButtonDelete
                             type="button"
-                            className="btn btn-sm gu-btn-icon gu-btn-icon--danger"
                             title="Excluir"
                             onClick={() => handleExcluir(usuario)}
                           >
                             🗑
-                          </button>
+                          </ButtonDelete>
                         </div>
                       </td>
                     </tr>
                     {usuarioAberto === usuario.id && (
                       <tr>
                         <td colSpan="6" className="gu-views-cell">
-                          <section className="gu-views-editor" aria-label={`Páginas autorizadas de ${usuario.nome}`}>
+                          <section
+                            className="gu-views-editor"
+                            aria-label={`Páginas autorizadas de ${usuario.nome}`}
+                          >
                             <div className="gu-views-editor__header">
                               <div>
                                 <h3 className="h6 fw-semibold mb-1 gu-text-primary">
                                   Páginas visíveis para {usuario.nome}
                                 </h3>
                                 <p className="gu-text-muted mb-0">
-                                  Marque as páginas que este usuário pode acessar.
+                                  Marque as páginas que este usuário pode
+                                  acessar.
                                 </p>
                               </div>
                               <span className="gu-views-count">
-                                {viewsSelecionadas.length} de {viewsDisponiveis.length} selecionadas
+                                {viewsSelecionadas.length} de{" "}
+                                {viewsDisponiveis.length} selecionadas
                               </span>
                             </div>
 
                             {viewsDisponiveis.length > 0 ? (
                               <div className="gu-views-grid">
                                 {viewsDisponiveis.map((view) => {
-                                  const selecionada = viewsSelecionadas.includes(Number(view.id));
+                                  const selecionada =
+                                    viewsSelecionadas.includes(Number(view.id));
                                   const nomeView = view.name
                                     .replace(/^visual\./i, "")
                                     .replaceAll(".", " ");
@@ -634,12 +642,18 @@ export default function GerenciarUsuarios() {
                                   return (
                                     <label
                                       key={view.id}
-                                      className={`gu-view-option ${selecionada ? "is-selected" : ""}`}
+                                      className={`gu-view-option ${
+                                        selecionada ? "is-selected" : ""
+                                      }`}
                                     >
                                       <input
                                         type="checkbox"
                                         checked={selecionada}
-                                        onChange={() => alternarViewSelecionada(Number(view.id))}
+                                        onChange={() =>
+                                          alternarViewSelecionada(
+                                            Number(view.id)
+                                          )
+                                        }
                                       />
                                       <span>{nomeView}</span>
                                     </label>
@@ -648,27 +662,31 @@ export default function GerenciarUsuarios() {
                               </div>
                             ) : (
                               <p className="gu-text-muted mb-0">
-                                {carregandoViews ? "Carregando páginas..." : "Nenhuma página disponível."}
+                                {carregandoViews
+                                  ? "Carregando páginas..."
+                                  : "Nenhuma página disponível."}
                               </p>
                             )}
 
                             <div className="gu-views-editor__actions">
-                              <button
+                              <Button
                                 type="button"
                                 className="btn gu-btn-secondary"
                                 onClick={() => setUsuarioAberto(null)}
                                 disabled={salvandoViews}
                               >
                                 Cancelar
-                              </button>
-                              <button
+                              </Button>
+                              <Button
                                 type="button"
                                 className="btn gu-btn-primary"
                                 onClick={salvarViews}
                                 disabled={salvandoViews || carregandoViews}
                               >
-                                {salvandoViews ? "Salvando..." : "Salvar páginas"}
-                              </button>
+                                {salvandoViews
+                                  ? "Salvando..."
+                                  : "Salvar páginas"}
+                              </Button>
                             </div>
                           </section>
                         </td>

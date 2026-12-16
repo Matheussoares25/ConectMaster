@@ -45,7 +45,6 @@ export default function MeusChamados() {
     }
   };
 
-
   return (
     <div>
       <h2 className="h4 fw-bold mb-1 panel-text-primary">Chamados</h2>
@@ -55,7 +54,7 @@ export default function MeusChamados() {
 
       <div className="gu-card p-4">
         {chamados.length === 0 ? (
-          <p className="gu-text-muted mb-0">Nenhum chamado encontrado.</p>         
+          <p className="gu-text-muted mb-0">Nenhum chamado encontrado.</p>
         ) : (
           <div className="table-responsive">
             <table className="table gu-table align-middle mb-0">
@@ -91,11 +90,11 @@ export default function MeusChamados() {
                     </td>
                     <td className="text-nowrap">
                       {new Date(chamado.dataAbertura).toLocaleDateString(
-                        "pt-BR",
+                        "pt-BR"
                       )}{" "}
                       <span className="gu-text-muted">
                         {new Date(chamado.dataAbertura).toLocaleTimeString(
-                          "pt-BR",
+                          "pt-BR"
                         )}
                       </span>
                     </td>
@@ -109,4 +108,3 @@ export default function MeusChamados() {
     </div>
   );
 }
-

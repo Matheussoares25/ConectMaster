@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import Swal from "sweetalert2";
 import APi from "../../../../Services/EndPoint";
+import Button from "../../../../components/common/Button";
 import { useNavigate } from "react-router-dom";
 import ListaChamadosCompras from "./componentes/ListaChamadosCompras";
 
@@ -42,7 +43,6 @@ const panelItems = [
     icon: icons.relatorios,
     content: <ListaChamadosCompras />,
   },
-
 ];
 
 export default function HistoricoChamadosCompras() {
@@ -81,12 +81,12 @@ export default function HistoricoChamadosCompras() {
         <aside className="home-sidebar">
           <div>
             <div className="d-flex align-items-center gap-2 mb-4 px-1">
-              <button
+              <Button
                 className="btn btn-sm panel-back-btn d-flex align-items-center justify-content-center"
                 onClick={() => navigate("/home")}
               >
                 ←
-              </button>
+              </Button>
               <div className="panel-logo-mark d-flex align-items-center justify-content-center fw-bold">
                 C
               </div>
@@ -96,7 +96,7 @@ export default function HistoricoChamadosCompras() {
             <ul className="nav nav-pills flex-column gap-1">
               {visibleItems.map((item) => (
                 <li className="nav-item" key={item.id}>
-                  <button
+                  <Button
                     className={`nav-link w-100 text-start d-flex align-items-center gap-2 panel-nav-link ${
                       activeId === item.id ? "active" : ""
                     }`}
@@ -104,7 +104,7 @@ export default function HistoricoChamadosCompras() {
                   >
                     {item.icon}
                     <span>{item.title}</span>
-                  </button>
+                  </Button>
                 </li>
               ))}
             </ul>

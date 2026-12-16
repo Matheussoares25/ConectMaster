@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import CotacaoMoeda from "./BuscaMoedas";
 import Config from "./Config";
 import AcessosGeral from "../../Acessos/Acessos_geral";
+import Button from "../../../components/common/Button";
 import { icons } from "../../../Themes/icons";
 
 const sidebarItems = [
@@ -141,6 +142,7 @@ export default function Sidebar({ onLogout }) {
         <nav className="home-sidebar-nav">
           {itens.map((item) => (
             <button
+            
               key={item.id}
               className={`home-sidebar-link ${
                 activeId === item.id ? "home-sidebar-link--active" : ""
@@ -154,10 +156,10 @@ export default function Sidebar({ onLogout }) {
         </nav>
 
         <div className="home-sidebar-footer">
-          <button className="home-sidebar-link" onClick={handleLogout}>
+          <Button className="home-sidebar-link" onClick={handleLogout}>
             <span className="home-sidebar-icon">⏻</span>
             <span className="home-sidebar-label">Sair</span>
-          </button>
+          </Button>
         </div>
       </aside>
 

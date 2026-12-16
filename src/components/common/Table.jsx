@@ -1,0 +1,15 @@
+import { useState } from 'react';
+const Table = ({ columns, data, rowKey, renderRowActions, emptyMessage = 'Nenhum registro encontrado.' }) => { const [sort, setSort] = useState({ column: null, direction: 'asc' });
+const dataList = (data || []).filter((item) => item != null);
+const sortedData = [...dataList].sort((a, b) => { if (!sort.column) return 0;
+const aVal = a?.[sort.column];
+const bVal = b?.[sort.column];
+  if (aVal < bVal) return sort.direction === 'asc' ? -1 : 1;
+  if (aVal > bVal) return sort.direction === 'asc' ? 1 : -1;
+  return 0;
+  });
+  if (sortedData.length === 0) { return ( <div className="bg-white rounded shadow-sm p-8 text-center"> <p className="text-muted">{emptyMessage}</p> </div> );
+  } return ( <div className="table-responsive rounded shadow-sm"> <table className="table table-hover align-middle"> <thead className="table-light"> <tr> {columns.map((col) => ( <th key={col} className="text-xs font-semibold text-gray-600 uppercase" onClick={() => { if (sort.column === col) { setSort({ column: col, direction: sort.direction === 'asc' ? 'desc' : 'asc' });
+  } else { setSort({ column: col, direction: 'asc' });
+  } }}> {col} </th> ))} {renderRowActions && <th className="text-center" style={{ width: '120px' }}>AÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Â§ÃƒÆ’Ã†â€™Ãƒâ€šÃ‚Âµes</th>} </tr> </thead> <tbody> {sortedData.map((item, index) => ( <tr key={item?.[rowKey] || item.id || `item-${index}`} className="border-b border-gray-100 hover:bg-gray-50"> {columns.map((col) => ( <td key={col} className="py-3 px-4 text-sm text-gray-700"> {item?.[col] === null || item?.[col] === undefined ? '-' : item[col]} </td> ))} {renderRowActions && ( <td className="text-center py-3 px-4"> {renderRowActions(item)} </td> )} </tr> ))} </tbody> </table> </div> );
+} export default Table;

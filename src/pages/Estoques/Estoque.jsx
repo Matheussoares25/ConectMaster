@@ -1,8 +1,8 @@
-
 import React, { useEffect, useState } from "react";
 import { useParams } from "react-router-dom";
 import Swal from "sweetalert2";
 import Api from "../../Services/EndPoint";
+import Button from "../../components/common/Button";
 import "./css/estoques.css";
 
 export default function Estoque() {
@@ -12,10 +12,7 @@ export default function Estoque() {
   useEffect(() => {
     const carregarItens = async () => {
       try {
-        const data = await Api.CallEndpoint(
-          `estoques/${id}/itens`,
-          "GET"
-        );
+        const data = await Api.CallEndpoint(`estoques/${id}/itens`, "GET");
 
         setItens(Array.isArray(data) ? data : []);
       } catch (err) {
@@ -37,13 +34,11 @@ export default function Estoque() {
     <div className="estoque-container">
       <div className="home-welcome">
         <h1 className="home-title">Estoque</h1>
-        <p className="home-subtitle">
-          Gerencie os itens deste estoque.
-        </p>
+        <p className="home-subtitle">Gerencie os itens deste estoque.</p>
       </div>
 
       <div className="estoque-toolbar">
-        <button
+        <Button
           type="button"
           className="estoque-btn"
           onClick={() =>
@@ -58,7 +53,7 @@ export default function Estoque() {
           }
         >
           Novo item
-        </button>
+        </Button>
       </div>
 
       <div className="estoque-tabela-container">

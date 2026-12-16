@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import Api from "../../../../../Services/EndPoint";
+import Button from "../../../../../components/common/Button";
 import Swal from "sweetalert2";
 import {
   BarChart,
@@ -146,7 +147,7 @@ export default function HistoricoChamados() {
   const total = chamados.length;
   const abertos = chamados.filter((c) => c.status === "Aberto").length;
   const emAndamento = chamados.filter(
-    (c) => c.status === "Em andamento",
+    (c) => c.status === "Em andamento"
   ).length;
   const concluidos = chamados.filter((c) => c.status === "Concluído").length;
 
@@ -265,7 +266,9 @@ export default function HistoricoChamados() {
             Grafico chamados
           </h3>
 
-          <span className="chamado-button">{graficoAberto ? "Recolher Grafico" : "Expandir Grafico"}</span>
+          <span className="chamado-button">
+            {graficoAberto ? "Recolher Grafico" : "Expandir Grafico"}
+          </span>
         </div>
 
         {graficoAberto && (
@@ -340,7 +343,7 @@ export default function HistoricoChamados() {
           <p className="hc-text-muted mb-0">Nenhum chamado encontrado.</p>
         ) : (
           <div className="table-responsive">
-            <table className="table hc-table align-middle mb-0 table-g" >
+            <table className="table hc-table align-middle mb-0 table-g">
               <thead>
                 <tr>
                   <th>ID</th>
@@ -392,12 +395,12 @@ export default function HistoricoChamados() {
                             </select>
                           </td>
                           <td className="text-end">
-                            <button
+                            <Button
                               className="btn btn-sm btn-outline-secondary"
                               onClick={() => setChamadoEditando(null)}
                             >
                               Cancelar
-                            </button>
+                            </Button>
                           </td>
                         </React.Fragment>
                       ) : (
@@ -412,20 +415,20 @@ export default function HistoricoChamados() {
                             </span>
                           </td>
                           <td className="text-end">
-                            <button
+                            <Button
                               className="btn-edit"
                               title="Editar status"
                               onClick={() => setChamadoEditando(chamado)}
                             >
                               Editar
-                            </button>
-                            <button
+                            </Button>
+                            <Button
                               className="btn-delete"
                               title="Apagar chamado"
                               onClick={() => ApagarChamado(chamado.id)}
                             >
                               Deletar
-                            </button>
+                            </Button>
                           </td>
                         </React.Fragment>
                       )}

@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
 import Api from "../../../Services/EndPoint";
+import Button from "../../../components/common/Button";
 import MeusChamadosCompras from "./MeusChamadosCompras";
 import "../css/comprasChamados.css";
 
@@ -160,13 +161,9 @@ export default function AbrirChamadoCompras() {
             />
           </div>
 
-          <button
-            type="submit"
-            className="chamado-button"
-            disabled={salvando}
-          >
+          <Button type="submit" className="chamado-button" disabled={salvando}>
             {salvando ? "Enviando..." : "Abrir chamado"}
-          </button>
+          </Button>
         </form>
       </div>
     </div>
@@ -183,12 +180,12 @@ export default function AbrirChamadoCompras() {
         <aside className="home-sidebar">
           <div>
             <div className="d-flex align-items-center gap-2 mb-4 px-1">
-              <button
+              <Button
                 className="btn btn-sm panel-back-btn d-flex align-items-center justify-content-center"
                 onClick={() => navigate("/home")}
               >
                 ←
-              </button>
+              </Button>
               <div className="panel-logo-mark d-flex align-items-center justify-content-center fw-bold">
                 C
               </div>
@@ -198,7 +195,7 @@ export default function AbrirChamadoCompras() {
             <ul className="nav nav-pills flex-column gap-1">
               {menuItems.map((item) => (
                 <li className="nav-item" key={item.id}>
-                  <button
+                  <Button
                     className={`nav-link w-100 text-start d-flex align-items-center gap-2 panel-nav-link ${
                       activeId === item.id ? "active" : ""
                     }`}
@@ -206,7 +203,7 @@ export default function AbrirChamadoCompras() {
                   >
                     <span aria-hidden="true">{item.icon}</span>
                     <span>{item.title}</span>
-                  </button>
+                  </Button>
                 </li>
               ))}
             </ul>

@@ -1,6 +1,7 @@
 // src/pages/PainelControle/Componentes/CotacaoMoeda.jsx
 import React, { useState } from "react";
 import Swal from "sweetalert2";
+import Button from "../../../components/common/Button";
 import "../css/buscaMoedas.css";
 
 const moedas = [
@@ -42,26 +43,26 @@ export default function CotacaoMoeda() {
       id: 3,
       nome: "15 dias",
       dias: 15,
-    }
+    },
   ];
 
   const handlePeriodoChange = (e) => {
-  const periodoId = Number(e.target.value);
+    const periodoId = Number(e.target.value);
 
-  const novaDataInicio = addDays(new Date(), -periodoId) .toISOString().split("T")[0];
+    const novaDataInicio = addDays(new Date(), -periodoId)
+      .toISOString()
+      .split("T")[0];
 
-  setDataInicio(novaDataInicio);
-  setDataFim(new Date().toISOString().split("T")[0]);
+    setDataInicio(novaDataInicio);
+    setDataFim(new Date().toISOString().split("T")[0]);
 
-  console.log(novaDataInicio);
-
+    console.log(novaDataInicio);
   };
-
 
   const buscarCotacoes = async (e) => {
     e.preventDefault();
 
-    if (!dataInicio || !dataFim ) {
+    if (!dataInicio || !dataFim) {
       Swal.fire({
         icon: "warning",
         title: "Período obrigatório",
@@ -147,7 +148,9 @@ export default function CotacaoMoeda() {
         <form onSubmit={buscarCotacoes}>
           <div className="row g-3 align-items-end">
             <div className="col-12 col-md-3">
-              <label className="form-label cb-label" htmlFor="cb-moeda">Moeda</label>
+              <label className="form-label cb-label" htmlFor="cb-moeda">
+                Moeda
+              </label>
               <select
                 id="cb-moeda"
                 className="form-select cb-input"
@@ -163,7 +166,9 @@ export default function CotacaoMoeda() {
             </div>
 
             <div className="col-6 col-md-2">
-              <label className="form-label cb-label" htmlFor="cb-data-inicio">Data inicial</label>
+              <label className="form-label cb-label" htmlFor="cb-data-inicio">
+                Data inicial
+              </label>
               <input
                 id="cb-data-inicio"
                 type="date"
@@ -174,7 +179,9 @@ export default function CotacaoMoeda() {
             </div>
 
             <div className="col-6 col-md-2">
-              <label className="form-label cb-label" htmlFor="cb-data-fim">Data final</label>
+              <label className="form-label cb-label" htmlFor="cb-data-fim">
+                Data final
+              </label>
               <input
                 id="cb-data-fim"
                 type="date"
@@ -185,9 +192,18 @@ export default function CotacaoMoeda() {
             </div>
 
             <div className="col-12 col-md-2">
-              <label className="form-label cb-label" htmlFor="cb-periodo">Período rápido</label>
-              <select id="cb-periodo" className="form-select cb-input" onChange={handlePeriodoChange} defaultValue="">
-                <option value="" disabled>Selecione</option>
+              <label className="form-label cb-label" htmlFor="cb-periodo">
+                Período rápido
+              </label>
+              <select
+                id="cb-periodo"
+                className="form-select cb-input"
+                onChange={handlePeriodoChange}
+                defaultValue=""
+              >
+                <option value="" disabled>
+                  Selecione
+                </option>
                 {periodos.map((p) => (
                   <option key={p.id} value={p.dias}>
                     {p.nome}
@@ -197,13 +213,13 @@ export default function CotacaoMoeda() {
             </div>
 
             <div className="col-12 col-md-3">
-              <button
+              <Button
                 type="submit"
                 className="btn cb-btn-primary w-100"
                 disabled={buscando}
               >
                 {buscando ? "Buscando..." : "Buscar"}
-              </button>
+              </Button>
             </div>
           </div>
         </form>
@@ -258,10 +274,18 @@ export default function CotacaoMoeda() {
                       <td>R$ {formatarValor(cot.cotacaoVenda)}</td>
                       <td>
                         <span
-                          className={`cb-badge ${variacao >= 0 ? "cb-badge--success" : "cb-badge--danger"}`}
+                          className={`cb-badge ${
+                            variacao >= 0
+                              ? "cb-badge--success"
+                              : "cb-badge--danger"
+                          }`}
                         >
                           {Number.isFinite(variacao)
-                            ? `${variacao > 0 ? "+" : ""}${variacao.toLocaleString("pt-BR", { maximumFractionDigits: 2 })}%`
+                            ? `${
+                                variacao > 0 ? "+" : ""
+                              }${variacao.toLocaleString("pt-BR", {
+                                maximumFractionDigits: 2,
+                              })}%`
                             : "—"}
                         </span>
                         <span className="cb-bulletin">{cot.tipoBoletim}</span>

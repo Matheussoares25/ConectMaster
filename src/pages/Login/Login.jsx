@@ -2,6 +2,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
+import Button from "../../components/common/Button";
 
 //services
 import Api from "../../Services/AuthPoint";
@@ -129,24 +130,24 @@ export default function Login() {
                 onChange={(e) => setSenha(e.target.value)}
               />
 
-              <button
+              <Button
                 type="button"
                 className="toggle-password"
                 onClick={() => setMostrarSenha(!mostrarSenha)}
               >
                 {mostrarSenha ? "Ocultar" : "Mostrar"}
-              </button>
+              </Button>
             </div>
           </div>
 
-          <button
+          <Button
             type="submit"
             className="auth-button"
             disabled={carregando}
             aria-busy={carregando}
           >
             {carregando ? "Entrando..." : "Entrar"}
-          </button>
+          </Button>
         </form>
 
         <p className="signup-text">

@@ -1,15 +1,19 @@
 import { useState } from "react";
 import Swal from "sweetalert2";
 import Api from "../../../../../../Services/EndPoint";
+import Button from "../../../../../../components/common/Button";
 
 export default function OrdemServicoFrete() {
   // Identificação
   const [titulo, setTitulo] = useState("");
   const [email, setEmail] = useState(
     JSON.parse(localStorage.getItem("user") || sessionStorage.getItem("user"))
-      ?.email || "",
+      ?.email || ""
   );
-  const [setor, setSetor] = useState(JSON.parse(localStorage.getItem("user") || sessionStorage.getItem("user"))?.departamentoNome || "",);
+  const [setor, setSetor] = useState(
+    JSON.parse(localStorage.getItem("user") || sessionStorage.getItem("user"))
+      ?.departamentoNome || ""
+  );
   const [categoria, setCategoria] = useState("");
   const [prioridade, setPrioridade] = useState(1);
 
@@ -134,12 +138,12 @@ export default function OrdemServicoFrete() {
           <p className="home-subtitle">
             Preencha os campos abaixo para gerar uma ordem de serviço.
           </p>
-          <button
+          <Button
             className="chamado-button"
             onClick={() => setFormBasico(!formBasico)}
           >
             Modo Avançado
-          </button>
+          </Button>
         </div>
 
         <div className="chamado-card">
@@ -487,9 +491,9 @@ export default function OrdemServicoFrete() {
               )}
             </div>
 
-            <button type="submit" className="chamado-button">
+            <Button type="submit">
               Abrir Chamado
-            </button>
+            </Button>
           </form>
         </div>
       </div>

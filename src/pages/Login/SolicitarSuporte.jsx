@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
+import Button from "../../components/common/Button";
 import Api from "../../Services/AuthPoint";
 import "./css/Login.css";
 
@@ -35,8 +36,6 @@ export default function SolicitarSuporte() {
       });
       return;
     }
-
-
 
     setCarregando(true);
 
@@ -85,24 +84,27 @@ export default function SolicitarSuporte() {
           <div className="auth-logo-mark-simples">Web</div>
         </div>
 
-        <button
+        <Button
           type="button"
           className="btn btn-link btn-sm mb-3"
           onClick={handleVoltar}
           style={{ color: "#8b9cc3", textDecoration: "none" }}
         >
           ← Voltar ao login
-        </button>
+        </Button>
 
         <h2 className="auth-form-title">Ajuda de Acesso</h2>
 
         <p className="auth-form-subtitle">
-          Está com problemas para acessar o sistema? Informe abaixo o que está acontecendo.
+          Está com problemas para acessar o sistema? Informe abaixo o que está
+          acontecendo.
         </p>
 
         <form onSubmit={handleSubmit} className="auth-form" noValidate>
           <div className="input-group">
-            <label className="input-label">Nome completo <span className="text-danger">*</span></label>
+            <label className="input-label">
+              Nome completo <span className="text-danger">*</span>
+            </label>
             <input
               className="auth-input"
               type="text"
@@ -116,7 +118,9 @@ export default function SolicitarSuporte() {
           </div>
 
           <div className="input-group">
-            <label className="input-label">E-mail <span className="text-danger">*</span></label>
+            <label className="input-label">
+              E-mail <span className="text-danger">*</span>
+            </label>
             <input
               className="auth-input"
               type="email"
@@ -143,7 +147,9 @@ export default function SolicitarSuporte() {
           </div>
 
           <div className="input-group">
-            <label className="input-label">Qual é o problema? <span className="text-danger">*</span></label>
+            <label className="input-label">
+              Qual é o problema? <span className="text-danger">*</span>
+            </label>
             <select
               className="auth-input"
               value={tipoProblema}
@@ -159,7 +165,9 @@ export default function SolicitarSuporte() {
           </div>
 
           <div className="input-group">
-            <label className="input-label">Descreva o problema <span className="text-danger">*</span></label>
+            <label className="input-label">
+              Descreva o problema <span className="text-danger">*</span>
+            </label>
             <textarea
               className="auth-input"
               rows="6"
@@ -172,18 +180,22 @@ export default function SolicitarSuporte() {
             <small className="text-muted">Máximo 2000 caracteres</small>
           </div>
 
-          <button
+          <Button
             type="submit"
             className="auth-button"
             disabled={carregando}
             aria-busy={carregando}
           >
             {carregando ? "Enviando..." : "Solicitar Ajuda"}
-          </button>
+          </Button>
         </form>
 
-        <p className="signup-text mt-3" style={{ fontSize: "0.85rem", color: "#8b9cc3" }}>
-          Ao enviar, a equipe de TI receberá sua solicitação e entrará em contato pelo e-mail informado para ajudar a restaurar seu acesso.
+        <p
+          className="signup-text mt-3"
+          style={{ fontSize: "0.85rem", color: "#8b9cc3" }}
+        >
+          Ao enviar, a equipe de TI receberá sua solicitação e entrará em
+          contato pelo e-mail informado para ajudar a restaurar seu acesso.
         </p>
       </div>
     </div>

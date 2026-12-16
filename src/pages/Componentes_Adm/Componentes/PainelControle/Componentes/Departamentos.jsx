@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import Api from "../../../../../Services/EndPoint";
 import Swal from "sweetalert2";
 import swalBase from "../../../../../Services/EndPoint";
-
+import Button from "../../../../../components/common/Button";
 
 // evita quebrar o HTML do Swal se o nome tiver aspas ou < >
 const escapeHtml = (texto = "") =>
@@ -43,10 +43,10 @@ export default function GerenciarDepartamentos() {
   };
 
   // ===== CRIAR =====
-const handleChange = (e) => {
-  const { name, value } = e.target;
-  setForm((prev) => ({ ...prev, [name]: value }));
-};
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+    setForm((prev) => ({ ...prev, [name]: value }));
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -107,12 +107,16 @@ const handleChange = (e) => {
 
           <label class="swal-label">Descrição</label>
           <input id="swal-descricao" class="swal2-input swal-input"
-            value="${escapeHtml(departamento.descricao)}" placeholder="Descrição">
+            value="${escapeHtml(
+              departamento.descricao
+            )}" placeholder="Descrição">
         </div>
       `,
       preConfirm: () => {
         const nome = document.getElementById("swal-nome").value.trim();
-        const descricao = document.getElementById("swal-descricao").value.trim();
+        const descricao = document
+          .getElementById("swal-descricao")
+          .value.trim();
 
         if (!nome || !descricao) {
           Swal.showValidationMessage("Nome e descrição são obrigatórios.");
@@ -129,7 +133,7 @@ const handleChange = (e) => {
         "departamentos",
         "PUT",
         { id: departamento.id, ...formValues },
-        departamento.id,
+        departamento.id
       );
 
       Swal.fire({
@@ -183,8 +187,8 @@ const handleChange = (e) => {
         ...swalBase,
         icon: "error",
         title: "Não foi possivel excluir o departamento",
-        html: "Existem usuarios vinculados ao departamento"
-      })
+        html: "Existem usuarios vinculados ao departamento",
+      });
     }
   };
 
@@ -200,14 +204,18 @@ const handleChange = (e) => {
 
   return (
     <div className="gerenciar-usuarios">
-      <h2 className="h4 fw-bold mb-1 gu-text-primary">Gerenciar Departamentos</h2>
+      <h2 className="h4 fw-bold mb-1 gu-text-primary">
+        Gerenciar Departamentos
+      </h2>
       <p className="gu-text-muted mb-4">
         Cadastre, edite ou remova departamentos da empresa.
       </p>
 
       {/* ===== FORMULÁRIO ===== */}
       <form className="gu-card p-4 mb-4" onSubmit={handleSubmit}>
-        <h3 className="h6 fw-semibold mb-3 gu-text-primary">Novo departamento</h3>
+        <h3 className="h6 fw-semibold mb-3 gu-text-primary">
+          Novo departamento
+        </h3>
 
         <div className="row g-3">
           <div className="col-12 col-md-6">
@@ -236,9 +244,13 @@ const handleChange = (e) => {
         </div>
 
         <div className="d-flex justify-content-end mt-4">
-          <button type="submit" className="btn gu-btn-primary" disabled={salvando}>
+          <Button
+            type="submit"
+            className="btn gu-btn-primary"
+            disabled={salvando}
+          >
             {salvando ? "Salvando..." : "Cadastrar departamento"}
-          </button>
+          </Button>
         </div>
       </form>
 
@@ -280,20 +292,20 @@ const handleChange = (e) => {
                     <td>{departamento.nome}</td>
                     <td>{departamento.descricao || "—"}</td>
                     <td className="text-end">
-                      <button
+                      <Button
                         className="btn btn-sm gu-btn-icon me-2"
                         title="Editar"
                         onClick={() => handleEditar(departamento)}
                       >
                         ✎
-                      </button>
-                      <button
+                      </Button>
+                      <Button
                         className="btn btn-sm gu-btn-icon gu-btn-icon--danger"
                         title="Excluir"
                         onClick={() => handleExcluir(departamento)}
                       >
                         🗑
-                      </button>
+                      </Button>
                     </td>
                   </tr>
                 ))}

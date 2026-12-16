@@ -45,13 +45,15 @@ export default function MeusChamadosCompras() {
         const lista = response?.chamados || response;
 
         if (!Array.isArray(lista)) {
-          throw new Error("A resposta da API não contém uma lista de chamados.");
+          throw new Error(
+            "A resposta da API não contém uma lista de chamados."
+          );
         }
 
         setChamados(
           lista.filter((chamado) =>
-            categoriasCompras.has(normalizarCategoria(chamado.categoria)),
-          ),
+            categoriasCompras.has(normalizarCategoria(chamado.categoria))
+          )
         );
       } catch (error) {
         Swal.fire({
@@ -117,9 +119,7 @@ export default function MeusChamadosCompras() {
                     </td>
                     <td className="text-nowrap">
                       {chamado.dataAbertura
-                        ? new Date(chamado.dataAbertura).toLocaleString(
-                            "pt-BR",
-                          )
+                        ? new Date(chamado.dataAbertura).toLocaleString("pt-BR")
                         : "—"}
                     </td>
                   </tr>

@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from "react";
-import "../../../../Componentes_Adm/css/Permissoes.css"
+import "../../../../Componentes_Adm/css/Permissoes.css";
 import Swal from "sweetalert2";
-import Api from '../../../../../Services/EndPoint';
+import Api from "../../../../../Services/EndPoint";
 import { swalBase } from "../../../../../Services/EndPoint";
+import Button from "../../../../../components/common/Button";
 
 export default function Permissoes() {
   const [perfis, setPerfis] = useState([]);
@@ -114,36 +115,32 @@ export default function Permissoes() {
       cancelButtonColor: "#2a2f45",
     }).then(async (result) => {
       if (result.isConfirmed) {
-        const response = await Api.CallEndpoint(
-          `PerfilPermissoes`,
-          "DELETE",{
+        const response = await Api.CallEndpoint(`PerfilPermissoes`, "DELETE", {
           perfilId: perfilAberto,
-          permissaoId: permissao.id
-          }
-        );
+          permissaoId: permissao.id,
+        });
 
         if (response === null) {
-
-        Swal.fire({
-          icon: "success",
-          title: "Permissão excluida!",
-          background: "#141826",
-          color: "#fff",
-          confirmButtonColor: "#2f6fed",
-          timer: 1500,
-          showConfirmButton: false,
-        });
-        carregarPerfis();
-      }else {
-        Swal.fire({
-          icon: "error",
-          title: "Erro ao excluir permissão",
-          text: response.message || "Não foi possível excluir a permissão.",
-          background: "#141826",
-          color: "#fff",
-          confirmButtonColor: "#2f6fed",
-        });
-      }
+          Swal.fire({
+            icon: "success",
+            title: "Permissão excluida!",
+            background: "#141826",
+            color: "#fff",
+            confirmButtonColor: "#2f6fed",
+            timer: 1500,
+            showConfirmButton: false,
+          });
+          carregarPerfis();
+        } else {
+          Swal.fire({
+            icon: "error",
+            title: "Erro ao excluir permissão",
+            text: response.message || "Não foi possível excluir a permissão.",
+            background: "#141826",
+            color: "#fff",
+            confirmButtonColor: "#2f6fed",
+          });
+        }
       } else {
         return false;
       }
@@ -157,7 +154,7 @@ export default function Permissoes() {
       perfis.find((u) => u.id === perfilAberto).permissoes || [];
 
     const viewsNaoAssociadas = permissoes.filter(
-      (p) => !viewsAssociadas.some((v) => v.id === p.id),
+      (p) => !viewsAssociadas.some((v) => v.id === p.id)
     );
 
     Swal.fire({
@@ -176,7 +173,7 @@ export default function Permissoes() {
               <option value="${p.id}">
                 ${p.name}
               </option>
-            `,
+            `
           )
           .join("")
       : `<option disabled>Nao existe outras permissões</option>`
@@ -286,9 +283,13 @@ export default function Permissoes() {
           </p>
         </div>
 
-        <button type="button" className="btn gu-btn-primary" onClick={novoPerfil}>
+        <Button
+          type="button"
+          className="btn gu-btn-primary"
+          onClick={novoPerfil}
+        >
           Novo Perfil
-        </button>
+        </Button>
       </div>
       <div>
         {/* ===== TABELA DE PERMISSÕES ===== */}
@@ -297,14 +298,14 @@ export default function Permissoes() {
             <h3 className="h6 fw-semibold mb-0 panel-text-primary">
               Permissões cadastradas
             </h3>
-            <button
+            <Button
               type="button"
               className="btn btn-sm gu-btn-secondary"
               aria-expanded={mostrarPermissoes}
               onClick={() => setMostrarPermissoes((prev) => !prev)}
             >
               {mostrarPermissoes ? "Ocultar" : "Mostrar"}
-            </button>
+            </Button>
           </div>
 
           {mostrarPermissoes &&
@@ -342,143 +343,155 @@ export default function Permissoes() {
             <p className="gu-text-muted">Nenhum perfil encontrado.</p>
           ) : (
             <div className="table-responsive">
-            <table className="table gu-table table-hover align-middle mb-0 perfis-table">
-              <thead>
-                <tr>
-                  <th>ID</th>
-                  <th>Nome</th>
-                  <th>Usuários</th>
-                  <th width="180">Ações</th>
-                </tr>
-              </thead>
+              <table className="table gu-table table-hover align-middle mb-0 perfis-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Nome</th>
+                    <th>Usuários</th>
+                    <th width="180">Ações</th>
+                  </tr>
+                </thead>
 
-              <tbody>
-                {perfis.map((perfil) => {
-                  const estaEditando = perfilEditando === perfil.id; // <-- comparação por linha
+                <tbody>
+                  {perfis.map((perfil) => {
+                    const estaEditando = perfilEditando === perfil.id; // <-- comparação por linha
 
-                  return (
-                    <React.Fragment key={perfil.id}>
-                      <tr>
-                        <td>{perfil.id}</td>
-                        <td>
-                          {estaEditando ? (
-                            <input
-                              type="text"
-                              className="form-control form-control-sm gu-input"
-                              value={nomeEditado}
-                              onChange={(e) => setNomeEditado(e.target.value)}
-                              autoFocus
-                              onKeyDown={(e) => {
-                                if (e.key === "Enter") salvarEdicao(perfil);
-                                if (e.key === "Escape") cancelarEdicao();
-                              }}
-                            />
-                          ) : (
-                            perfil.name
-                          )}
-                        </td>
-                        <td>{perfil.usuariosVinculados ?? 0}</td>
-                        <td>
-                          <div className="d-flex gap-2">
-                            {estaEditando ? (
-                              <>
-                                <button
-                                  className="btn btn-sm gu-btn-primary me-2"
-                                  onClick={() => salvarEdicao(perfil)}
-                                  disabled={salvando}
-                                >
-                                  {salvando ? "Salvando..." : "Salvar"}
-                                </button>
-                                <button
-                                  className="btn btn-sm gu-btn-secondary"
-                                  onClick={cancelarEdicao}
-                                  disabled={salvando}
-                                >
-                                  Cancelar
-                                </button>
-                              </>
-                            ) : (
-                              <button
-                                className="btn btn-sm gu-btn-secondary permissoes-action--edit"
-                                onClick={() => iniciarEdicao(perfil)}
-                              >
-                                Editar
-                              </button>
-                            )}
-
-                            <button
-                              type="button"
-                              className={`btn btn-sm gu-btn-secondary permissoes-action--toggle ${perfilAberto === perfil.id ? "is-active" : ""}`}
-                              aria-expanded={perfilAberto === perfil.id}
-                              onClick={() => togglePermissoes(perfil.id)}
-                            >
-                              Permissões
-                            </button>
-
-                            <button type="button" className="btn btn-sm gu-btn-secondary permissoes-action--delete">
-
-                              Excluir
-                            </button>
-                          </div>
-                        </td>
-                      </tr>
-                      {perfilAberto === perfil.id && (
+                    return (
+                      <React.Fragment key={perfil.id}>
                         <tr>
-                          <td colSpan="4" className="permissoes-expansao-cell">
-                            <section className="permissoes-expansao" aria-label={`Permissões do perfil ${perfil.name}`}>
-                              <div className="permissoes-expansao__header">
-                                <div>
-                                  <h3 className="h6 fw-semibold mb-1 gu-text-primary">
-                                    Permissões de {perfil.name}
-                                  </h3>
-                                  <p className="gu-text-muted mb-0">
-                                    Permissões vinculadas a este perfil.
-                                  </p>
-                                </div>
-                                <span className="permissoes-expansao__count">
-                                  {perfil.permissoes?.length ?? 0} permissões
-                                </span>
-                              </div>
-
-                              {perfil.permissoes?.length > 0 ? (
-                                <div className="permissoes-chips">
-                                  {perfil.permissoes.map((permissao) => (
-                                    <button
-                                      type="button"
-                                      key={permissao.id}
-                                      className="permissao-chip"
-                                      title="Clique para remover esta permissão"
-                                      onClick={() => removepermissao(permissao)}
-                                    >
-                                      {permissao.name}
-                                      <span aria-hidden="true">×</span>
-                                    </button>
-                                  ))}
-                                </div>
+                          <td>{perfil.id}</td>
+                          <td>
+                            {estaEditando ? (
+                              <input
+                                type="text"
+                                className="form-control form-control-sm gu-input"
+                                value={nomeEditado}
+                                onChange={(e) => setNomeEditado(e.target.value)}
+                                autoFocus
+                                onKeyDown={(e) => {
+                                  if (e.key === "Enter") salvarEdicao(perfil);
+                                  if (e.key === "Escape") cancelarEdicao();
+                                }}
+                              />
+                            ) : (
+                              perfil.name
+                            )}
+                          </td>
+                          <td>{perfil.usuariosVinculados ?? 0}</td>
+                          <td>
+                            <div className="d-flex gap-2">
+                              {estaEditando ? (
+                                <>
+                                  <Button
+                                    className="btn btn-sm gu-btn-primary me-2"
+                                    onClick={() => salvarEdicao(perfil)}
+                                    disabled={salvando}
+                                  >
+                                    {salvando ? "Salvando..." : "Salvar"}
+                                  </Button>
+                                  <Button
+                                    className="btn btn-sm gu-btn-secondary"
+                                    onClick={cancelarEdicao}
+                                    disabled={salvando}
+                                  >
+                                    Cancelar
+                                  </Button>
+                                </>
                               ) : (
-                                <p className="gu-text-muted mb-0">
-                                  Nenhuma permissão vinculada.
-                                </p>
+                                <Button
+                                  className="btn btn-sm gu-btn-secondary permissoes-action--edit"
+                                  onClick={() => iniciarEdicao(perfil)}
+                                >
+                                  Editar
+                                </Button>
                               )}
 
-                              <div className="permissoes-expansao__actions">
-                                <button
-                                  type="button"
-                                  className="btn gu-btn-primary"
-                                  onClick={() => addpermissao()}
-                                >
-                                  + Adicionar permissão
-                                </button>
-                              </div>
-                            </section>
+                              <Button
+                                type="button"
+                                className={`btn btn-sm gu-btn-secondary permissoes-action--toggle ${
+                                  perfilAberto === perfil.id ? "is-active" : ""
+                                }`}
+                                aria-expanded={perfilAberto === perfil.id}
+                                onClick={() => togglePermissoes(perfil.id)}
+                              >
+                                Permissões
+                              </Button>
+
+                              <Button
+                                type="button"
+                                className="btn btn-sm gu-btn-secondary permissoes-action--delete"
+                              >
+                                Excluir
+                              </Button>
+                            </div>
                           </td>
                         </tr>
-                      )}
-                    </React.Fragment>
-                  );
-                })}
-              </tbody>
-            </table>
+                        {perfilAberto === perfil.id && (
+                          <tr>
+                            <td
+                              colSpan="4"
+                              className="permissoes-expansao-cell"
+                            >
+                              <section
+                                className="permissoes-expansao"
+                                aria-label={`Permissões do perfil ${perfil.name}`}
+                              >
+                                <div className="permissoes-expansao__header">
+                                  <div>
+                                    <h3 className="h6 fw-semibold mb-1 gu-text-primary">
+                                      Permissões de {perfil.name}
+                                    </h3>
+                                    <p className="gu-text-muted mb-0">
+                                      Permissões vinculadas a este perfil.
+                                    </p>
+                                  </div>
+                                  <span className="permissoes-expansao__count">
+                                    {perfil.permissoes?.length ?? 0} permissões
+                                  </span>
+                                </div>
+
+                                {perfil.permissoes?.length > 0 ? (
+                                  <div className="permissoes-chips">
+                                    {perfil.permissoes.map((permissao) => (
+                                      <Button
+                                        type="button"
+                                        key={permissao.id}
+                                        className="permissao-chip"
+                                        title="Clique para remover esta permissão"
+                                        onClick={() =>
+                                          removepermissao(permissao)
+                                        }
+                                      >
+                                        {permissao.name}
+                                        <span aria-hidden="true">×</span>
+                                      </Button>
+                                    ))}
+                                  </div>
+                                ) : (
+                                  <p className="gu-text-muted mb-0">
+                                    Nenhuma permissão vinculada.
+                                  </p>
+                                )}
+
+                                <div className="permissoes-expansao__actions">
+                                  <Button
+                                    type="button"
+                                    className="btn gu-btn-primary"
+                                    onClick={() => addpermissao()}
+                                  >
+                                    + Adicionar permissão
+                                  </Button>
+                                </div>
+                              </section>
+                            </td>
+                          </tr>
+                        )}
+                      </React.Fragment>
+                    );
+                  })}
+                </tbody>
+              </table>
             </div>
           )}
         </div>

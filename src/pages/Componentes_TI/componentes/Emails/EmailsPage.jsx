@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
 import Api, { swalBase } from "../../../../Services/EndPoint";
+import Button from "../../../../components/common/Button";
 import CadastroEmail from "./Componentes/CadastroEmail";
 import ListaEmails from "./Componentes/ListaEmails";
 import "./Emails.css";
@@ -11,8 +12,19 @@ const panelItems = [
     id: "cadastroemail",
     title: "Cadastrar e-mail",
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="18" height="18">
-        <path d="M12 5v14M5 12h14" strokeLinecap="round" strokeLinejoin="round" />
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        width="18"
+        height="18"
+      >
+        <path
+          d="M12 5v14M5 12h14"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </svg>
     ),
     content: <CadastroEmail />,
@@ -21,8 +33,19 @@ const panelItems = [
     id: "listaemails",
     title: "E-mails cadastrados",
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="18" height="18">
-        <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" strokeLinecap="round" strokeLinejoin="round" />
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        width="18"
+        height="18"
+      >
+        <path
+          d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </svg>
     ),
     content: <ListaEmails />,
@@ -57,16 +80,23 @@ export default function EmailsPage() {
         }
         if (!mounted) return;
 
-        const viewsNormalizadas = resposta.map((view) => view.replace(/^visual\./, ""));
+        const viewsNormalizadas = resposta.map((view) =>
+          view.replace(/^visual\./, "")
+        );
         setViews(viewsNormalizadas);
-        setActiveId(panelItems.find((item) => viewsNormalizadas.includes(item.id))?.id ?? null);
+        setActiveId(
+          panelItems.find((item) => viewsNormalizadas.includes(item.id))?.id ??
+            null
+        );
       } catch (error) {
         if (mounted) {
           Swal.fire({
             ...swalBase,
             icon: "error",
             title: "Erro ao carregar permissões",
-            text: error.message || "Não foi possível verificar o acesso às opções de e-mail.",
+            text:
+              error.message ||
+              "Não foi possível verificar o acesso às opções de e-mail.",
           });
         }
       } finally {
@@ -89,14 +119,14 @@ export default function EmailsPage() {
         <aside className="home-sidebar">
           <div>
             <div className="d-flex align-items-center gap-2 mb-4 px-1">
-              <button
+              <Button
                 className="btn btn-sm panel-back-btn d-flex align-items-center justify-content-center"
                 onClick={() => navigate("/home")}
                 type="button"
                 aria-label="Voltar para início"
               >
                 ←
-              </button>
+              </Button>
               <div className="panel-logo-mark d-flex align-items-center justify-content-center fw-bold">
                 C
               </div>
@@ -106,7 +136,7 @@ export default function EmailsPage() {
             <ul className="nav nav-pills flex-column gap-1">
               {itensVisiveis.map((item) => (
                 <li className="nav-item" key={item.id}>
-                  <button
+                  <Button
                     className={`nav-link w-100 text-start d-flex align-items-center gap-2 panel-nav-link ${
                       activeId === item.id ? "active" : ""
                     }`}
@@ -115,7 +145,7 @@ export default function EmailsPage() {
                   >
                     {item.icon}
                     <span>{item.title}</span>
-                  </button>
+                  </Button>
                 </li>
               ))}
             </ul>
@@ -138,9 +168,13 @@ export default function EmailsPage() {
 
         <main className="flex-grow-1 p-5 panel-content">
           {carregandoViews ? (
-            <p className="text-muted" role="status">Carregando permissões...</p>
+            <p className="text-muted" role="status">
+              Carregando permissões...
+            </p>
           ) : !itensVisiveis.length ? (
-            <p className="text-muted">Você não tem acesso às opções de cadastro ou listagem de e-mails.</p>
+            <p className="text-muted">
+              Você não tem acesso às opções de cadastro ou listagem de e-mails.
+            </p>
           ) : activeItem ? (
             activeItem.content
           ) : (

@@ -26,6 +26,9 @@ C:\Users\ti2\Documents\ConectMaster\
 │   │   └── PrivateRoute.jsx         # Proteção de rotas
 │   ├── 🎨 Themes/
 │   │   └── icons.jsx                # SVG icons inline
+│   ├── 🧩 components/               # Componentes compartilhados
+│   │   ├── 🔘 Button.jsx            # Botão genérico (classe base: `btn`)
+│   │   └── 🗑 ButtonDelete.jsx      # Botão de exclusão (classe base: `btn btn-danger`)
 │   ├── App.jsx                      # Roteamento principal
 │   └── main.jsx                     # Entry point
 ├── 📄 package.json
@@ -294,7 +297,29 @@ export const icons = {
 };
 ```
 
+### 🔘 Componentes de Botão
+
+| Componente | Caminho | Classe base | Uso |
+|------------|---------|-------------|-----|
+| `Button` | `src/components/common/Button.jsx` | `btn` | Botão genérico. A aparência é definida via `className` (ex: `btn btn-primary`, `btn btn-danger`, classes customizadas do CSS da página). Não recebe mais props `variant` ou `size`. |
+| `ButtonDelete` | `src/components/common/ButtonDelete.jsx` | `btn btn-danger` | Botão de ação destrutiva (excluir, apagar, remover). Vermelho por padrão, sobrescrevível via `className`. |
+
+```javascript
+// Exemplo de uso
+import Button from "../../components/common/Button";
+import ButtonDelete from "../../components/common/ButtonDelete";
+
+// Botão genérico (estilo definido no CSS da página ou via classe Bootstrap)
+<Button className="btn btn-primary" onClick={salvar}>Cadastrar</Button>
+<Button className="gu-btn-icon" onClick={editar}>✎</Button>
+
+// Botão de exclusão
+<ButtonDelete onClick={excluir}>🗑</ButtonDelete>
+<ButtonDelete className="btn-sm gu-btn-icon" title="Excluir" onClick={excluir}>🗑</ButtonDelete>
+```
+
 ---
+
 
 ## 🔑 Sistema de Permissões (Views) no Front-End
 

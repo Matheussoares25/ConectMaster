@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
 import Api, { swalBase } from "../../../../Services/EndPoint";
+import Button from "../../../../components/common/Button";
 import CadastroDpMoveis from "./Componentes/CadastroDpMoveis";
 import ListaDpMoveis from "./Componentes/ListaDpMoveis";
 
@@ -10,8 +11,19 @@ const panelItems = [
     id: "cadastrodpmovel",
     title: "Cadastrar aparelho",
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="18" height="18">
-        <path d="M12 5v14M5 12h14" strokeLinecap="round" strokeLinejoin="round" />
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        width="18"
+        height="18"
+      >
+        <path
+          d="M12 5v14M5 12h14"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </svg>
     ),
     content: <CadastroDpMoveis />,
@@ -20,8 +32,19 @@ const panelItems = [
     id: "listadpmovel",
     title: "Aparelhos cadastrados",
     icon: (
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" width="18" height="18">
-        <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" strokeLinecap="round" strokeLinejoin="round" />
+      <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        width="18"
+        height="18"
+      >
+        <path
+          d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        />
       </svg>
     ),
     content: <ListaDpMoveis />,
@@ -56,16 +79,23 @@ export default function DpMoveisPage() {
         }
         if (!mounted) return;
 
-        const viewsNormalizadas = resposta.map((view) => view.replace(/^visual\./, ""));
+        const viewsNormalizadas = resposta.map((view) =>
+          view.replace(/^visual\./, "")
+        );
         setViews(viewsNormalizadas);
-        setActiveId(panelItems.find((item) => viewsNormalizadas.includes(item.id))?.id ?? null);
+        setActiveId(
+          panelItems.find((item) => viewsNormalizadas.includes(item.id))?.id ??
+            null
+        );
       } catch (error) {
         if (mounted) {
           Swal.fire({
             ...swalBase,
             icon: "error",
             title: "Erro ao carregar permissões",
-            text: error.message || "Não foi possível verificar o acesso às opções de Dp Móveis.",
+            text:
+              error.message ||
+              "Não foi possível verificar o acesso às opções de Dp Móveis.",
           });
         }
       } finally {
@@ -88,14 +118,14 @@ export default function DpMoveisPage() {
         <aside className="home-sidebar">
           <div>
             <div className="d-flex align-items-center gap-2 mb-4 px-1">
-              <button
+              <Button
                 className="btn btn-sm panel-back-btn d-flex align-items-center justify-content-center"
                 onClick={() => navigate("/home")}
                 type="button"
                 aria-label="Voltar para início"
               >
                 ←
-              </button>
+              </Button>
               <div className="panel-logo-mark d-flex align-items-center justify-content-center fw-bold">
                 C
               </div>
@@ -105,7 +135,7 @@ export default function DpMoveisPage() {
             <ul className="nav nav-pills flex-column gap-1">
               {itensVisiveis.map((item) => (
                 <li className="nav-item" key={item.id}>
-                  <button
+                  <Button
                     className={`nav-link w-100 text-start d-flex align-items-center gap-2 panel-nav-link ${
                       activeId === item.id ? "active" : ""
                     }`}
@@ -114,7 +144,7 @@ export default function DpMoveisPage() {
                   >
                     {item.icon}
                     <span>{item.title}</span>
-                  </button>
+                  </Button>
                 </li>
               ))}
             </ul>
@@ -137,9 +167,14 @@ export default function DpMoveisPage() {
 
         <main className="flex-grow-1 p-5 panel-content">
           {carregandoViews ? (
-            <p className="text-muted" role="status">Carregando permissões...</p>
+            <p className="text-muted" role="status">
+              Carregando permissões...
+            </p>
           ) : !itensVisiveis.length ? (
-            <p className="text-muted">Você não tem acesso às opções de cadastro ou listagem de Dp Móveis.</p>
+            <p className="text-muted">
+              Você não tem acesso às opções de cadastro ou listagem de Dp
+              Móveis.
+            </p>
           ) : activeItem ? (
             activeItem.content
           ) : (
