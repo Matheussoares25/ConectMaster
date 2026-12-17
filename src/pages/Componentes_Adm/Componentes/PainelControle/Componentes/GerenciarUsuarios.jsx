@@ -3,7 +3,7 @@ import React, { useEffect, useState } from "react";
 import "../../../../Componentes_Adm/css/GerenciarUsuarios.css";
 import Api from "../../../../../Services/EndPoint";
 import Swal from "sweetalert2";
-import { swalBase } from "../../../../../Services/EndPoint";
+import swalBase from "../../../../../components/common/SwalBase";
 import Button from "../../../../../components/common/Button";
 import ButtonDelete from "../../../../../components/common/ButtonDelete";
 import ButtonVisualizar from "../../../../../components/common/ButtonVisualizar";
@@ -580,9 +580,6 @@ export default function GerenciarUsuarios() {
                         <div className="d-flex gap-2 justify-content-end">
                           <ButtonVisualizar
                             type="button"
-                            className={`btn btn-sm gu-btn-icon ${
-                              usuarioAberto === usuario.id ? "is-active" : ""
-                            }`}
                             title="Gerenciar páginas visíveis"
                             aria-label={`Gerenciar páginas visíveis de ${usuario.nome}`}
                             aria-expanded={usuarioAberto === usuario.id}
@@ -591,7 +588,6 @@ export default function GerenciarUsuarios() {
                           />
                           <ButtonEditar
                             type="button"
-                            className="btn btn-sm gu-btn-icon"
                             title="Editar"
                             onClick={() => handleEditar(usuario)}
                           />

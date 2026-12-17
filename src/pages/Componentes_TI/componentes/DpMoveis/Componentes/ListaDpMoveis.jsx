@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import Swal from "sweetalert2";
-import Api, { swalBase } from "../../../../../Services/EndPoint";
+import Api from "../../../../../Services/EndPoint";
 import Button from "../../../../../components/common/Button";
 import ButtonDelete from "../../../../../components/common/ButtonDelete";
+import ButtonEditar from "../../../../../components/common/ButtonEditar";
+import swalBase from "../../../../../components/common/SwalBase";
 import "../DpMoveis.css";
 
 const formularioInicial = {
@@ -391,14 +393,13 @@ export default function ListaDpMoveis() {
                     </td>
                     <td>
                       <div className="dp-moveis-row-actions">
-                        <Button
-                          className="btn-edit"
+                        <ButtonEditar
                           disabled={salvando || excluindoId === registro.id}
                           onClick={() => iniciarEdicao(registro)}
                           type="button"
                         >
                           Editar
-                        </Button>
+                        </ButtonEditar>
                         <ButtonDelete
                           disabled={salvando || excluindoId === registro.id}
                           onClick={() => excluirRegistro(registro)}

@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
-import Api, { swalBase } from "../../Services/EndPoint";
+import Api from "../../Services/EndPoint";
+import swalBase from "../../components/common/SwalBase";
 import Button from "../../components/common/Button";
 import "./css/ComprasLayout.css";
 

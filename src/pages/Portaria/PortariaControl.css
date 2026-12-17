@@ -19,7 +19,7 @@
   border: 1px solid var(--border-card);
   border-radius: var(--radius-lg);
   background: linear-gradient(120deg, var(--bg-card), var(--bg-card-hover));
-  box-shadow: var(--shadow-primary);
+
 }
 
 .portaria-eyebrow {
@@ -53,7 +53,7 @@
   border: 1px solid var(--border-card);
   border-radius: var(--radius-lg);
   background: var(--bg-card);
-  box-shadow: var(--shadow-primary);
+
 }
 
 .portaria-list-toolbar {
@@ -101,7 +101,7 @@
 .portaria-field input:focus {
   border-color: var(--color-primary);
   outline: none;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-primary) 20%, transparent);
+
 }
 
 .portaria-search input::placeholder {
@@ -131,7 +131,7 @@
   padding: 11px 20px;
   border: 0;
   background: var(--gradient-primary);
-  box-shadow: var(--shadow-primary);
+
   color: #fff;
 }
 

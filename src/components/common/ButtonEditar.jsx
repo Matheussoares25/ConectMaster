@@ -2,7 +2,7 @@ import { forwardRef } from "react";
 
 const ButtonEditar = forwardRef(
   ({ className, disabled, style, ...props }, ref) => {
-    const base = "btn btn-editar";
+    const base = "btn-editar";
 
     return (
       <button

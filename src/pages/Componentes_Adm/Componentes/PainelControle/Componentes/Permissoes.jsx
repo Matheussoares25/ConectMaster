@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import "../../../../Componentes_Adm/css/Permissoes.css";
 import Swal from "sweetalert2";
 import Api from "../../../../../Services/EndPoint";
-import { swalBase } from "../../../../../Services/EndPoint";
+import swalBase from "../../../../../components/common/SwalBase";
 import Button from "../../../../../components/common/Button";
 import ButtonDelete from "../../../../../components/common/ButtonDelete";
 

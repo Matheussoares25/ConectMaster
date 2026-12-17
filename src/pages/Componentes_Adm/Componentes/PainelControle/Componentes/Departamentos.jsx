@@ -2,7 +2,7 @@
 import React, { useEffect, useState } from "react";
 import Api from "../../../../../Services/EndPoint";
 import Swal from "sweetalert2";
-import swalBase from "../../../../../Services/EndPoint";
+import swalBase from "../../../../../components/common/SwalBase";
 import Button from "../../../../../components/common/Button";
 import ButtonDelete from "../../../../../components/common/ButtonDelete";
 import ButtonVisualizar from "../../../../../components/common/ButtonVisualizar";
@@ -296,7 +296,6 @@ export default function GerenciarDepartamentos() {
                     <td>{departamento.descricao || "—"}</td>
                     <td className="text-end">
                       <ButtonEditar
-                        className="btn btn-sm gu-btn-icon me-2"
                         title="Editar"
                         onClick={() => handleEditar(departamento)}
                       />

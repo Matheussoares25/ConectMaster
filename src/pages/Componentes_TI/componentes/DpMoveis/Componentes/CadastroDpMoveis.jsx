@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Swal from "sweetalert2";
-import Api, { swalBase } from "../../../../../Services/EndPoint";
+import Api from "../../../../../Services/EndPoint";
+import swalBase from "../../../../../components/common/SwalBase";
 import Button from "../../../../../components/common/Button";
 import "../DpMoveis.css";
 
