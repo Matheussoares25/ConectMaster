@@ -186,7 +186,7 @@ export default function PainelControle() {
     setUser(storedUser || {});
 
     const views = JSON.parse(localStorage.getItem("views")) || [];
-    const viewsLimpa = views.map((v) => v.replace("visual.", ""));
+    const viewsLimpa = views.map((v) => String(v || "").replace("visual.", ""));
 
     const items = panelItems.filter((item) => viewsLimpa.includes(item.id));
     setVisibleItems(items);

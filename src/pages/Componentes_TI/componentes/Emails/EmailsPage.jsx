@@ -82,7 +82,7 @@ export default function EmailsPage() {
         if (!mounted) return;
 
         const viewsNormalizadas = resposta.map((view) =>
-          view.replace(/^visual\./, "")
+          view.replace ? view.replace(/^visual\./, "") : String(view || "")
         );
         setViews(viewsNormalizadas);
         setActiveId(

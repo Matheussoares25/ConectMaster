@@ -8,22 +8,22 @@ import "./css/TILayout.css";
 
 const itensMenu = [
   {
-    id: "abrirchamado",
-    titulo: "Abrir chamado",
+    id: "Abrir chamado Ti",
+    titulo: "Abrir chamado Ti",
     rota: "/abrirChamado",
-    views: ["abrirchamado"],
+    views: ["Abrir chamado Ti"],
   },
   {
-    id: "historicochamados",
+    id: "Historico chamados Ti",
     titulo: "Histórico de chamados",
     rota: "/historicochamados",
-    views: ["historicochamados"],
+    views: ["Historico chamados Ti"],
   },
   {
-    id: "historicosuporte",
+    id: "Suporte Ti",
     titulo: "Solicitações de Suporte",
     rota: "/historicosuporte",
-    views: ["historicosuporte"],
+    views: ["Suporte Ti"],
   },
   {
     id: "dpmoveis",
@@ -68,7 +68,7 @@ export default function TILayout({ activeId, children }) {
           throw new Error("A API não retornou uma lista válida de views.");
         }
         if (mounted) {
-          setViews(resposta.map((view) => view.replace(/^visual\./, "")));
+          setViews(resposta.map((view) => String(view || "").replace("visual.", "")));
         }
       } catch (error) {
         if (mounted) {

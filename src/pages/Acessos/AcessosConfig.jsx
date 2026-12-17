@@ -70,7 +70,7 @@ export const menuItems = [
   },
   //Ti
   {
-    id: "abrirchamado",
+    id: "Abrir chamado Ti",
     idContent: 3,
     title: "Abrir Chamado",
     description: "Registre um novo chamado de suporte técnico",
@@ -79,7 +79,7 @@ export const menuItems = [
     route: "/abrirChamado",
   },
   {
-    id: "historicochamados",
+    id: "Historico chamados Ti",
     idContent: 3,
     title: "Histórico de Chamados",
     description: "Consulte chamados abertos, em andamento ou finalizados",
@@ -88,7 +88,7 @@ export const menuItems = [
     route: "/historicochamados",
   },
   {
-    id: "historicosuporte",
+    id: "Suporte Ti",
     idContent: 3,
     title: "Solicitações de Suporte",
     description: "Acompanhe e responda solicitações de ajuda de acesso",

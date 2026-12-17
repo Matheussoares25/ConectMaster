@@ -627,7 +627,7 @@ export default function GerenciarUsuarios() {
                                 {viewsDisponiveis.map((view) => {
                                   const selecionada =
                                     viewsSelecionadas.includes(Number(view.id));
-                                  const nomeView = view.name
+                                  const nomeView = String(view.name || "")
                                     .replace(/^visual\./i, "")
                                     .replaceAll(".", " ");
 

@@ -112,7 +112,7 @@ export default function Sidebar({ onLogout }) {
   };
 
   const views = JSON.parse(localStorage.getItem("views")) || [];
-  const viewsLimpa = views.map((v) => v.replace("visual.", ""));
+  const viewsLimpa = views.map((v) => String(v || "").replace("visual.", ""));
 
   const itens = sidebarItems.filter((item) => {
     if (item.roles === "all") return true;

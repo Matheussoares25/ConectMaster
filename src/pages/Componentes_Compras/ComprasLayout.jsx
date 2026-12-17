@@ -52,7 +52,7 @@ export default function ComprasLayout({ activeId, children }) {
           throw new Error("A API não retornou uma lista válida de permissões.");
         }
         if (mounted) {
-          setViews(resposta.map((view) => view.replace(/^visual\./, "")));
+          setViews(resposta.map((view) => String(view || "").replace(/^visual\./, "")));
         }
       } catch (error) {
         if (mounted) {

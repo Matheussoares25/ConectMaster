@@ -17,7 +17,7 @@ export default function AcessosGeral({ idContent }) {
     setUser(storedUser);
 
     const views = JSON.parse(localStorage.getItem("views")) || [];
-    const viewsLimpa = views.map((v) => v.replace("visual.", ""));
+    const viewsLimpa = views.map((v) => String(v || "").replace("visual.", ""));
 
     // filtra pelo setor E pela permissão de view
     setVisibleItems(
