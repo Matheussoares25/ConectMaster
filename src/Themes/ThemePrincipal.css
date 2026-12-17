@@ -1,10 +1,10 @@
 :root {
   /* ---- cores de ação (uma só cor de destaque) ---- */
   --color-primary: #3769a7;
-  --color-secondary: #405268;   /* hover / variação do primário */
+  --color-secondary: #405268; /* hover / variação do primário */
   --color-success: #609763;
   --color-warning: #967545;
-  --color-danger:  #9e4848;
+  --color-danger: #9e4848;
 
   --radius-sm: 4px;
   --radius-md: 6px;
@@ -13,14 +13,12 @@
   --font-tables: 14px;
   --font-tables-thead: 12px;
 
-
   --card-primary: #2e7d32;
   --card-secondary: #b26a00;
   --card-tertiary: #c62828;
 
-
-  --transition-fast: .15s ease;
-  --transition-normal: .2s ease;
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.2s ease;
 
   /* sem gradiente: cor sólida */
   --gradient-primary: var(--color-primary);
@@ -33,7 +31,7 @@
   --bg-card-hover: #f0f3f7;
   --bg-glass: #ffffff;
   --bg-sidebar: #ffffff;
-  --bg-selector: #eef3fa;       /* item ativo do menu */
+  --bg-selector: #eef3fa; /* item ativo do menu */
   --bg-table-hover: var(--bg-card-hover);
 
   --border-card: #d9dde3;
@@ -50,8 +48,10 @@
   --dot-grid-size: 0 0;
 }
 
-.btn-edit,
-.btn-delete {
+/* ===== Botoes de ação (entrar, editar, excluir, visualizar) ===== */
+.btn-editar,
+.btn-deletar,
+.btn-visualizar {
   min-height: 36px;
   padding: 7px 11px;
   border: 1px solid var(--border-card);
@@ -60,31 +60,36 @@
   font-size: 13px;
   font-weight: 850;
   cursor: pointer;
-  transition: background-color var(--transition-fast), color var(--transition-fast), opacity var(--transition-fast);
+  transition: background-color var(--transition-fast),
+    color var(--transition-fast), opacity var(--transition-fast);
   margin-left: 5px;
 }
 
-.btn-edit {
+.btn-editar {
   color: var(--color-primary);
 }
 
-.btn-delete {
+.btn-deletar {
   color: var(--color-danger);
 }
 
-.btn-edit:hover:not(:disabled) {
+.btn-visualizar {
+  color: var(--color-primary);
+  border: 1px solid var(--border-card);
+}
+
+.btn-editar:hover:not(:disabled),
+.btn-visualizar:hover:not(:disabled) {
   background: var(--bg-card-hover);
   border-color: currentColor;
 }
 
-
-.btn-delete:hover:not(:disabled) {
+.btn-deletar:hover:not(:disabled) {
   background: var(--bg-card-hover);
- border-color: currentColor;
+  border-color: currentColor;
 }
 
-/* ===== Botoes de ação (entrar, editar, excluir) ===== */
-.btn-enter{
+.btn-enter {
   background: var(--gradient-primary);
   color: #fff;
   border: none;
@@ -101,6 +106,54 @@
 }
 
 .btn-enter:focus-visible,
+.btn-editar:focus-visible,
+.btn-deletar:focus-visible,
+.btn-visualizar:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.btn-editar:disabled,
+.btn-deletar:disabled,
+.btn-visualizar:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+/* Aliases para compatibilidade com código antigo */
+.btn-edit,
+.btn-delete {
+  min-height: 36px;
+  padding: 7px 11px;
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-md);
+  background: var(--bg-card);
+  font-size: 13px;
+  font-weight: 850;
+  cursor: pointer;
+  transition: background-color var(--transition-fast),
+    color var(--transition-fast), opacity var(--transition-fast);
+  margin-left: 5px;
+}
+
+.btn-edit {
+  color: var(--color-primary);
+}
+
+.btn-delete {
+  color: var(--color-danger);
+}
+
+.btn-edit:hover:not(:disabled) {
+  background: var(--bg-card-hover);
+  border-color: currentColor;
+}
+
+.btn-delete:hover:not(:disabled) {
+  background: var(--bg-card-hover);
+  border-color: currentColor;
+}
+
 .btn-edit:focus-visible,
 .btn-delete:focus-visible {
   outline: 2px solid currentColor;
@@ -112,24 +165,25 @@
   cursor: wait;
   opacity: 0.6;
 }
-
-
-html, body, #root {
+html,
+body,
+#root {
   min-height: 100vh;
   background: var(--bg-page);
   color: var(--text-primary);
 }
 
-html, body, #root {
+html,
+body,
+#root {
   min-height: 100vh;
   background: var(--bg-page);
   color: var(--text-primary);
 }
-
 
 /* ThemeEscuro.css: só o que muda */
 [data-theme="escuro"] {
-  --bg-page:  #0f1220;
+  --bg-page: #0f1220;
   --bg-card: rgba(255, 255, 255, 0.035);
   --bg-selector: rgba(255, 255, 255, 0.08);
   --bg-card-hover: rgba(28, 98, 116, 0.08);
@@ -145,10 +199,13 @@ html, body, #root {
   --text-secondary: #e5e7eb;
   --text-muted: rgb(255, 255, 255);
   --text-disabled: rgba(255, 255, 255, 0.7);
-  
 
   --shadow-primary: 0 10px 24px rgba(45, 50, 114, 0.35);
-  --dot-grid: radial-gradient(circle at 1px 1px, rgba(255,255,255,.05) 1px, transparent 0);
+  --dot-grid: radial-gradient(
+    circle at 1px 1px,
+    rgba(255, 255, 255, 0.05) 1px,
+    transparent 0
+  );
 }
 
 [data-theme="oceano"] {
@@ -173,7 +230,11 @@ html, body, #root {
   --color-secondary: #22d3ee;
   --gradient-primary: linear-gradient(135deg, #0ea5e9, #06b6d4);
   --shadow-primary: 0 10px 24px rgba(14, 165, 233, 0.35);
-  --dot-grid: radial-gradient(circle at 1px 1px, rgba(125,211,252,.08) 1px, transparent 0);
+  --dot-grid: radial-gradient(
+    circle at 1px 1px,
+    rgba(125, 211, 252, 0.08) 1px,
+    transparent 0
+  );
 }
 
 [data-theme="floresta"] {
@@ -198,7 +259,11 @@ html, body, #root {
   --color-secondary: #6ee7b7;
   --gradient-primary: linear-gradient(135deg, #10b981, #059669);
   --shadow-primary: 0 10px 24px rgba(16, 185, 129, 0.3);
-  --dot-grid: radial-gradient(circle at 1px 1px, rgba(167,243,208,.06) 1px, transparent 0);
+  --dot-grid: radial-gradient(
+    circle at 1px 1px,
+    rgba(167, 243, 208, 0.06) 1px,
+    transparent 0
+  );
 }
 
 [data-theme="ametista"] {
@@ -223,7 +288,11 @@ html, body, #root {
   --color-secondary: #c084fc;
   --gradient-primary: linear-gradient(135deg, #8b5cf6, #d946ef);
   --shadow-primary: 0 10px 24px rgba(139, 92, 246, 0.35);
-  --dot-grid: radial-gradient(circle at 1px 1px, rgba(196,181,253,.07) 1px, transparent 0);
+  --dot-grid: radial-gradient(
+    circle at 1px 1px,
+    rgba(196, 181, 253, 0.07) 1px,
+    transparent 0
+  );
 }
 
 [data-theme="claro"] {
@@ -248,7 +317,11 @@ html, body, #root {
   --color-secondary: #5b8ff5;
   --gradient-primary: linear-gradient(135deg, #2f6fed, #5b8ff5);
   --shadow-primary: 0 10px 24px rgba(47, 111, 237, 0.25);
-  --dot-grid: radial-gradient(circle at 1px 1px, rgba(15,23,42,.08) 1px, transparent 0);
+  --dot-grid: radial-gradient(
+    circle at 1px 1px,
+    rgba(15, 23, 42, 0.08) 1px,
+    transparent 0
+  );
 }
 
 [data-theme="sunset"] {
@@ -273,9 +346,12 @@ html, body, #root {
   --color-secondary: #f472b6;
   --gradient-primary: linear-gradient(135deg, #f97316, #ec4899);
   --shadow-primary: 0 10px 24px rgba(249, 115, 22, 0.3);
-  --dot-grid: radial-gradient(circle at 1px 1px, rgba(253,186,116,.07) 1px, transparent 0);
+  --dot-grid: radial-gradient(
+    circle at 1px 1px,
+    rgba(253, 186, 116, 0.07) 1px,
+    transparent 0
+  );
 }
-
 
 [data-theme="Master"] {
   --bg-page: #f4f6f9;
@@ -300,7 +376,6 @@ html, body, #root {
   --dot-grid: none; /* sem pontilhado, mais corporativo */
 }
 
-
 [data-theme="principal"] {
   --bg-page: #232a4bec;
   --bg-card: rgba(255, 255, 255, 0.035);
@@ -308,7 +383,7 @@ html, body, #root {
   --bg-card-hover: rgba(255, 255, 255, 0.08);
   --bg-glass: rgba(255, 255, 255, 0);
   --bg-sidebar: rgba(0, 110, 255, 0.411);
-   --bg-table-hover: #3a3a3a;
+  --bg-table-hover: #3a3a3a;
 
   --border-card: rgba(255, 255, 255, 0.08);
   --border-soft: rgba(255, 255, 255, 0.12);
@@ -320,5 +395,9 @@ html, body, #root {
   --text-disabled: rgba(255, 255, 255, 0.7);
 
   --shadow-primary: 0 10px 24px rgba(47, 111, 237, 0.35);
-  --dot-grid: radial-gradient(circle at 1px 1px, rgba(255,255,255,.05) 1px, transparent 0);
+  --dot-grid: radial-gradient(
+    circle at 1px 1px,
+    rgba(255, 255, 255, 0.05) 1px,
+    transparent 0
+  );
 }

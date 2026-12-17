@@ -2,7 +2,7 @@ import { forwardRef } from "react";
 
 const ButtonVisualizar = forwardRef(
   ({ className, disabled, ...props }, ref) => {
-    const base = "btn btn-outline-primary";
+    const base = "btn btn-visualizar";
 
     return (
       <button

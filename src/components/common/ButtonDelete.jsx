@@ -1,7 +1,7 @@
 import { forwardRef } from "react";
 
 const ButtonDelete = forwardRef(({ className, disabled, ...props }, ref) => {
-  const base = "btn-delete";
+  const base = "btn btn-deletar";
 
   return (
     <button
