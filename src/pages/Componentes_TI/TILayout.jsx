@@ -4,6 +4,7 @@ import Swal from "sweetalert2";
 import Api from "../../Services/EndPoint";
 import swalBase from "../../components/common/SwalBase";
 import Button from "../../components/common/Button";
+import { extrairViews } from "../../Services/viewsHelper";
 import "./css/TILayout.css";
 
 const itensMenu = [
@@ -26,16 +27,16 @@ const itensMenu = [
     views: ["Suporte Ti"],
   },
   {
-    id: "dpmoveis",
+    id: "listadpmovel",
     titulo: "Dp Móveis",
     rota: "/dpmoveis",
-    views: ["dpmoveis", "cadastrodpmovel", "listadpmovel"],
+    views: ["listadpmovel", "cadastrodpmovel"],
   },
   {
-    id: "emails",
+    id: "listaemails",
     titulo: "Gerenciar e-mails",
     rota: "/emails",
-    views: ["ti", "cadastroemail", "listaemails"],
+    views: ["listaemails"],
   },
 ];
 
@@ -64,20 +65,9 @@ export default function TILayout({ activeId, children }) {
     const carregarViews = async () => {
       try {
         const resposta = await Api.CallEndpoint("UsuarioView/me", "GET");
-        if (!Array.isArray(resposta)) {
-          throw new Error("A API não retornou uma lista válida de views.");
-        }
-        if (mounted) {
-          // A API retorna views agrupadas por grupo:
-          // [{ grupo: "TI", views: [{ id, nome, nomeLimpo, grupo }] }, ...]
-          // Achata para um array plano de nomes com "visual."
-          const viewsLista = resposta
-            .flatMap((grupo) =>
-              (grupo.views || []).map((v) => v.nome || "")
-            )
-            .filter(Boolean);
-          setViews(viewsLista);
-        }
+        if (!mounted) return;
+        const viewsLista = extrairViews(resposta);
+        setViews(viewsLista);
       } catch (error) {
         if (mounted) {
           await Swal.fire({

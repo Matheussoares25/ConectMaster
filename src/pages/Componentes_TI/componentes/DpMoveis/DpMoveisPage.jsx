@@ -4,6 +4,7 @@ import Swal from "sweetalert2";
 import Api from "../../../../Services/EndPoint";
 import swalBase from "../../../../components/common/SwalBase";
 import Button from "../../../../components/common/Button";
+import { extrairViews } from "../../../../Services/viewsHelper";
 import CadastroDpMoveis from "./Componentes/CadastroDpMoveis";
 import ListaDpMoveis from "./Componentes/ListaDpMoveis";
 
@@ -75,18 +76,9 @@ export default function DpMoveisPage() {
     const carregarViews = async () => {
       try {
         const resposta = await Api.CallEndpoint("UsuarioView/me", "GET");
-        if (!Array.isArray(resposta)) {
-          throw new Error("A API não retornou uma lista válida de views.");
-        }
         if (!mounted) return;
-
-        const viewsNormalizadas = resposta
-          .flatMap((grupo) =>
-            (grupo.views || []).map((v) => v.nome || "")
-          )
-          .map((nome) => nome.replace(/^visual\./, ""))
-          .filter(Boolean);
-        setViews(viewsNormalizadas);
+        const viewsLista = extrairViews(resposta);
+        setViews(viewsLista);
         setActiveId(
           panelItems.find((item) => viewsNormalizadas.includes(item.id))?.id ??
             null

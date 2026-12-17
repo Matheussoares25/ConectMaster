@@ -28,6 +28,7 @@ import ComprasLayout from "./pages/Componentes_Compras/ComprasLayout";
 import AdmLayout from "./pages/Componentes_Adm/AdmLayout";
 import HistoricoSuporte from "./pages/Componentes_TI/componentes/HistoricoSuporte/HistoricoSuporte";
 import SolicitacaoSuporte from "./pages/Login/SolicitarSuporte";
+import { extrairViews } from "./Services/viewsHelper";
 
 function AppContent() {
   const location = useLocation();
@@ -41,16 +42,7 @@ function AppContent() {
     const carregarViews = async () => {
       try {
         const response = await Api.CallEndpoint("UsuarioView/me", "GET");
-
-        // A API retorna views agrupadas por grupo:
-        // [{ grupo: "TI", views: [{ id, nome, nomeLimpo, grupo }] }, ...]
-        // Achata para um array plano de nomes com "visual." (como vem da API)
-        const viewsLista = response
-          .flatMap((grupo) =>
-            (grupo.views || []).map((v) => v.nome || "")
-          )
-          .filter(Boolean);
-
+        const viewsLista = extrairViews(response);
         localStorage.setItem("views", JSON.stringify(viewsLista));
       } catch (error) {
         console.error("Erro ao carregar permissões:", error);
@@ -123,7 +115,7 @@ function AppContent() {
         path="/dpmoveis"
         element={
           <PrivateRoute>
-            <TILayout activeId="dpmoveis">
+            <TILayout activeId="listadpmovel">
               <DpMoveisPage />
             </TILayout>
           </PrivateRoute>
@@ -133,7 +125,7 @@ function AppContent() {
         path="/emails"
         element={
           <PrivateRoute>
-            <TILayout activeId="emails">
+            <TILayout activeId="listaemails">
               <EmailsPage />
             </TILayout>
           </PrivateRoute>

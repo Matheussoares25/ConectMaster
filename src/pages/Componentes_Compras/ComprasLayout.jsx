@@ -4,6 +4,7 @@ import Swal from "sweetalert2";
 import Api from "../../Services/EndPoint";
 import swalBase from "../../components/common/SwalBase";
 import Button from "../../components/common/Button";
+import { extrairViews } from "../../Services/viewsHelper";
 import "./css/ComprasLayout.css";
 
 const itensMenu = [
@@ -48,20 +49,9 @@ export default function ComprasLayout({ activeId, children }) {
     const carregarViews = async () => {
       try {
         const resposta = await Api.CallEndpoint("UsuarioView/me", "GET");
-        if (!Array.isArray(resposta)) {
-          throw new Error("A API não retornou uma lista válida de permissões.");
-        }
-        if (mounted) {
-          const viewsLista = resposta
-            .flatMap((grupo) =>
-              (grupo.views || []).map((v) => {
-                const nome = v.nome || "";
-                return nome.replace(/^visual\./, "");
-              })
-            )
-            .filter(Boolean);
-          setViews(viewsLista);
-        }
+        if (!mounted) return;
+        const viewsLista = extrairViews(resposta);
+        setViews(viewsLista);
       } catch (error) {
         if (mounted) {
           await Swal.fire({
