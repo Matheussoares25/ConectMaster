@@ -55,7 +55,7 @@ export default function AcessosGeral({ idContent }) {
 
       <div className="Acesso-grid">
         {visibleItems.map((item) => (
-          <Button
+          <button
             key={item.id}
             className={`Acesso-card Acesso-card--${item.color}`}
             onClick={() => handleClickItem(item)}
@@ -66,7 +66,7 @@ export default function AcessosGeral({ idContent }) {
             <h3 className="Acesso-card-title">{item.title}</h3>
             <p className="Acesso-card-description">{item.description}</p>
             <span className="Acesso-card-arrow">→</span>
-          </Button>
+          </button>
         ))}
       </div>
     </>
