@@ -29,6 +29,21 @@ import AdmLayout from "./pages/Componentes_Adm/AdmLayout";
 import HistoricoSuporte from "./pages/Componentes_TI/componentes/HistoricoSuporte/HistoricoSuporte";
 import SolicitacaoSuporte from "./pages/Login/SolicitarSuporte";
 
+function normalizarNome(nome) {
+  if (!nome) return "";
+  return nome
+    .toLowerCase()
+    .replace(/[àáâãäå]/g, "a")
+    .replace(/[èéêë]/g, "e")
+    .replace(/[ìíîï]/g, "i")
+    .replace(/[òóôõö]/g, "o")
+    .replace(/[ùúûü]/g, "u")
+    .replace(/[ç]/g, "c")
+    .replace(/[ñ]/g, "n")
+    .replace(/\s+/g, "")
+    .replace(/[^a-z0-9]/g, "");
+}
+
 function AppContent() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -41,7 +56,23 @@ function AppContent() {
     const carregarViews = async () => {
       try {
         const response = await Api.CallEndpoint("UsuarioView/me", "GET");
-        localStorage.setItem("views", JSON.stringify(response));
+
+        // A API agora retorna views agrupadas por grupo:
+        // [{ grupo: "TI", views: [{ id, nome, nomeLimpo, grupo }] }, ...]
+        // Achata para um array plano de nomes limpos normalizados
+        const viewsLista = response
+          .flatMap((grupo) =>
+            (grupo.views || []).map(
+              (v) =>
+                normalizarNome(v.nomeLimpo || v.nome || "").replace(
+                  /^visual/,
+                  ""
+                )
+            )
+          )
+          .filter(Boolean);
+
+        localStorage.setItem("views", JSON.stringify(viewsLista));
       } catch (error) {
         console.error("Erro ao carregar permissões:", error);
       }
@@ -93,7 +124,7 @@ function AppContent() {
         path="/historicosuporte"
         element={
           <PrivateRoute>
-            <TILayout activeId="historicosuporte">
+            <TILayout activeId="Suporte Ti">
               <HistoricoSuporte />
             </TILayout>
           </PrivateRoute>
@@ -103,7 +134,7 @@ function AppContent() {
         path="/abrirChamado"
         element={
           <PrivateRoute>
-            <TILayout activeId="abrirchamado">
+            <TILayout activeId="Abrir chamado Ti">
               <AbrirChamado />
             </TILayout>
           </PrivateRoute>
@@ -133,7 +164,7 @@ function AppContent() {
         path="/historicochamados"
         element={
           <PrivateRoute>
-            <TILayout activeId="historicochamados">
+            <TILayout activeId="Historico chamados Ti">
               <HistoricoChamados />
             </TILayout>
           </PrivateRoute>
