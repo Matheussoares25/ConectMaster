@@ -226,7 +226,7 @@ export default function GerenciarUsuarios() {
         return {
           nome,
           email,
-          senha: senha || undefined, // undefined não vai no JSON
+          senha: senha || undefined,
           ramal: ramal || null,
           telefone: telefone || null,
           departamentoId: departamentoId ? Number(departamentoId) : null,
@@ -395,6 +395,18 @@ export default function GerenciarUsuarios() {
 
     return bateTexto && batePerfil;
   });
+
+  // ===== GRUPAR VIEWS DISPONÍVEIS POR GRUPO =====
+  const viewsDisponiveisAgrupadas = viewsDisponiveis.reduce((acc, view) => {
+    const grupo = view.grupoNome || "Sem grupo";
+    if (!acc[grupo]) {
+      acc[grupo] = [];
+    }
+    acc[grupo].push(view);
+    return acc;
+  }, {});
+
+  const gruposOrdenados = Object.keys(viewsDisponiveisAgrupadas).sort();
 
   return (
     <div className="gerenciar-usuarios">
@@ -622,45 +634,65 @@ export default function GerenciarUsuarios() {
                               </span>
                             </div>
 
-                            {viewsDisponiveis.length > 0 ? (
-                              <div className="gu-views-grid">
-                                {viewsDisponiveis.map((view) => {
-                                  const selecionada =
-                                    viewsSelecionadas.includes(Number(view.id));
-                                  const nomeView = String(view.name || "")
-                                    .replace(/^visual\./i, "")
-                                    .replaceAll(".", " ");
-
-                                  return (
-                                    <label
-                                      key={view.id}
-                                      className={`gu-view-option ${
-                                        selecionada ? "is-selected" : ""
-                                      }`}
-                                    >
-                                      <input
-                                        type="checkbox"
-                                        checked={selecionada}
-                                        onChange={() =>
-                                          alternarViewSelecionada(
-                                            Number(view.id)
+                            {viewsDisponiveisAgrupadas ? (
+                              <>
+                                {gruposOrdenados.map((grupoNome) => (
+                                  <div
+                                    key={grupoNome}
+                                    className="gu-views-grupo"
+                                  >
+                                    <div className="gu-views-grupo-header">
+                                      {grupoNome}
+                                    </div>
+                                    <div className="gu-views-grid">
+                                      {viewsDisponiveisAgrupadas[grupoNome].map(
+                                        (view) => {
+                                          const selecionada =
+                                            viewsSelecionadas.includes(
+                                              Number(view.viewId)
+                                            );
+                                          const nomeView = String(
+                                            view.name || ""
                                           )
-                                        }
-                                      />
-                                      <span>{nomeView}</span>
-                                    </label>
-                                  );
-                                })}
-                              </div>
-                            ) : (
-                              <p className="gu-text-muted mb-0">
-                                {carregandoViews
-                                  ? "Carregando páginas..."
-                                  : "Nenhuma página disponível."}
-                              </p>
-                            )}
+                                            .replace(/^visual\./i, "")
+                                            .replaceAll(".", " ");
 
-                            <div className="gu-views-editor__actions">
+                                          return (
+                                            <label
+                                              key={view.id}
+                                              className={`gu-view-option ${
+                                                selecionada
+                                                  ? "is-selected"
+                                                  : ""
+                                              }`}
+                                            >
+                                              <input
+                                                type="checkbox"
+                                                checked={selecionada}
+                                                onChange={() =>
+                                                  alternarViewSelecionada(
+                                                    Number(view.viewId)
+                                                  )
+                                                }
+                                              />
+                                              <span>{nomeView}</span>
+                                            </label>
+                                          );
+                                        })}
+                                      </div>
+                                    </div>
+                                  ))}
+                                </div>
+                              ) : (
+                                <p className="gu-text-muted mb-0">
+                                  {carregandoViews
+                                    ? "Carregando páginas..."
+                                    : "Nenhuma página disponível."}
+                                </p>
+                              )}
+                            </div>
+
+                            <div className="gu-views-expansao__actions">
                               <Button
                                 type="button"
                                 className="btn gu-btn-secondary"
