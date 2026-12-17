@@ -1,4 +1,4 @@
-// src/pages/PainelControle/sections/GerenciarUsuarios.jsx
+// src/pages/Componentes_Adm/Componentes/PainelControle\Componentes\GerenciarUsuarios.jsx
 import React, { useEffect, useState } from "react";
 import "../../../../Componentes_Adm/css/GerenciarUsuarios.css";
 import Api from "../../../../../Services/EndPoint";
@@ -8,6 +8,8 @@ import Button from "../../../../../components/common/Button";
 import ButtonDelete from "../../../../../components/common/ButtonDelete";
 import ButtonVisualizar from "../../../../../components/common/ButtonVisualizar";
 import ButtonEditar from "../../../../../components/common/ButtonEditar";
+import { extrairViews } from "../../../../../Services/viewsHelper";
+
 const escapeHtml = (texto = "") =>
   String(texto)
     .replaceAll("&", "&amp;")
@@ -29,22 +31,22 @@ export default function GerenciarUsuarios() {
   const [usuarios, setUsuarios] = useState([]);
   const [perfis, setPerfis] = useState([]);
   const [departamentos, setDepartamentos] = useState([]);
+  const [viewsDisponiveis, setViewsDisponiveis] = useState([]);
+  const [viewsSelecionadas, setViewsSelecionadas] = useState([]);
   const [carregando, setCarregando] = useState(true);
   const [salvando, setSalvando] = useState(false);
+  const [carregandoViews, setCarregandoViews] = useState(false);
+  const [salvandoViews, setSalvandoViews] = useState(false);
   const [filtroTexto, setFiltroTexto] = useState("");
   const [filtroPerfil, setFiltroPerfil] = useState("");
   const [usuarioAberto, setUsuarioAberto] = useState(null);
-  const [viewsDisponiveis, setViewsDisponiveis] = useState([]);
-  const [viewsSelecionadas, setViewsSelecionadas] = useState([]);
-  const [carregandoViews, setCarregandoViews] = useState(false);
-  const [salvandoViews, setSalvandoViews] = useState(false);
   const [form, setForm] = useState(formInicial);
 
   useEffect(() => {
     carregarDados();
   }, []);
 
-  // ===== CARREGAR =====
+  // ===== CARREGAR DADOS =====
   const carregarDados = async () => {
     setCarregando(true);
     try {
@@ -68,6 +70,7 @@ export default function GerenciarUsuarios() {
           id: uv.id,
           viewId: uv.viewId,
           name: uv.viewNome,
+          grupo: uv.grupoNome,
         });
         return acc;
       }, {});
@@ -305,13 +308,15 @@ export default function GerenciarUsuarios() {
 
     setCarregandoViews(true);
     try {
-      const dataViews = await Api.CallEndpoint("views", "GET");
+      const dataViews = await Api.CallEndpoint("UsuarioView", "GET");
       if (!Array.isArray(dataViews)) {
         throw new Error("Não foi possível carregar a lista de páginas.");
       }
 
       setViewsDisponiveis(dataViews);
-      setViewsSelecionadas(usuario.views.map((view) => Number(view.viewId)));
+      setViewsSelecionadas(
+        usuario.views.map((view) => Number(view.viewId))
+      );
       setUsuarioAberto(usuario.id);
     } catch (error) {
       Swal.fire({
@@ -337,14 +342,17 @@ export default function GerenciarUsuarios() {
     const usuario = usuarios.find((item) => item.id === usuarioAberto);
     if (!usuario) return;
 
-    const idsAtuais = new Set(usuario.views.map((view) => Number(view.viewId)));
+    const idsAtuais = new Set(
+      usuario.views.map((view) => Number(view.viewId))
+    );
     const idsSelecionados = new Set(viewsSelecionadas.map(Number));
     const paraRemover = usuario.views.filter(
       (view) => !idsSelecionados.has(Number(view.viewId))
     );
     const paraAdicionar = viewsDisponiveis.filter(
       (view) =>
-        idsSelecionados.has(Number(view.id)) && !idsAtuais.has(Number(view.id))
+        idsSelecionados.has(Number(view.id)) &&
+        !idsAtuais.has(Number(view.id))
     );
 
     setSalvandoViews(true);
@@ -645,12 +653,13 @@ export default function GerenciarUsuarios() {
                                       {grupoNome}
                                     </div>
                                     <div className="gu-views-grid">
-                                      {viewsDisponiveisAgrupadas[grupoNome].map(
-                                        (view) => {
-                                          const selecionada =
-                                            viewsSelecionadas.includes(
-                                              Number(view.viewId)
-                                            );
+                                      {viewsDisponiveisAgrupadas[
+                                        grupoNome
+                                      ]?.map((view) => {
+                                        const selecionada =
+                                          viewsSelecionadas.includes(
+                                            Number(view.viewId)
+                                          );
                                           const nomeView = String(
                                             view.name || ""
                                           )
@@ -705,7 +714,9 @@ export default function GerenciarUsuarios() {
                                 type="button"
                                 className="btn gu-btn-primary"
                                 onClick={salvarViews}
-                                disabled={salvandoViews || carregandoViews}
+                                disabled={
+                                  salvandoViews || carregandoViews
+                                }
                               >
                                 {salvandoViews
                                   ? "Salvando..."
