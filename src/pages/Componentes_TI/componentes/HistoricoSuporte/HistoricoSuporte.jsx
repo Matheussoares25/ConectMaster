@@ -4,7 +4,7 @@ import Api from "../../../../Services/EndPoint";
 import Button from "../../../../components/common/Button";
 import swalBase from "../../../../components/common/SwalBase";
 import DetalheSuporte from "./Componentes/DetalheSuporte";
-import "./css/historicoSuporte.css";
+
 
 export default function HistoricoSuporte() {
   const [solicitacoes, setSolicitacoes] = useState([]);
