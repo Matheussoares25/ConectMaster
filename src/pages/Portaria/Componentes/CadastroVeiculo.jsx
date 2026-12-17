@@ -253,11 +253,7 @@ export default function CadastroVeiculo() {
                             disabled={salvando || excluindoId === veiculo.id}
                             onClick={() => excluirVeiculo(veiculo)}
                             type="button"
-                          >
-                            {excluindoId === veiculo.id
-                              ? "Excluindo..."
-                              : "Excluir"}
-                          </ButtonDelete>
+                          />
                         </div>
                       </td>
                     </tr>

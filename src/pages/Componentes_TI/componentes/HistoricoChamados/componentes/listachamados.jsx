@@ -426,9 +426,7 @@ export default function HistoricoChamados() {
                             <ButtonDelete
                               title="Apagar chamado"
                               onClick={() => ApagarChamado(chamado.id)}
-                            >
-                              Deletar
-                            </ButtonDelete>
+                            />
                           </td>
                         </React.Fragment>
                       )}

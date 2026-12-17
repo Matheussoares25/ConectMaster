@@ -766,9 +766,7 @@ export default function ListaChamadosCompras() {
                               <ButtonDelete
                                 title="Apagar chamado"
                                 onClick={() => ApagarChamado(chamado.id)}
-                              >
-                                🗑️
-                              </ButtonDelete>
+                              />
                               <Button
                                 type="button"
                                 className="btn btn-sm btn-outline-info ms-2"

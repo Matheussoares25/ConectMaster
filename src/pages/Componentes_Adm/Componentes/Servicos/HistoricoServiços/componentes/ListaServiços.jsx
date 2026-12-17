@@ -496,11 +496,9 @@ export default function HistoricoServicos() {
                               âœŽ
                             </Button>
                             <ButtonDelete
-                              title="Apagar serviÃ§o"
+                              title="Apagar serviǟ��o"
                               onClick={() => ApagarServico(servico.id)}
-                            >
-                              ðŸ—‘
-                            </ButtonDelete>
+                            />
                             <Button
                               className="btn btn-sm hc-btn-icon"
                               title="Visualizar detalhes"
@@ -531,3 +529,7 @@ export default function HistoricoServicos() {
     </div>
   );
 }
+
+
+
+

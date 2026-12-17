@@ -601,9 +601,7 @@ export default function GerenciarUsuarios() {
                             type="button"
                             title="Excluir"
                             onClick={() => handleExcluir(usuario)}
-                          >
-                            🗑
-                          </ButtonDelete>
+                          />
                         </div>
                       </td>
                     </tr>

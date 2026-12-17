@@ -340,11 +340,7 @@ export default function ListaEmails() {
                 disabled={bloqueado}
                 onClick={excluirSelecionados}
                 type="button"
-              >
-                {excluindoSelecionados
-                  ? "Excluindo..."
-                  : `Excluir selecionados (${selecionados.size})`}
-              </ButtonDelete>
+              />
             )}
             <label className="dp-moveis-search">
               <span className="visually-hidden">Buscar e-mails</span>

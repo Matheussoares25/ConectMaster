@@ -13,6 +13,7 @@ export default function SolicitarSuporte() {
   const [descricao, setDescricao] = useState("");
   const [carregando, setCarregando] = useState(false);
   const navigate = useNavigate();
+  const DomainEmail = import.meta.env.VITE_DOMAIN_EMAIL;
 
   const tiposProblema = [
     { value: "EsqueceuSenha", label: "Esqueci minha senha" },
@@ -24,6 +25,34 @@ export default function SolicitarSuporte() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    if (!DomainEmail) {
+      Swal.fire({
+        icon: "error",
+        title: "Configuração inválida",
+        text: "Domínio de e-mail não configurado.",
+        background: "#141826",
+        color: "#fff",
+        confirmButtonColor: "#2f6fed",
+      });
+      return;
+    }
+
+    const escapedDomain = DomainEmail.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+    const padraoEmail = new RegExp(`^[^\\s@]+@${escapedDomain}$`, "i");
+
+    if (!padraoEmail.test(email)) {
+      Swal.fire({
+        icon: "warning",
+        title: "E-mail inválido",
+        text: `Por favor, insira um e-mail válido (@${DomainEmail}).`,
+        background: "#141826",
+        color: "#fff",
+        confirmButtonColor: "#2f6fed",
+      });
+      return;
+    }
 
     if (!nome || !email || !descricao) {
       Swal.fire({

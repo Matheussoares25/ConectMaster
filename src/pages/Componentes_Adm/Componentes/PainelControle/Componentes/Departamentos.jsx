@@ -303,9 +303,7 @@ export default function GerenciarDepartamentos() {
                       <ButtonDelete
                         title="Excluir"
                         onClick={() => handleExcluir(departamento)}
-                      >
-                        🗑
-                      </ButtonDelete>
+                      />
                     </td>
                   </tr>
                 ))}

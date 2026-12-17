@@ -343,11 +343,7 @@ export default function CatalogoComercial() {
                             disabled={salvando || excluindoId === registro.id}
                             onClick={() => excluir(registro)}
                             type="button"
-                          >
-                            {excluindoId === registro.id
-                              ? "Excluindo..."
-                              : "Excluir"}
-                          </ButtonDelete>
+                          />
                         </div>
                       </td>
                     </tr>

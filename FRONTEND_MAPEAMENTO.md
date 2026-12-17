@@ -316,6 +316,9 @@ import ButtonDelete from "../../components/common/ButtonDelete";
 // Botão de exclusão
 <ButtonDelete onClick={excluir}>🗑</ButtonDelete>
 <ButtonDelete className="btn-sm gu-btn-icon" title="Excluir" onClick={excluir}>🗑</ButtonDelete>
+
+// O texto "Deletar" é renderizado automaticamente pelo componente ButtonDelete,
+// não sendo necessário passar children/text interno.
 ```
 
 ---

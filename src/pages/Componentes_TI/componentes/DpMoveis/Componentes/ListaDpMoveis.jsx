@@ -403,11 +403,7 @@ export default function ListaDpMoveis() {
                           disabled={salvando || excluindoId === registro.id}
                           onClick={() => excluirRegistro(registro)}
                           type="button"
-                        >
-                          {excluindoId === registro.id
-                            ? "Excluindo..."
-                            : "Excluir"}
-                        </ButtonDelete>
+                        />
                       </div>
                     </td>
                   </tr>

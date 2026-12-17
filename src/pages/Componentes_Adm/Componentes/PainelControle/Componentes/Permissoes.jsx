@@ -421,9 +421,7 @@ export default function Permissoes() {
 
                               <ButtonDelete
                                 type="button"
-                              >
-                                Excluir
-                              </ButtonDelete>
+                              />
                             </div>
                           </td>
                         </tr>
