@@ -31,15 +31,15 @@ export default function GerenciarUsuarios() {
   const [usuarios, setUsuarios] = useState([]);
   const [perfis, setPerfis] = useState([]);
   const [departamentos, setDepartamentos] = useState([]);
-  const [viewsDisponiveis, setViewsDisponiveis] = useState([]);
-  const [viewsSelecionadas, setViewsSelecionadas] = useState([]);
   const [carregando, setCarregando] = useState(true);
   const [salvando, setSalvando] = useState(false);
-  const [carregandoViews, setCarregandoViews] = useState(false);
-  const [salvandoViews, setSalvandoViews] = useState(false);
   const [filtroTexto, setFiltroTexto] = useState("");
   const [filtroPerfil, setFiltroPerfil] = useState("");
   const [usuarioAberto, setUsuarioAberto] = useState(null);
+  const [viewsDisponiveis, setViewsDisponiveis] = useState([]);
+  const [viewsSelecionadas, setViewsSelecionadas] = useState([]);
+  const [carregandoViews, setCarregandoViews] = useState(false);
+  const [salvandoViews, setSalvandoViews] = useState(false);
   const [form, setForm] = useState(formInicial);
 
   useEffect(() => {
@@ -175,40 +175,42 @@ export default function GerenciarUsuarios() {
       confirmButtonText: "Salvar alterações",
       cancelButtonText: "Cancelar",
       focusConfirm: false,
-      html: `
-        <div class="swal-form">
-          <label class="swal-label">Nome</label>
-          <input id="swal-nome" class="swal2-input swal-input"
-            value="${escapeHtml(usuario.nome)}" placeholder="Nome completo">
+      html: {
+        __html: `
+          <div class="swal-form">
+            <label class="swal-label">Nome</label>
+            <input id="swal-nome" class="swal2-input swal-input"
+              value="${escapeHtml(usuario.nome)}" placeholder="Nome completo">
 
-          <label class="swal-label">E-mail</label>
-          <input id="swal-email" class="swal2-input swal-input"
-            value="${escapeHtml(usuario.email)}" placeholder="E-mail">
+            <label class="swal-label">E-mail</label>
+            <input id="swal-email" class="swal2-input swal-input"
+              value="${escapeHtml(usuario.email)}" placeholder="E-mail">
 
-          <label class="swal-label">Nova senha (deixe em branco para manter)</label>
-          <input id="swal-senha" type="password" class="swal2-input swal-input"
-            placeholder="Nova senha">
+            <label class="swal-label">Nova senha (deixe em branco para manter)</label>
+            <input id="swal-senha" type="password" class="swal2-input swal-input"
+              placeholder="Nova senha">
 
-          <label class="swal-label">Ramal</label>
-          <input id="swal-ramal" class="swal2-input swal-input"
-            value="${escapeHtml(usuario.ramal)}" placeholder="Ramal">
+            <label class="swal-label">Ramal</label>
+            <input id="swal-ramal" class="swal2-input swal-input"
+              value="${escapeHtml(usuario.ramal)}" placeholder="Ramal">
 
-          <label class="swal-label">Telefone</label>
-          <input id="swal-telefone" class="swal2-input swal-input"
-            value="${escapeHtml(usuario.telefone)}" placeholder="Telefone">
+            <label class="swal-label">Telefone</label>
+            <input id="swal-telefone" class="swal2-input swal-input"
+              value="${escapeHtml(usuario.telefone)}" placeholder="Telefone">
 
-          <label class="swal-label">Departamento</label>
-          <select id="swal-departamento" class="form-select">
-            <option value="">Nenhum</option>
-            ${opcoesDepartamentos}
-          </select>
+            <label class="swal-label">Departamento</label>
+            <select id="swal-departamento" class="form-select">
+              <option value="">Nenhum</option>
+              ${opcoesDepartamentos}
+            </select>
 
-          <label class="swal-label">Permissão</label>
-          <select id="swal-perfil" class="form-select">
-            ${opcoesPerfis}
-          </select>
-        </div>
-      `,
+            <label class="swal-label">Permissão</label>
+            <select id="swal-perfil" class="form-select">
+              ${opcoesPerfis}
+            </select>
+          </div>
+        `,
+      },
       preConfirm: () => {
         const nome = document.getElementById("swal-nome").value.trim();
         const email = document.getElementById("swal-email").value.trim();
@@ -314,9 +316,7 @@ export default function GerenciarUsuarios() {
       }
 
       setViewsDisponiveis(dataViews);
-      setViewsSelecionadas(
-        usuario.views.map((view) => Number(view.viewId))
-      );
+      setViewsSelecionadas(usuario.views.map((view) => Number(view.viewId)));
       setUsuarioAberto(usuario.id);
     } catch (error) {
       Swal.fire({
