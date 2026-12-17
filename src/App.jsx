@@ -29,21 +29,6 @@ import AdmLayout from "./pages/Componentes_Adm/AdmLayout";
 import HistoricoSuporte from "./pages/Componentes_TI/componentes/HistoricoSuporte/HistoricoSuporte";
 import SolicitacaoSuporte from "./pages/Login/SolicitarSuporte";
 
-function normalizarNome(nome) {
-  if (!nome) return "";
-  return nome
-    .toLowerCase()
-    .replace(/[àáâãäå]/g, "a")
-    .replace(/[èéêë]/g, "e")
-    .replace(/[ìíîï]/g, "i")
-    .replace(/[òóôõö]/g, "o")
-    .replace(/[ùúûü]/g, "u")
-    .replace(/[ç]/g, "c")
-    .replace(/[ñ]/g, "n")
-    .replace(/\s+/g, "")
-    .replace(/[^a-z0-9]/g, "");
-}
-
 function AppContent() {
   const location = useLocation();
   const navigate = useNavigate();
@@ -57,18 +42,12 @@ function AppContent() {
       try {
         const response = await Api.CallEndpoint("UsuarioView/me", "GET");
 
-        // A API agora retorna views agrupadas por grupo:
+        // A API retorna views agrupadas por grupo:
         // [{ grupo: "TI", views: [{ id, nome, nomeLimpo, grupo }] }, ...]
-        // Achata para um array plano de nomes limpos normalizados
+        // Achata para um array plano de nomes com "visual." (como vem da API)
         const viewsLista = response
           .flatMap((grupo) =>
-            (grupo.views || []).map(
-              (v) =>
-                normalizarNome(v.nomeLimpo || v.nome || "").replace(
-                  /^visual/,
-                  ""
-                )
-            )
+            (grupo.views || []).map((v) => v.nome || "")
           )
           .filter(Boolean);
 
