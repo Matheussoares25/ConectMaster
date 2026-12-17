@@ -81,7 +81,7 @@ export default function EmailsPage() {
         const viewsLista = extrairViews(resposta);
         setViews(viewsLista);
         setActiveId(
-          panelItems.find((item) => viewsNormalizadas.includes(item.id))?.id ??
+          panelItems.find((item) => viewsLista.includes(item.id))?.id ??
             null
         );
       } catch (error) {
