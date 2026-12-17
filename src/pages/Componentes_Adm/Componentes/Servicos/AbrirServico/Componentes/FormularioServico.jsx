@@ -491,9 +491,7 @@ export default function OrdemServicoFrete() {
               )}
             </div>
 
-            <Button type="submit">
-              Abrir Chamado
-            </Button>
+            <Button type="submit">Abrir Chamado</Button>
           </form>
         </div>
       </div>

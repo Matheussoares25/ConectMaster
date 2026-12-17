@@ -6,6 +6,8 @@ import Swal from "sweetalert2";
 import { swalBase } from "../../../../../Services/EndPoint";
 import Button from "../../../../../components/common/Button";
 import ButtonDelete from "../../../../../components/common/ButtonDelete";
+import ButtonVisualizar from "../../../../../components/common/ButtonVisualizar";
+import ButtonEditar from "../../../../../components/common/ButtonEditar";
 const escapeHtml = (texto = "") =>
   String(texto)
     .replaceAll("&", "&amp;")
@@ -576,7 +578,7 @@ export default function GerenciarUsuarios() {
                       </td>
                       <td className="text-end">
                         <div className="d-flex gap-2 justify-content-end">
-                          <Button
+                          <ButtonVisualizar
                             type="button"
                             className={`btn btn-sm gu-btn-icon ${
                               usuarioAberto === usuario.id ? "is-active" : ""
@@ -586,17 +588,13 @@ export default function GerenciarUsuarios() {
                             aria-expanded={usuarioAberto === usuario.id}
                             onClick={() => toggleViews(usuario)}
                             disabled={carregandoViews}
-                          >
-                            👁
-                          </Button>
-                          <Button
+                          />
+                          <ButtonEditar
                             type="button"
                             className="btn btn-sm gu-btn-icon"
                             title="Editar"
                             onClick={() => handleEditar(usuario)}
-                          >
-                            ✎
-                          </Button>
+                          />
                           <ButtonDelete
                             type="button"
                             title="Excluir"

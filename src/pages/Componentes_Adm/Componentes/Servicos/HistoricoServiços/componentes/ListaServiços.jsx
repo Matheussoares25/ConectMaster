@@ -137,7 +137,8 @@ export default function HistoricoServicos() {
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;");
-    const v = (x) => (x === null || x === undefined || x === "" ? "â€”" : esc(x));
+    const v = (x) =>
+      x === null || x === undefined || x === "" ? "â€”" : esc(x);
     const d = (x) => (x ? new Date(x).toLocaleString("pt-BR") : "â€”");
     const m = (x) =>
       x == null
@@ -221,7 +222,7 @@ export default function HistoricoServicos() {
   const total = servicos.length;
   const abertos = servicos.filter((s) => s.status === "Pendente").length;
   const emAndamento = servicos.filter(
-    (s) => s.status === "Em andamento",
+    (s) => s.status === "Em andamento"
   ).length;
   const Finalizados = servicos.filter((s) => s.status === "Finalizado").length;
 
@@ -341,7 +342,9 @@ export default function HistoricoServicos() {
             Chamados por prioridade
           </h3>
 
-          <span className="chamado-button">{graficoAberto ? "Recolher grafico" : "Expandir Grafico"}</span>
+          <span className="chamado-button">
+            {graficoAberto ? "Recolher grafico" : "Expandir Grafico"}
+          </span>
         </div>
 
         {graficoAberto && (
@@ -529,7 +532,3 @@ export default function HistoricoServicos() {
     </div>
   );
 }
-
-
-
-

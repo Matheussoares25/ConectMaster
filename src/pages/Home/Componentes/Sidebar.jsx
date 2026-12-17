@@ -142,7 +142,6 @@ export default function Sidebar({ onLogout }) {
         <nav className="home-sidebar-nav">
           {itens.map((item) => (
             <button
-            
               key={item.id}
               className={`home-sidebar-link ${
                 activeId === item.id ? "home-sidebar-link--active" : ""

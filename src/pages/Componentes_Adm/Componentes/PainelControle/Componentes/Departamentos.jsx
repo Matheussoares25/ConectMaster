@@ -5,6 +5,8 @@ import Swal from "sweetalert2";
 import swalBase from "../../../../../Services/EndPoint";
 import Button from "../../../../../components/common/Button";
 import ButtonDelete from "../../../../../components/common/ButtonDelete";
+import ButtonVisualizar from "../../../../../components/common/ButtonVisualizar";
+import ButtonEditar from "../../../../../components/common/ButtonEditar";
 
 // evita quebrar o HTML do Swal se o nome tiver aspas ou < >
 const escapeHtml = (texto = "") =>
@@ -293,13 +295,11 @@ export default function GerenciarDepartamentos() {
                     <td>{departamento.nome}</td>
                     <td>{departamento.descricao || "—"}</td>
                     <td className="text-end">
-                      <Button
+                      <ButtonEditar
                         className="btn btn-sm gu-btn-icon me-2"
                         title="Editar"
                         onClick={() => handleEditar(departamento)}
-                      >
-                        ✎
-                      </Button>
+                      />
                       <ButtonDelete
                         title="Excluir"
                         onClick={() => handleExcluir(departamento)}

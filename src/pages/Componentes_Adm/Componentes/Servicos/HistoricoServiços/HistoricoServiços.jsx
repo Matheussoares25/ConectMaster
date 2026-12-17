@@ -4,7 +4,6 @@ import { useNavigate } from "react-router-dom";
 import Button from "../../../../../components/common/Button";
 import Lista from "./componentes/ListaServiços";
 
-
 const icons = {
   relatorios: (
     <svg
@@ -43,7 +42,6 @@ const panelItems = [
     icon: icons.relatorios,
     content: <Lista />,
   },
-
 ];
 
 export default function HistoricoChamados() {

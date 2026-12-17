@@ -89,10 +89,7 @@ export default function AbrirChamado() {
         <aside className="home-sidebar">
           <div>
             <div className="d-flex align-items-center gap-2 mb-4 px-1">
-              <Button
-                className="btn-enter"
-                onClick={() => navigate("/home")}
-              >
+              <Button className="btn-enter" onClick={() => navigate("/home")}>
                 ←
               </Button>
               <div className="panel-logo-mark d-flex align-items-center justify-content-center fw-bold">

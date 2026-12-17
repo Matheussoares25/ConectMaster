@@ -2,6 +2,8 @@ import React, { useEffect, useRef, useState } from "react";
 import Api from "../../../../../Services/EndPoint";
 import Button from "../../../../../components/common/Button";
 import ButtonDelete from "../../../../../components/common/ButtonDelete";
+import ButtonVisualizar from "../../../../../components/common/ButtonVisualizar";
+import ButtonEditar from "../../../../../components/common/ButtonEditar";
 import Swal from "sweetalert2";
 import {
   BarChart,
@@ -756,13 +758,11 @@ export default function ListaChamadosCompras() {
                               </span>
                             </td>
                             <td className="text-end">
-                              <Button
+                              <ButtonEditar
                                 className="btn btn-sm hc-btn-icon"
                                 title="Editar status"
                                 onClick={() => setChamadoEditando(chamado)}
-                              >
-                                ✎
-                              </Button>
+                              />
                               <ButtonDelete
                                 title="Apagar chamado"
                                 onClick={() => ApagarChamado(chamado.id)}

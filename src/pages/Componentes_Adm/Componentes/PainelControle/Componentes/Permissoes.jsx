@@ -419,9 +419,7 @@ export default function Permissoes() {
                                 Permissões
                               </Button>
 
-                              <ButtonDelete
-                                type="button"
-                              />
+                              <ButtonDelete type="button" />
                             </div>
                           </td>
                         </tr>
