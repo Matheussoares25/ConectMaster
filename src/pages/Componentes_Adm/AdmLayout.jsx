@@ -54,7 +54,18 @@ export default function AdmLayout({ activeId, children }) {
           throw new Error("A API não retornou uma lista válida de permissões.");
         }
         if (mounted) {
-          setViews(resposta.map((view) => String(view || "").replace(/^visual\./, "")));
+          // A API retorna views agrupadas por grupo:
+          // [{ grupo: "TI", views: [{ id, nome, nomeLimpo, grupo }] }, ...]
+          // Achata para um array plano de nomes sem "visual."
+          const viewsLista = resposta
+            .flatMap((grupo) =>
+              (grupo.views || []).map((v) => {
+                const nome = v.nome || "";
+                return nome.replace(/^visual\./, "");
+              })
+            )
+            .filter(Boolean);
+          setViews(viewsLista);
         }
       } catch (error) {
         if (mounted) {

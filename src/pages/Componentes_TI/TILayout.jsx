@@ -68,7 +68,15 @@ export default function TILayout({ activeId, children }) {
           throw new Error("A API não retornou uma lista válida de views.");
         }
         if (mounted) {
-          setViews(resposta.map((view) => String(view || "").replace("visual.", "")));
+          // A API retorna views agrupadas por grupo:
+          // [{ grupo: "TI", views: [{ id, nome, nomeLimpo, grupo }] }, ...]
+          // Achata para um array plano de nomes com "visual."
+          const viewsLista = resposta
+            .flatMap((grupo) =>
+              (grupo.views || []).map((v) => v.nome || "")
+            )
+            .filter(Boolean);
+          setViews(viewsLista);
         }
       } catch (error) {
         if (mounted) {

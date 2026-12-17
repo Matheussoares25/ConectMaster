@@ -80,9 +80,11 @@ export default function DpMoveisPage() {
         }
         if (!mounted) return;
 
-        const viewsNormalizadas = resposta.map((view) =>
-          view.replace ? view.replace(/^visual\./, "") : String(view || "")
-        );
+        const viewsNormalizadas = resposta
+          .flatMap((grupo) =>
+            (grupo.views || []).map((v) => v.nome || "")
+          )
+          .filter(Boolean);
         setViews(viewsNormalizadas);
         setActiveId(
           panelItems.find((item) => viewsNormalizadas.includes(item.id))?.id ??

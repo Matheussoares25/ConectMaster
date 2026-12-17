@@ -52,7 +52,6 @@ function AppContent() {
           .filter(Boolean);
 
         localStorage.setItem("views", JSON.stringify(viewsLista));
-        console.log("Views atualizadas:", viewsLista);
       } catch (error) {
         console.error("Erro ao carregar permissões:", error);
       }
