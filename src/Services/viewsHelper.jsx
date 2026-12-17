@@ -1,9 +1,9 @@
 /**
  * Processa a resposta da API de views que vem agrupada por grupo.
- * Achata para um array plano de nomes com "visual."
+ * Achata para um array plano de nomes limpos (sem o prefixo "visual.").
  *
  * @param {Array} resposta - Array de grupos com views
- * @returns {Array<string>} Lista de nomes de views (ex: ["visual.abrirchamado", "visual.historicochamados"])
+ * @returns {Array<string>} Lista de nomes de views limpos (ex: ["abrirchamado", "historicochamados"])
  */
 export function extrairViews(resposta) {
   if (!Array.isArray(resposta)) {
@@ -11,6 +11,9 @@ export function extrairViews(resposta) {
   }
 
   return resposta
-    .flatMap((grupo) => (grupo.views || []).map((v) => v.nome || ""))
+    .flatMap((grupo) =>
+      (grupo.views || []).map((v) => v.nome || "")
+    )
+    .map((nome) => nome.replace(/^visual\./, ""))
     .filter(Boolean);
 }
