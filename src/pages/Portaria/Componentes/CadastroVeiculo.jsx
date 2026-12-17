@@ -2,6 +2,7 @@ import { Fragment, useCallback, useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import Api, { swalBase } from "../../../Services/EndPoint";
 import Button from "../../../components/common/Button";
+import ButtonDelete from "../../../components/common/ButtonDelete";
 
 export default function CadastroVeiculo() {
   const [modelo, setModelo] = useState("");
@@ -248,8 +249,7 @@ export default function CadastroVeiculo() {
                               ? "Fechar edição"
                               : "Editar"}
                           </Button>
-                          <Button
-                            className="btn-delete"
+                          <ButtonDelete
                             disabled={salvando || excluindoId === veiculo.id}
                             onClick={() => excluirVeiculo(veiculo)}
                             type="button"
@@ -257,7 +257,7 @@ export default function CadastroVeiculo() {
                             {excluindoId === veiculo.id
                               ? "Excluindo..."
                               : "Excluir"}
-                          </Button>
+                          </ButtonDelete>
                         </div>
                       </td>
                     </tr>

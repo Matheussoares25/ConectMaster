@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Api from "../../../../../Services/EndPoint";
 import Button from "../../../../../components/common/Button";
+import ButtonDelete from "../../../../../components/common/ButtonDelete";
 import Swal from "sweetalert2";
 import {
   BarChart,
@@ -762,13 +763,12 @@ export default function ListaChamadosCompras() {
                               >
                                 ✎
                               </Button>
-                              <Button
-                                className="btn btn-sm hc-btn-icon"
+                              <ButtonDelete
                                 title="Apagar chamado"
                                 onClick={() => ApagarChamado(chamado.id)}
                               >
                                 🗑️
-                              </Button>
+                              </ButtonDelete>
                               <Button
                                 type="button"
                                 className="btn btn-sm btn-outline-info ms-2"

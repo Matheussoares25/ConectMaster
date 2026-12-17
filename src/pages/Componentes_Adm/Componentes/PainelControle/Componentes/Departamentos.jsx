@@ -4,6 +4,7 @@ import Api from "../../../../../Services/EndPoint";
 import Swal from "sweetalert2";
 import swalBase from "../../../../../Services/EndPoint";
 import Button from "../../../../../components/common/Button";
+import ButtonDelete from "../../../../../components/common/ButtonDelete";
 
 // evita quebrar o HTML do Swal se o nome tiver aspas ou < >
 const escapeHtml = (texto = "") =>
@@ -299,13 +300,12 @@ export default function GerenciarDepartamentos() {
                       >
                         ✎
                       </Button>
-                      <Button
-                        className="btn btn-sm gu-btn-icon gu-btn-icon--danger"
+                      <ButtonDelete
                         title="Excluir"
                         onClick={() => handleExcluir(departamento)}
                       >
                         🗑
-                      </Button>
+                      </ButtonDelete>
                     </td>
                   </tr>
                 ))}

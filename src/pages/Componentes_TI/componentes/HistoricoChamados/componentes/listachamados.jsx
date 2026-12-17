@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from "react";
 import Api from "../../../../../Services/EndPoint";
 import Button from "../../../../../components/common/Button";
+import ButtonDelete from "../../../../../components/common/ButtonDelete";
 import Swal from "sweetalert2";
 import {
   BarChart,
@@ -422,13 +423,12 @@ export default function HistoricoChamados() {
                             >
                               Editar
                             </Button>
-                            <Button
-                              className="btn-delete"
+                            <ButtonDelete
                               title="Apagar chamado"
                               onClick={() => ApagarChamado(chamado.id)}
                             >
                               Deletar
-                            </Button>
+                            </ButtonDelete>
                           </td>
                         </React.Fragment>
                       )}

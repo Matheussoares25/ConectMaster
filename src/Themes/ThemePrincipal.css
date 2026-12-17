@@ -73,9 +73,6 @@
   border-color: currentColor;
 }
 
-.btn-delete {
-  color: var(--color-danger);
-}
 
 .btn-delete:hover:not(:disabled) {
   background: var(--bg-card-hover);
@@ -113,6 +110,8 @@
   transform: translateY(-2px);
 }
 
+
+.btn-enter:focus-visible,
 .btn-edit:focus-visible,
 .btn-delete:focus-visible {
   outline: 2px solid currentColor;

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Swal from "sweetalert2";
 import Api, { swalBase } from "../../../../../Services/EndPoint";
 import Button from "../../../../../components/common/Button";
+import ButtonDelete from "../../../../../components/common/ButtonDelete";
 import "../Emails.css";
 
 const formularioInicial = { email: "", responsavel: "", departamentoid: "" };
@@ -335,8 +336,7 @@ export default function ListaEmails() {
           </div>
           <div className="emails-list-tools">
             {selecionados.size > 0 && (
-              <Button
-                className="btn-delete"
+              <ButtonDelete
                 disabled={bloqueado}
                 onClick={excluirSelecionados}
                 type="button"
@@ -344,7 +344,7 @@ export default function ListaEmails() {
                 {excluindoSelecionados
                   ? "Excluindo..."
                   : `Excluir selecionados (${selecionados.size})`}
-              </Button>
+              </ButtonDelete>
             )}
             <label className="dp-moveis-search">
               <span className="visually-hidden">Buscar e-mails</span>
@@ -486,8 +486,7 @@ export default function ListaEmails() {
                         >
                           Editar
                         </Button>
-                        <Button
-                          className="btn-delete"
+                        <ButtonDelete
                           disabled={bloqueado}
                           onClick={() => excluirRegistro(registro)}
                           type="button"
@@ -495,7 +494,7 @@ export default function ListaEmails() {
                           {excluindoId === registro.id
                             ? "Excluindo..."
                             : "Excluir"}
-                        </Button>
+                        </ButtonDelete>
                       </div>
                     </td>
                   </tr>

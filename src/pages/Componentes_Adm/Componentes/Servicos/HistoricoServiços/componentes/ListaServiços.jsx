@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import Api from "../../../../../../Services/EndPoint";
 import Swal from "sweetalert2";
 import Button from "../../../../../../components/common/Button";
+import ButtonDelete from "../../../../../../components/common/ButtonDelete";
 
 import {
   BarChart,
@@ -494,13 +495,12 @@ export default function HistoricoServicos() {
                             >
                               âœŽ
                             </Button>
-                            <Button
-                              className="btn btn-sm hc-btn-icon"
+                            <ButtonDelete
                               title="Apagar serviÃ§o"
                               onClick={() => ApagarServico(servico.id)}
                             >
                               ðŸ—‘
-                            </Button>
+                            </ButtonDelete>
                             <Button
                               className="btn btn-sm hc-btn-icon"
                               title="Visualizar detalhes"

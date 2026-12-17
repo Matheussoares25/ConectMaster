@@ -2,6 +2,7 @@ import { Fragment, useCallback, useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import Api, { swalBase } from "../../../../Services/EndPoint";
 import Button from "../../../../components/common/Button";
+import ButtonDelete from "../../../../components/common/ButtonDelete";
 import "../../css/CatalogoComercial.css";
 
 const catalogos = {
@@ -338,8 +339,7 @@ export default function CatalogoComercial() {
                               ? "Fechar edição"
                               : "Editar"}
                           </Button>
-                          <Button
-                            className="btn-delete"
+                          <ButtonDelete
                             disabled={salvando || excluindoId === registro.id}
                             onClick={() => excluir(registro)}
                             type="button"
@@ -347,7 +347,7 @@ export default function CatalogoComercial() {
                             {excluindoId === registro.id
                               ? "Excluindo..."
                               : "Excluir"}
-                          </Button>
+                          </ButtonDelete>
                         </div>
                       </td>
                     </tr>

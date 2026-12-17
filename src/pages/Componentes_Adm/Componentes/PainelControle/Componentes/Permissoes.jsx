@@ -4,6 +4,7 @@ import Swal from "sweetalert2";
 import Api from "../../../../../Services/EndPoint";
 import { swalBase } from "../../../../../Services/EndPoint";
 import Button from "../../../../../components/common/Button";
+import ButtonDelete from "../../../../../components/common/ButtonDelete";
 
 export default function Permissoes() {
   const [perfis, setPerfis] = useState([]);
@@ -418,12 +419,11 @@ export default function Permissoes() {
                                 Permissões
                               </Button>
 
-                              <Button
+                              <ButtonDelete
                                 type="button"
-                                className="btn btn-sm gu-btn-secondary permissoes-action--delete"
                               >
                                 Excluir
-                              </Button>
+                              </ButtonDelete>
                             </div>
                           </td>
                         </tr>

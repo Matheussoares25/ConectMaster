@@ -2,6 +2,7 @@ import { useState, useEffect } from 'react';
 import { useAuth } from '../hooks/useAuth';
 import { useApi } from '../hooks/useApi';
 import { Button } from '../components/common/Button';
+import { ButtonDelete } from '../components/common/ButtonDelete';
 import { Input } from '../common/Input';
 import Table from '../common/Table';
 import Badge from '../common/Badge';
@@ -25,6 +26,6 @@ const excluir = async (id) => { try { await api.excluir(id);
   carregar();
   } catch (err) { console.error(err);
   } };
-  return ( <div className="p-6"> <h1 className="text-2xl font-bold text-gray-800 mb-6">Exemplo: UsuÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡rios</div> <div className="flex gap-3 mb-6"> <Input label="Nome" value={nome} onChange={(e) => setNome(e.target.value)} placeholder="Nome do usuÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡rio" /> <Button onClick={criar}>Criar</Button> </div> {isMaster && ( <div className="mb-4 p-3 bg-blue-100 text-blue-800 rounded-lg text-sm"> <strong>UsuÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡rio Master detectado:</strong> {user?.nome} </div> )} <Table columns={['ID', 'Nome', 'Email', 'AÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â§ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Âµes']} data={data} rowKey="id" renderRowActions={(item) => ( <div className="flex gap-2"> <Button onClick={() => excluir(item.id)}> Excluir </Button> </div> )} /> </div> );
+  return ( <div className="p-6"> <h1 className="text-2xl font-bold text-gray-800 mb-6">Exemplo: UsuÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡rios</div> <div className="flex gap-3 mb-6"> <Input label="Nome" value={nome} onChange={(e) => setNome(e.target.value)} placeholder="Nome do usuÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡rio" /> <Button onClick={criar}>Criar</Button> </div> {isMaster && ( <div className="mb-4 p-3 bg-blue-100 text-blue-800 rounded-lg text-sm"> <strong>UsuÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â¡rio Master detectado:</strong> {user?.nome} </div> )} <Table columns={['ID', 'Nome', 'Email', 'AÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Â§ÃƒÆ’Ã†â€™Ãƒâ€ Ã¢â‚¬â„¢ÃƒÆ’Ã¢â‚¬Å¡Ãƒâ€šÃ‚Âµes']} data={data} rowKey="id" renderRowActions={(item) => ( <div className="flex gap-2"> <ButtonDelete onClick={() => excluir(item.id)}> Excluir </ButtonDelete> </div> )} /> </div> );
 }
 
