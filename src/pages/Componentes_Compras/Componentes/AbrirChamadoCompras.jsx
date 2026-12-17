@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
 import Api from "../../../Services/EndPoint";
 import Button from "../../../components/common/Button";
+import swalBase from "../../../components/common/SwalBase";
 import MeusChamadosCompras from "./MeusChamadosCompras";
 import "../css/comprasChamados.css";
 
@@ -31,7 +32,7 @@ export default function AbrirChamadoCompras() {
     e.preventDefault();
 
     if (!titulo.trim() || !descricao.trim() || !categoria) {
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "warning",
         title: "Campos obrigatórios",
         text: "Preencha título, categoria e descrição.",
@@ -52,7 +53,7 @@ export default function AbrirChamadoCompras() {
         tipoChamadoId: 2,
       });
 
-      await Swal.fire({
+      await Swal.fire({ ...swalBase,
         icon: "success",
         title: "Chamado aberto",
         text: "Seu chamado foi enviado para a equipe de Compras.",
@@ -63,7 +64,7 @@ export default function AbrirChamadoCompras() {
       setPrioridade(1);
       setDescricao("");
     } catch (error) {
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "error",
         title: "Erro",
         text: error.message || "Não foi possível abrir o chamado.",

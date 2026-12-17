@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import Api from "../../../../Services/EndPoint";
 import Button from "../../../../components/common/Button";
+import swalBase from "../../../../components/common/SwalBase";
 import DetalheSuporte from "./Componentes/DetalheSuporte";
 import "./css/historicoSuporte.css";
 
@@ -29,7 +30,7 @@ export default function HistoricoSuporte() {
       const data = await Api.CallEndpoint("SuporteTI", "GET");
       setSolicitacoes(Array.isArray(data) ? data : []);
     } catch (error) {
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "error",
         title: "Erro ao carregar solicitações",
         text: error.message,

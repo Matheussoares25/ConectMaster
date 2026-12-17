@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import Api from "../../../../../Services/EndPoint";
 import Button from "../../../../../components/common/Button";
+import swalBase from "../../../../../components/common/SwalBase";
 
 export default function LogsSistema() {
   const [logs, setLogs] = useState([]);
@@ -21,7 +22,7 @@ export default function LogsSistema() {
       setLogs(response?.logs || response || []);
     } catch (error) {
       console.error(error);
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "error",
         title: "Erro",
         text: "Não foi possível carregar os logs.",

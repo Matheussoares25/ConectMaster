@@ -3,6 +3,7 @@ import Swal from "sweetalert2";
 import Api from "../../../../../Services/EndPoint";
 import { useNavigate } from "react-router-dom";
 import Button from "../../../../../components/common/Button";
+import swalBase from "../../../../../components/common/SwalBase";
 import "../css/AbrirChamado.css";
 
 export default function FormularioChamado() {
@@ -23,7 +24,7 @@ export default function FormularioChamado() {
     e.preventDefault();
 
     if (!titulo || !descricao || !categoria) {
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "warning",
         title: "Campos obrigatórios",
         text: "Preencha todos os campos.",
@@ -43,7 +44,7 @@ export default function FormularioChamado() {
         tipoChamadoId: 2,
       });
 
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "success",
         title: "Chamado aberto",
         text: "Seu chamado foi registrado com sucesso.",
@@ -54,7 +55,7 @@ export default function FormularioChamado() {
       setPrioridade("Baixa");
       setCategoria("");
     } catch (error) {
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "error",
         title: "Erro",
         text: error.message,

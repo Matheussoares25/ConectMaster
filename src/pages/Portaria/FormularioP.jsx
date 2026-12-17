@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import Api from "../../Services/EndPoint";
 import Button from "../../components/common/Button";
+import swalBase from "../../components/common/SwalBase";
 import "./FormularioP.css";
 
 const formularioInicial = {
@@ -42,7 +43,7 @@ export default function FormularioP() {
         setErroVeiculos(
           error.message || "Não foi possível carregar os veículos."
         );
-        Swal.fire({
+        Swal.fire({ ...swalBase,
           icon: "error",
           title: "Erro ao carregar veículos",
           text: error.message || "Tente novamente mais tarde.",
@@ -83,14 +84,14 @@ export default function FormularioP() {
 
     try {
       await Api.CallEndpoint("Acessos", "POST", dados);
-      await Swal.fire({
+      await Swal.fire({ ...swalBase,
         icon: "success",
         title: "Cadastro realizado",
         text: "Os dados foram enviados para a portaria.",
       });
       setFormulario(formularioInicial);
     } catch (error) {
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "error",
         title: "Não foi possível enviar",
         text: error.message || "Ocorreu um erro ao enviar os dados.",

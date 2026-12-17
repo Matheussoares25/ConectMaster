@@ -3,6 +3,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
 import Button from "../../components/common/Button";
+import swalBase from "../../components/common/SwalBase";
 
 //services
 import Api from "../../Services/AuthPoint";
@@ -24,7 +25,7 @@ export default function Login() {
     if (requisicaoEmAndamento.current) return;
 
     if (!email || !senha) {
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "error",
         title: "Erro",
         text: "Preencha todos os campos.",
@@ -48,7 +49,7 @@ export default function Login() {
       sessionStorage.setItem("token", resposta.token);
       sessionStorage.setItem("user", JSON.stringify(resposta.user));
 
-      await Swal.fire({
+      await Swal.fire({ ...swalBase,
         icon: "success",
         title: "Bem-vindo!",
         text: "Login realizado com sucesso.",
@@ -59,7 +60,7 @@ export default function Login() {
       });
       navigate("/Home");
     } catch (error) {
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "error",
         title: "Erro ao fazer login.",
         text: error.error || "Verifique suas credenciais e tente novamente.",

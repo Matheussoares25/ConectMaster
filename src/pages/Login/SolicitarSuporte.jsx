@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Swal from "sweetalert2";
 import Button from "../../components/common/Button";
+import swalBase from "../../components/common/SwalBase";
 import Api from "../../Services/AuthPoint";
 import "./css/Login.css";
 
@@ -27,7 +28,7 @@ export default function SolicitarSuporte() {
     e.preventDefault();
 
     if (!DomainEmail) {
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "error",
         title: "Configuração inválida",
         text: "Domínio de e-mail não configurado.",
@@ -43,7 +44,7 @@ export default function SolicitarSuporte() {
     const padraoEmail = new RegExp(`^[^\\s@]+@${escapedDomain}$`, "i");
 
     if (!padraoEmail.test(email)) {
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "warning",
         title: "E-mail inválido",
         text: `Por favor, insira um e-mail válido (@${DomainEmail}).`,
@@ -55,7 +56,7 @@ export default function SolicitarSuporte() {
     }
 
     if (!nome || !email || !descricao) {
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "warning",
         title: "Campos obrigatórios",
         text: "Preencha todos os campos marcados com *",
@@ -77,7 +78,7 @@ export default function SolicitarSuporte() {
         descricao,
       });
 
-      await Swal.fire({
+      await Swal.fire({ ...swalBase,
         icon: "success",
         title: "Solicitação enviada!",
         text: "Nossa equipe de TI analisará sua solicitação de acesso e entrará em contato pelo e-mail informado.",
@@ -89,7 +90,7 @@ export default function SolicitarSuporte() {
 
       navigate("/");
     } catch (error) {
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "error",
         title: "Erro ao enviar",
         text: error.message || "Tente novamente mais tarde.",

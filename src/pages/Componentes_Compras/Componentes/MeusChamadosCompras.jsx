@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import Api from "../../../Services/EndPoint";
+import swalBase from "../../../components/common/SwalBase";
 
 const prioridadeLabel = { 1: "Baixa", 2: "Média", 3: "Alta", 4: "Crítica" };
 const categoriasCompras = new Set([
@@ -56,7 +57,7 @@ export default function MeusChamadosCompras() {
           )
         );
       } catch (error) {
-        Swal.fire({
+        Swal.fire({ ...swalBase,
           icon: "error",
           title: "Erro",
           text: error.message || "Não foi possível carregar seus chamados.",

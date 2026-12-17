@@ -2,6 +2,7 @@ import { useState } from "react";
 import Swal from "sweetalert2";
 import Api from "../../../../../../Services/EndPoint";
 import Button from "../../../../../../components/common/Button";
+import swalBase from "../../../../../../components/common/SwalBase";
 
 export default function OrdemServicoFrete() {
   // Identificação
@@ -111,7 +112,7 @@ export default function OrdemServicoFrete() {
     };
     try {
       await Api.CallEndpoint("servicos", "POST", payload);
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "success",
         title: "Ordem de serviço criada!",
         background: "#141826",
@@ -119,7 +120,7 @@ export default function OrdemServicoFrete() {
         confirmButtonColor: "#2f6fed",
       });
     } catch (error) {
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "error",
         title: "Erro",
         text: error.message,

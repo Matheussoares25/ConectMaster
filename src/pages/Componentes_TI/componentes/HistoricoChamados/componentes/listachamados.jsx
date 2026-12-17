@@ -4,6 +4,7 @@ import Button from "../../../../../components/common/Button";
 import ButtonDelete from "../../../../../components/common/ButtonDelete";
 import ButtonEditar from "../../../../../components/common/ButtonEditar";
 import Swal from "sweetalert2";
+import swalBase from "../../../../../components/common/SwalBase";
 import {
   BarChart,
   Bar,
@@ -36,7 +37,7 @@ export default function HistoricoChamados() {
 
   const handleStatusChange = async (id, status) => {
     console.log(chamadoEditando, status);
-    Swal.fire({
+    Swal.fire({ ...swalBase,
       icon: "question",
       title: "Alterar Status",
       text: `Tem certeza que deseja alterar o status de: ${chamadoEditando.status} para: ${status}`,
@@ -56,7 +57,7 @@ export default function HistoricoChamados() {
       if (status === "Concluído") {
         await Api.CallEndpoint(`Chamados/${id}/fechar`, "PUT", { status });
         await carregarChamados();
-        Swal.fire({
+        Swal.fire({ ...swalBase,
           icon: "success",
           title: "Chamado concluido com sucesso!",
           background: "#141826",
@@ -69,7 +70,7 @@ export default function HistoricoChamados() {
 
       await Api.CallEndpoint(`Chamados/${id}`, "PUT", { status });
       await carregarChamados();
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "success",
         title: "Status alterado com sucesso!",
         background: "#141826",
@@ -87,7 +88,7 @@ export default function HistoricoChamados() {
       setChamados(response?.chamados || response || []);
     } catch (error) {
       console.error(error);
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "error",
         title: "Erro",
         text: error?.message,
@@ -101,7 +102,7 @@ export default function HistoricoChamados() {
   };
 
   const ApagarChamado = async (id) => {
-    Swal.fire({
+    Swal.fire({ ...swalBase,
       icon: "question",
       title: "Apagar Chamado",
       text: "Tem certeza que deseja apagar este chamado?",
@@ -119,7 +120,7 @@ export default function HistoricoChamados() {
 
       await Api.CallEndpoint(`Chamados/${id}`, "DELETE");
       await carregarChamados();
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "success",
         title: "Chamado apagado com sucesso!",
         background: "#141826",

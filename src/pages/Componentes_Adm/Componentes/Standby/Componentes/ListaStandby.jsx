@@ -3,6 +3,7 @@ import Swal from "sweetalert2";
 import Api from "../../../../../Services/EndPoint";
 import "../../../css/ChamadosStand.css";
 import Button from "../../../../../components/common/Button";
+import swalBase from "../../../../../components/common/SwalBase";
 
 const prioridadeLabel = { 1: "Baixa", 2: "Média", 3: "Alta", 4: "Crítica" };
 
@@ -60,7 +61,7 @@ export default function ChamadosComprasStandby() {
           );
         }
       } catch (error) {
-        Swal.fire({
+        Swal.fire({ ...swalBase,
           icon: "error",
           title: "Erro",
           text:
@@ -81,7 +82,7 @@ export default function ChamadosComprasStandby() {
   }, []);
 
   const aprovarChamado = async (chamado) => {
-    const confirmacao = await Swal.fire({
+    const confirmacao = await Swal.fire({ ...swalBase,
       icon: "question",
       title: "Aprovar chamado?",
       text: `Deseja aprovar o chamado #${chamado.id}${
@@ -113,7 +114,7 @@ export default function ChamadosComprasStandby() {
       setChamados((atual) => atual.filter((item) => item.id !== chamado.id));
       setChamadosAprovados((atual) => [chamadoAprovado, ...atual]);
 
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "success",
         title: "Chamado aprovado",
         timer: 1500,
@@ -121,7 +122,7 @@ export default function ChamadosComprasStandby() {
         ...swalTema,
       });
     } catch (error) {
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "error",
         title: "Erro",
         text: error.message || "Não foi possível aprovar o chamado.",
@@ -154,7 +155,7 @@ export default function ChamadosComprasStandby() {
       link.remove();
       window.setTimeout(() => URL.revokeObjectURL(url), 1000);
     } catch (error) {
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "error",
         title: "Erro ao baixar cotação",
         text: error.message || "Não foi possível baixar o arquivo.",
@@ -166,7 +167,7 @@ export default function ChamadosComprasStandby() {
   };
 
   const contestarChamado = async (chamado) => {
-    const resultado = await Swal.fire({
+    const resultado = await Swal.fire({ ...swalBase,
       title: `Contestação do chamado #${chamado.id}`,
       input: "textarea",
       inputValue: chamado.contestacao || "",
@@ -195,7 +196,7 @@ export default function ChamadosComprasStandby() {
           item.id === chamado.id ? { ...item, contestacao } : item
         )
       );
-      await Swal.fire({
+      await Swal.fire({ ...swalBase,
         icon: "success",
         title: "Contestação salva",
         timer: 1500,
@@ -203,7 +204,7 @@ export default function ChamadosComprasStandby() {
         ...swalTema,
       });
     } catch (error) {
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "error",
         title: "Erro",
         text: error.message || "Não foi possível salvar a contestação.",
@@ -215,7 +216,7 @@ export default function ChamadosComprasStandby() {
   };
 
   const manifestarChamado = async (chamado) => {
-    const resultado = await Swal.fire({
+    const resultado = await Swal.fire({ ...swalBase,
       title: `Manifestação do chamado #${chamado.id}`,
       input: "textarea",
       inputValue: chamado.manifestacao || "",
@@ -244,7 +245,7 @@ export default function ChamadosComprasStandby() {
           item.id === chamado.id ? { ...item, manifestacao } : item
         )
       );
-      await Swal.fire({
+      await Swal.fire({ ...swalBase,
         icon: "success",
         title: "Manifestação salva",
         timer: 1500,
@@ -252,7 +253,7 @@ export default function ChamadosComprasStandby() {
         ...swalTema,
       });
     } catch (error) {
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "error",
         title: "Erro",
         text: error.message || "Não foi possível salvar a manifestação.",

@@ -3,6 +3,7 @@ import Api from "../../../../../../Services/EndPoint";
 import Swal from "sweetalert2";
 import Button from "../../../../../../components/common/Button";
 import ButtonDelete from "../../../../../../components/common/ButtonDelete";
+import swalBase from "../../../../../../components/common/SwalBase";
 
 import {
   BarChart,
@@ -32,7 +33,7 @@ export default function HistoricoServicos() {
 
   const handleStatusChange = async (id, status) => {
     console.log(servicoEditando, status);
-    Swal.fire({
+    Swal.fire({ ...swalBase,
       icon: "question",
       title: "Alterar Status",
       text: `Tem certeza que deseja alterar o status de: ${servicoEditando.status} para: ${status}`,
@@ -52,7 +53,7 @@ export default function HistoricoServicos() {
       if (status === "ConcluÃ­do") {
         await Api.CallEndpoint(`Servicos/${id}/fechar`, "PUT", { status });
         await carregarServicos();
-        Swal.fire({
+        Swal.fire({ ...swalBase,
           icon: "success",
           title: "ServiÃ§o concluÃ­do com sucesso!",
           background: "#141826",
@@ -67,7 +68,7 @@ export default function HistoricoServicos() {
         status: status,
       });
       await carregarServicos();
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "success",
         title: "Status alterado com sucesso!",
         background: "#141826",
@@ -85,7 +86,7 @@ export default function HistoricoServicos() {
       setServicos(response?.servicos || response || []);
     } catch (error) {
       console.error(error);
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "error",
         title: "Erro",
         text: error?.message,
@@ -99,7 +100,7 @@ export default function HistoricoServicos() {
   };
 
   const ApagarServico = async (id) => {
-    Swal.fire({
+    Swal.fire({ ...swalBase,
       icon: "question",
       title: "Apagar ServiÃ§o",
       text: "Tem certeza que deseja apagar este serviÃ§o?",
@@ -117,7 +118,7 @@ export default function HistoricoServicos() {
 
       await Api.CallEndpoint(`Servicos/${id}`, "DELETE");
       await carregarServicos();
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "success",
         title: "ServiÃ§o apagado com sucesso!",
         background: "#141826",
@@ -150,7 +151,7 @@ export default function HistoricoServicos() {
     const linha = (label, valor) =>
       `<p style="margin:4px 0"><b>${label}:</b> ${valor}</p>`;
 
-    Swal.fire({
+    Swal.fire({ ...swalBase,
       icon: "info",
       title: "Detalhes do ServiÃ§o",
       width: 700,

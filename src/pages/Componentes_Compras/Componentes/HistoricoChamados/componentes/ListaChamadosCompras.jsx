@@ -5,6 +5,7 @@ import ButtonDelete from "../../../../../components/common/ButtonDelete";
 import ButtonVisualizar from "../../../../../components/common/ButtonVisualizar";
 import ButtonEditar from "../../../../../components/common/ButtonEditar";
 import Swal from "sweetalert2";
+import swalBase from "../../../../../components/common/SwalBase";
 import {
   BarChart,
   Bar,
@@ -53,7 +54,7 @@ export default function ListaChamadosCompras() {
   const handleStatusChange = async (id, status) => {
     console.log(chamadoEditando, status);
 
-    Swal.fire({
+    Swal.fire({ ...swalBase,
       icon: "question",
       title: "Alterar Status",
       text: `Tem certeza que deseja alterar o status de: ${chamadoEditando.status} para: ${status}`,
@@ -75,7 +76,7 @@ export default function ListaChamadosCompras() {
             status,
           });
           await carregarChamados();
-          Swal.fire({
+          Swal.fire({ ...swalBase,
             icon: "success",
             title: "Chamado concluido com sucesso!",
             background: "#141826",
@@ -88,7 +89,7 @@ export default function ListaChamadosCompras() {
 
         await Api.CallEndpoint(`ChamadosCompras/${id}`, "PUT", { status });
         await carregarChamados();
-        Swal.fire({
+        Swal.fire({ ...swalBase,
           icon: "success",
           title: "Status alterado com sucesso!",
           background: "#141826",
@@ -97,7 +98,7 @@ export default function ListaChamadosCompras() {
         });
         setChamadoEditando(null);
       } catch (error) {
-        Swal.fire({
+        Swal.fire({ ...swalBase,
           icon: "error",
           title: "Erro",
           text: error?.message || "Não foi possível alterar o status.",
@@ -116,7 +117,7 @@ export default function ListaChamadosCompras() {
       setChamados(response?.chamados || response || []);
     } catch (error) {
       console.error(error);
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "error",
         title: "Erro",
         text: error?.message,
@@ -130,7 +131,7 @@ export default function ListaChamadosCompras() {
   };
 
   const solicitarAprovacao = async (chamado) => {
-    const confirmacao = await Swal.fire({
+    const confirmacao = await Swal.fire({ ...swalBase,
       icon: "question",
       title: "Solicitar standby?",
       text: `Deseja enviar o chamado "${chamado.titulo}" para standby?`,
@@ -157,7 +158,7 @@ export default function ListaChamadosCompras() {
           item.id === chamado.id ? { ...item, standby: true } : item
         )
       );
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "success",
         title: "Standby solicitado",
         text: "O chamado foi enviado para standby.",
@@ -166,7 +167,7 @@ export default function ListaChamadosCompras() {
         confirmButtonColor: "#2f6fed",
       });
     } catch (error) {
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "error",
         title: "Erro",
         text: error?.message || "Não foi possível solicitar o standby.",
@@ -188,7 +189,7 @@ export default function ListaChamadosCompras() {
     if (!arquivo || !chamadoId) return;
 
     if (!/\.(xlsx|xls)$/i.test(arquivo.name)) {
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "error",
         title: "Arquivo inválido",
         text: "Somente arquivos com extensão .xls ou .xlsx são permitidos.",
@@ -200,7 +201,7 @@ export default function ListaChamadosCompras() {
     }
 
     if (arquivo.size > 10 * 1024 * 1024) {
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "error",
         title: "Arquivo muito grande",
         text: "O arquivo não pode exceder 10 MB.",
@@ -221,7 +222,7 @@ export default function ListaChamadosCompras() {
         "POST",
         dados
       );
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "success",
         title: "Anexo enviado",
         text: resultado?.nomeOriginal || arquivo.name,
@@ -230,7 +231,7 @@ export default function ListaChamadosCompras() {
         confirmButtonColor: "#2f6fed",
       });
     } catch (error) {
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "error",
         title: "Erro ao anexar arquivo",
         text: error?.message || "Não foi possível enviar o arquivo.",
@@ -244,7 +245,7 @@ export default function ListaChamadosCompras() {
   };
 
   const ApagarChamado = async (id) => {
-    Swal.fire({
+    Swal.fire({ ...swalBase,
       icon: "question",
       title: "Apagar Chamado",
       text: "Tem certeza que deseja apagar este chamado?",
@@ -262,7 +263,7 @@ export default function ListaChamadosCompras() {
 
       await Api.CallEndpoint(`ChamadosCompras/${id}`, "DELETE");
       await carregarChamados();
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "success",
         title: "Chamado apagado com sucesso!",
         background: "#141826",
@@ -398,7 +399,7 @@ export default function ListaChamadosCompras() {
         )}
       </div>`;
 
-    Swal.fire({
+    Swal.fire({ ...swalBase,
       title: `Chamado #${escaparHtml(chamado.id)}`,
       html,
       width: 720,

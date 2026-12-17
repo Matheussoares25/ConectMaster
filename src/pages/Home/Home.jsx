@@ -2,6 +2,7 @@ import React from "react";
 import { useNavigate } from "react-router-dom";
 import Sidebar from "./Componentes/Sidebar";
 import Swal from "sweetalert2";
+import swalBase from "../../components/common/SwalBase";
 
 import "./css/Home.css";
 
@@ -9,7 +10,7 @@ export default function Home() {
   const navigate = useNavigate();
 
   const logout = () => {
-    Swal.fire({
+    Swal.fire({ ...swalBase,
       title: "Deseja realmente sair?",
       text: "Finalizar sessação",
       icon: "question",

@@ -3,6 +3,7 @@ import { useParams } from "react-router-dom";
 import Swal from "sweetalert2";
 import Api from "../../Services/EndPoint";
 import Button from "../../components/common/Button";
+import swalBase from "../../components/common/SwalBase";
 import "./css/estoques.css";
 
 export default function Estoque() {
@@ -16,7 +17,7 @@ export default function Estoque() {
 
         setItens(Array.isArray(data) ? data : []);
       } catch (err) {
-        Swal.fire({
+        Swal.fire({ ...swalBase,
           icon: "error",
           title: "Erro",
           text: "Não foi possível carregar os itens.",
@@ -42,7 +43,7 @@ export default function Estoque() {
           type="button"
           className="estoque-btn"
           onClick={() =>
-            Swal.fire({
+            Swal.fire({ ...swalBase,
               icon: "info",
               title: "Novo item",
               text: "O cadastro de itens ainda não foi implementado.",

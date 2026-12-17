@@ -2,6 +2,7 @@
 import React, { useState } from "react";
 import Swal from "sweetalert2";
 import Button from "../../../components/common/Button";
+import swalBase from "../../../components/common/SwalBase";
 import "../css/buscaMoedas.css";
 
 const moedas = [
@@ -63,7 +64,7 @@ export default function CotacaoMoeda() {
     e.preventDefault();
 
     if (!dataInicio || !dataFim) {
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "warning",
         title: "Período obrigatório",
         text: "Selecione a data inicial e final do período.",
@@ -75,7 +76,7 @@ export default function CotacaoMoeda() {
     }
 
     if (dataInicio > dataFim) {
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "warning",
         title: "Período inválido",
         text: "A data inicial não pode ser depois da data final.",
@@ -108,7 +109,7 @@ export default function CotacaoMoeda() {
       console.log(cotacoes);
     } catch (error) {
       console.error(error);
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "error",
         title: "Erro",
         text: "Não foi possível buscar as cotações. Tente novamente.",

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import Swal from "sweetalert2";
 import Api from "../../../../../Services/EndPoint";
 import Button from "../../../../../components/common/Button";
+import swalBase from "../../../../../components/common/SwalBase";
 
 export default function DetalheSuporte({ solicitacao, onFechar }) {
   const [resposta, setResposta] = useState("");
@@ -20,7 +21,7 @@ export default function DetalheSuporte({ solicitacao, onFechar }) {
         setDetalhe(data);
         if (data?.status) setStatus(data.status);
       } catch (error) {
-        Swal.fire({
+        Swal.fire({ ...swalBase,
           icon: "error",
           title: "Erro ao carregar detalhes",
           text: error.message,
@@ -44,7 +45,7 @@ export default function DetalheSuporte({ solicitacao, onFechar }) {
   const handleResponder = async (e) => {
     e.preventDefault();
     if (!resposta.trim()) {
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "warning",
         title: "Resposta obrigatória",
         text: "Digite uma resposta antes de enviar.",
@@ -61,7 +62,7 @@ export default function DetalheSuporte({ solicitacao, onFechar }) {
         Resposta: resposta,
         Status: status,
       });
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "success",
         title: "Resposta enviada",
         text: "O solicitante será notificado por e-mail.",
@@ -72,7 +73,7 @@ export default function DetalheSuporte({ solicitacao, onFechar }) {
       });
       onFechar();
     } catch (error) {
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "error",
         title: "Erro ao responder",
         text: error.message,
@@ -91,7 +92,7 @@ export default function DetalheSuporte({ solicitacao, onFechar }) {
       await Api.CallEndpoint(`SuporteTI/${solicitacao.id}/status`, "PATCH", {
         Status: status,
       });
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "success",
         title: "Status atualizado",
         text: `O status foi alterado para "${status}".`,
@@ -101,7 +102,7 @@ export default function DetalheSuporte({ solicitacao, onFechar }) {
         timer: 3000,
       });
     } catch (error) {
-      Swal.fire({
+      Swal.fire({ ...swalBase,
         icon: "error",
         title: "Erro ao atualizar status",
         text: error.message,
