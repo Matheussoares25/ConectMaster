@@ -84,6 +84,7 @@ export default function DpMoveisPage() {
           .flatMap((grupo) =>
             (grupo.views || []).map((v) => v.nome || "")
           )
+          .map((nome) => nome.replace(/^visual\./, ""))
           .filter(Boolean);
         setViews(viewsNormalizadas);
         setActiveId(
