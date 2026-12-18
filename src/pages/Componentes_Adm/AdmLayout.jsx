@@ -53,6 +53,7 @@ export default function AdmLayout({ activeId, children }) {
         const resposta = await Api.CallEndpoint("UsuarioView/me", "GET");
         if (!mounted) return;
         const viewsLista = extrairViews(resposta);
+        console.log("Views carregadas:", viewsLista);
         setViews(viewsLista);
       } catch (error) {
         if (mounted) {

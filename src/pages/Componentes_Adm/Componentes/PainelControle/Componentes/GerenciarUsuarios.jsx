@@ -1,4 +1,4 @@
-// src/pages/Componentes_Adm/Componentes/PainelControle\Componentes\GerenciarUsuarios.jsx
+// src/pages/Componentes_Adm/Componentes/PainelControle/Componentes/GerenciarUsuarios.jsx
 import React, { useEffect, useState } from "react";
 import "../../../../Componentes_Adm/css/GerenciarUsuarios.css";
 import Api from "../../../../../Services/EndPoint";
@@ -10,8 +10,8 @@ import ButtonVisualizar from "../../../../../components/common/ButtonVisualizar"
 import ButtonEditar from "../../../../../components/common/ButtonEditar";
 import { extrairViews } from "../../../../../Services/viewsHelper";
 
-const escapeHtml = (texto = "") =>
-  String(texto)
+const escapeHtml = (texto) =>
+  String(texto ?? "")
     .replaceAll("&", "&amp;")
     .replaceAll("<", "&lt;")
     .replaceAll(">", "&gt;")
@@ -50,11 +50,11 @@ export default function GerenciarUsuarios() {
   const carregarDados = async () => {
     setCarregando(true);
     try {
-      const [dataUsuarios, dataViews, dataPerfis, dataDepartamentos] =
+      const [dataPerfis, dataUsuarios, dataViews, dataDepartamentos] =
         await Promise.all([
+          Api.CallEndpoint("perfis", "GET"),
           Api.CallEndpoint("usuarios", "GET"),
           Api.CallEndpoint("UsuarioView", "GET"),
-          Api.CallEndpoint("perfis", "GET"),
           Api.CallEndpoint("departamentos", "GET"),
         ]);
 
@@ -64,17 +64,18 @@ export default function GerenciarUsuarios() {
 
       const listaViews = Array.isArray(dataViews) ? dataViews : [];
 
-      // Agrupa as views de cada usuário
+      // agrupa as views de cada usuário
       const viewsPorUsuario = listaViews.reduce((acc, uv) => {
         (acc[uv.usuarioId] ||= []).push({
           id: uv.id,
           viewId: uv.viewId,
-          name: uv.viewNome || "",
-          grupo: uv.grupoNome || "Sem grupo",
+          name: uv.viewNome,
+          grupo: uv.grupoNome,
         });
         return acc;
       }, {});
 
+      console.log("Usuarios carregados:", viewsPorUsuario);
       setUsuarios(
         listaUsuarios.map((u) => ({
           ...u,
@@ -413,7 +414,7 @@ export default function GerenciarUsuarios() {
   }, {});
 
   const gruposOrdenados = Object.keys(viewsDisponiveisAgrupadas).sort();
-
+  console.log(viewsDisponiveisAgrupadas)
   return (
     <div className="gerenciar-usuarios">
       <h2 className="h4 fw-bold mb-1 gu-text-primary">Gerenciar Usuários</h2>
@@ -640,7 +641,7 @@ export default function GerenciarUsuarios() {
                               </span>
                             </div>
 
-                            {viewsDisponiveisAgrupadas ? (
+                            {viewsDisponiveis.length > 0 ? (
                               <>
                                 {gruposOrdenados.map((grupoNome) => (
                                   <div
@@ -651,15 +652,14 @@ export default function GerenciarUsuarios() {
                                       {grupoNome}
                                     </div>
                                     <div className="gu-views-grid">
-                                      {viewsDisponiveisAgrupadas[
-                                        grupoNome
-                                      ]?.map((view) => {
-                                        const selecionada =
-                                          viewsSelecionadas.includes(
-                                            Number(view.viewId)
-                                          );
+                                      {viewsDisponiveisAgrupadas[grupoNome]?.map(
+                                        (view) => {
+                                          const selecionada =
+                                            viewsSelecionadas.includes(
+                                              Number(view.viewId)
+                                            );
                                           const nomeView = String(
-                                            view.name || ""
+                                            view.viewNome || "Teste"
                                           )
                                             .replace(/^visual\./i, "")
                                             .replaceAll(".", " ");
@@ -668,9 +668,7 @@ export default function GerenciarUsuarios() {
                                             <label
                                               key={view.id}
                                               className={`gu-view-option ${
-                                                selecionada
-                                                  ? "is-selected"
-                                                  : ""
+                                                selecionada ? "is-selected" : ""
                                               }`}
                                             >
                                               <input
@@ -685,19 +683,19 @@ export default function GerenciarUsuarios() {
                                               <span>{nomeView}</span>
                                             </label>
                                           );
-                                        })}
-                                      </div>
+                                        }
+                                      )}
                                     </div>
-                                  ))}
-                                </>
-                              ) : (
-                                <p className="gu-text-muted mb-0">
-                                  {carregandoViews
-                                    ? "Carregando páginas..."
-                                    : "Nenhuma página disponível."}
-                                </p>
-                              )}
-                            </div>
+                                  </div>
+                                ))}
+                              </>
+                            ) : (
+                              <p className="gu-text-muted mb-0">
+                                {carregandoViews
+                                  ? "Carregando páginas..."
+                                  : "Nenhuma página disponível."}
+                              </p>
+                            )}
 
                             <div className="gu-views-expansao__actions">
                               <Button
@@ -712,9 +710,7 @@ export default function GerenciarUsuarios() {
                                 type="button"
                                 className="btn gu-btn-primary"
                                 onClick={salvarViews}
-                                disabled={
-                                  salvandoViews || carregandoViews
-                                }
+                                disabled={salvandoViews || carregandoViews}
                               >
                                 {salvandoViews
                                   ? "Salvando..."

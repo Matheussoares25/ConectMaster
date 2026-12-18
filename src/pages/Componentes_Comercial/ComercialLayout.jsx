@@ -4,6 +4,7 @@ import Swal from "sweetalert2";
 import Api from "../../Services/EndPoint";
 import swalBase from "../../components/common/SwalBase";
 import Button from "../../components/common/Button";
+import { extrairViews } from "../../Services/viewsHelper";
 import "./css/Comercial.css";
 
 const itensMenu = [
@@ -49,12 +50,9 @@ export default function ComercialLayout({ activeId, children }) {
     const carregarViews = async () => {
       try {
         const resposta = await Api.CallEndpoint("UsuarioView/me", "GET");
-        if (!Array.isArray(resposta)) {
-          throw new Error("A API não retornou uma lista válida de views.");
-        }
-        if (mounted) {
-          setViews(resposta.map((view) => String(view || "").replace(/^visual\./, "")));
-        }
+        if (!mounted) return;
+        const viewsLista = extrairViews(resposta);
+        setViews(viewsLista);
       } catch (error) {
         if (mounted) {
           await Swal.fire({
